@@ -9,9 +9,21 @@ const [HILLS, VALLEY, BANK] = [9000, 1800, 200];
 const RELIEF = seedOf('hills');
 /** So many spots are looked at to find out where each patch has to end, so that it takes up its share. */
 const SPOTS = 2400;
-/** A known river that none of the patches is made of. */
-export const WATER = -2;
-const [WET, MANY] = [LOOKS.indexOf('water'), LOOKS.length];
+/** What a spot can be if it is none of the patches: known water that no patch is made of, or the beach. */
+export const [WATER, BEACH] = [-2, -3];
+/** The pieces are too small there to say which one it is. */
+export const MIXED = -4;
+const [WET, SAND, ICE, MANY] = [
+  LOOKS.indexOf('water'),
+  LOOKS.indexOf('sand'),
+  LOOKS.indexOf('ice'),
+  LOOKS.length,
+];
+/** A beach is from nothing to so many metres wide, and changes along the shore in pieces of about so many. */
+const [STRAND, REACHES] = [130, 2600];
+const STRANDS = seedOf('beach');
+/** A sort of river is left out of a net if from one to the next there are fewer cells than this. */
+const PLAIN = 1.6;
 
 /**
  * Rivers that nobody wrote down run along where smooth chance is 0. So each of them winds on and never ends, and they are
@@ -65,6 +77,8 @@ export class Ground {
   readonly wet: readonly [usual: number, last: number];
   /** There is nothing but water between its islands. */
   readonly sea: boolean;
+  /** Ice goes down to the water, and has no beach. */
+  readonly #cold: boolean;
   /** The spot that was asked about last, because its hill and its water are asked for more than once. */
   #spot: Vec | undefined;
   #high = 0;
@@ -84,7 +98,8 @@ export class Ground {
     this.#like = patches.map((p) => (p.like ? LOOKS.indexOf(p.like) : -1));
     this.#seeds = patches.map((p) => seedOf(p.cover));
     this.#known = (setting.known ?? []).map((k) => this.#knownOf(k));
-    this.sea = this.#like.at(-1) === WET;
+    this.sea = isSea(setting);
+    this.#cold = this.#like.at(-1) === ICE;
     // water that is only a small part of the land runs in rivers
     const some = patches.findIndex((p, n) => this.#like[n] === WET && p.share > 0 && p.share < 0.45);
     const free = !this.sea && !this.#known.some((k) => k.like === WET);
@@ -182,22 +197,21 @@ export class Ground {
     }
     return by * 0.6 + (patch.lies === 'high' ? 1 : -1) * (high - 0.5);
   }
-  /** Works out the hill and the water of a spot, once. */
-  #look(p: Vec): void {
+  /** Works out the hill and the water of a spot, once. What is too small for a net with such cells is left out. */
+  #look(p: Vec, cell = 0): void {
     if (p === this.#spot) return;
     this.#spot = p;
-    this.#high = hill(p, this.#radius);
+    this.#high = hill(p, this.#radius, cell);
     let off = Number.POSITIVE_INFINITY;
     for (const k of this.#known) if (k.like === WET) off = Math.min(off, -this.#deep(k, p));
     this.#worn = worn(off, VALLEY, BANK);
     this.aside.fill(Number.POSITIVE_INFINITY);
     if (this.#stream >= 0) {
       for (let i = 0; i < RIVERS.length; i++) {
-        const { apart, valley, seed } = RIVERS[i]!;
+        const { apart, valley } = RIVERS[i]!;
         const half = this.half(i);
-        if (!half) continue;
-        const s = this.#radius / apart;
-        const aside = (land(p[0] * s, p[1] * s, p[2] * s, seed, 2) * apart) / STEEP;
+        if (!half || cell * PLAIN > apart) continue;
+        const aside = asideOf(i, p, this.#radius);
         this.aside[i] = aside;
         const bank = Math.abs(aside) - half;
         off = Math.min(off, bank);
@@ -210,13 +224,22 @@ export class Ground {
   half(i: number): number {
     return (RIVERS[i]!.wide / 2) * this.wet[i < 3 ? 0 : 1];
   }
-  /** How high the ground is, in metres. A river has worn down what lies beside it, and its banks are low. */
-  height(p: Vec): number {
-    if (this.sea) return 0;
-    this.#look(p);
+  /**
+   * How high the ground is, in metres. A river has worn down what lies beside it, and its banks are low. So is the shore, which
+   * is `inland` metres away.
+   */
+  height(p: Vec, inland = Number.POSITIVE_INFINITY, cell = 0): number {
+    if (this.sea || inland <= 0) return 0;
+    this.#look(p, cell);
     if (this.#off <= 0) return 0;
     const [low, high] = this.setting.relief;
-    return (low + (high - low) * this.#high) * this.#worn;
+    return (low + (high - low) * this.#high) * Math.min(this.#worn, worn(inland, VALLEY, BANK));
+  }
+  /** How wide the beach is, in metres. There is none along a lake, nor where there is ice. */
+  #beach(p: Vec, inland: number, lake: boolean): number {
+    if (this.#cold || lake || inland > STRAND) return 0;
+    const s = this.#radius / REACHES;
+    return STRAND * Math.min(1, Math.max(0, 0.4 + 1.1 * land(p[0] * s, p[1] * s, p[2] * s, STRANDS, 2)));
   }
 
   /** How far a spot is inside something that is known, in metres. It is less than nothing outside. */
@@ -248,9 +271,11 @@ export class Ground {
     return inside(k.border, toLonLat(p)) ? far : -far;
   }
 
-  /** Which patch a spot belongs to. It is `WATER` where there is a known river that no patch is made of. */
-  patch(p: Vec): number {
+  /** Which patch a spot belongs to, or that it is water or a beach. */
+  patch(p: Vec, inland = Number.POSITIVE_INFINITY, lake = false): number {
+    if (!this.sea && inland <= 0) return WATER;
     for (const k of this.#known) if (this.#deep(k, p) > 0) return k.patch;
+    if (!this.sea && inland < this.#beach(p, inland, lake)) return BEACH;
     if (this.#stream >= 0) {
       this.#look(p);
       if (this.#off <= 0) return this.#stream;
@@ -267,12 +292,21 @@ export class Ground {
    * each of the looks, from 0 to 255. A border runs where that is a half, and between the points of the net it runs as
    * smoothly as it should. Where the pieces are too small to be told apart, each has its share of the whole instead.
    */
-  read(p: Vec, cell: number, looks: Uint8Array): number {
+  read(p: Vec, cell: number, looks: Uint8Array, inland = Number.POSITIVE_INFINITY, lake = false): number {
     const { patches } = this.setting;
     const sure = this.#sure.fill(Number.NEGATIVE_INFINITY);
     const made = this.#made.fill(Number.NEGATIVE_INFINITY);
     let found = -1;
     let out = Number.POSITIVE_INFINITY;
+    if (this.sea) out = -inland;
+    else if (inland < Number.POSITIVE_INFINITY) {
+      out = inland;
+      sure[WET] = -inland;
+      if (inland <= 0) found = WATER;
+      const beach = this.#beach(p, inland, lake);
+      if (beach) sure[SAND] = Math.min(inland, beach - inland);
+      if (beach > inland && inland > 0) found = BEACH;
+    }
     for (const one of this.#known) {
       const deep = this.#deep(one, p);
       if (one.like >= 0) sure[one.like] = Math.max(sure[one.like]!, Math.min(deep, out));
@@ -280,12 +314,14 @@ export class Ground {
       out = Math.min(out, -deep);
     }
     if (this.#stream >= 0) {
-      this.#look(p);
-      sure[WET] = -this.#off;
+      this.#look(p, cell);
+      sure[WET] = Math.max(sure[WET]!, -this.#off);
       if (this.#off <= 0 && found === -1) found = this.#stream;
       out = Math.min(out, this.#off);
     }
+    const blurred = this.blurred(cell);
     let free = Number.POSITIVE_INFINITY;
+    if (blurred === 1) free = Number.NEGATIVE_INFINITY;
     for (let n = 0; n < patches.length && free > -4 * cell; n++) {
       if (n === this.#stream) continue;
       const patch = patches[n]!;
@@ -299,7 +335,7 @@ export class Ground {
       if (deep >= 0 && found === -1) found = n;
       free = Math.min(free, -deep);
     }
-    const blurred = this.blurred(cell);
+    if (found === -1) found = MIXED;
     const part = (deep: number): number => Math.min(1, Math.max(0, 0.5 + deep / (4 * cell)));
     for (let c = 0; c < MANY; c++) {
       const by = part(made[c]!) * (1 - blurred) + this.#whole[c]! * blurred;
@@ -312,21 +348,33 @@ export class Ground {
     return ease((cell / this.#piece - 0.35) / 1.1);
   }
   /** How far it is to the nearest bank of a river, in metres. It is less than nothing in the water. */
-  bank(p: Vec): number {
-    if (this.sea) return Number.NEGATIVE_INFINITY;
-    this.#look(p);
-    return this.#off;
+  bank(p: Vec, inland = Number.POSITIVE_INFINITY, cell = 0): number {
+    if (this.sea) return inland < 0 ? inland : Number.NEGATIVE_INFINITY;
+    this.#look(p, cell);
+    return Math.min(this.#off, inland);
   }
 }
 
 /** How much of a hill is left so far from the bank of a river, from 0 to 1. */
 const worn = (off: number, valley: number, bank: number): number =>
   0.08 * ease(off / bank) + 0.92 * ease(off / valley);
-/** How high a spot is, from the hollows to the hills. */
-function hill(p: Vec, radius: number): number {
+/** How high a spot is, from the hollows to the hills. Those that are finer than such cells are left out. */
+function hill(p: Vec, radius: number, cell = 0): number {
   const s = radius / HILLS;
-  return Math.min(1, Math.max(0, 0.5 + 0.95 * land(p[0] * s, p[1] * s, p[2] * s, RELIEF, 4)));
+  const times = cell ? Math.min(4, Math.max(0, Math.ceil(Math.log2(HILLS / cell)))) : 4;
+  if (!times) return 0.5;
+  // each has half of what the one before it has, and all of them together have 1
+  const all = (2 - 0.5 ** (times - 1)) / 1.875;
+  return Math.min(1, Math.max(0, 0.5 + 0.95 * all * land(p[0] * s, p[1] * s, p[2] * s, RELIEF, times)));
 }
+/** How far a spot is from the middle of the nearest river of one sort, in metres, with a sign for the side it is on. */
+export function asideOf(sort: number, p: Vec, radius: number): number {
+  const { apart, seed } = RIVERS[sort]!;
+  const s = radius / apart;
+  return (land(p[0] * s, p[1] * s, p[2] * s, seed, 2) * apart) / STEEP;
+}
+/** Whether a setting is a piece of the sea. */
+export const isSea = ({ patches }: Setting): boolean => patches.at(-1)?.like === 'water';
 /** Somewhere on the whole ball. */
 function anywhere(a: number, b: number): Vec {
   const z = a * 2 - 1;

@@ -10,10 +10,11 @@ import {
   wideOf,
 } from './cells.ts';
 import { land, mix, seedOf } from './chance.ts';
-import { Charted, type Near } from './chart.ts';
-import { Ground } from './ground.ts';
+import { Charted, type Near, type Side } from './chart.ts';
+import { Ground, isSea } from './ground.ts';
 import { Growing } from './growing.ts';
 import type { Kind, Nature, Setting } from './rules.ts';
+import { Shore, Shored } from './shore.ts';
 import { has, type Lived, type Sown, sownIn } from './sown.ts';
 import type { Kept, Tile } from './tile.ts';
 
@@ -30,6 +31,8 @@ export interface Place {
   readonly ground: Ground;
   /** The spot that it is round, if it is. */
   readonly middle: Vec | undefined;
+  /** Whether it is a piece of the sea, and not of the land. */
+  readonly sea: boolean;
   readonly sown: readonly Sown[];
   /** For each patch, what was built there without a plan, so that nothing else grows in it. */
   readonly built: readonly (readonly Sown[])[];
@@ -60,6 +63,8 @@ const [WINDS, BENDS] = [0.55, 40_000];
 /** The pieces in which a land turns from one thing into another are about so wide, in metres. */
 const PIECE = 500;
 const ease = (u: number): number => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
+/** Nothing that lives is older than this, in years. */
+const OLDEST = 5000;
 /** A little while before or after a year, however long ago it is. */
 const moment = (year: number): number => 1e-6 + Math.abs(year) * 1e-12;
 
@@ -72,9 +77,11 @@ export class Seeds {
   readonly #grounds = new Map<Setting, Ground>();
   readonly #sown: ReadonlyMap<Setting, readonly Sown[]>;
   readonly #radius: number;
+  readonly #shores: Shored | undefined;
 
   constructor(nature: Nature, radius = EARTH) {
     this.#radius = radius;
+    this.#shores = nature.shores && new Shored(nature.shores, radius);
     this.names = Object.keys(nature.kinds);
     this.kinds = Object.values(nature.kinds);
     this.#sown = sownIn(nature, this.names, radius);
@@ -110,7 +117,7 @@ export class Seeds {
       const [begins, ends] = [turn(from, comes(stead)), turn(to, comes(next ?? stead))];
       const groundOf = (): Ground => this.#groundOf(setting);
       place = {
-        ...{ setting, middle, sown, built, on, followed: !!next, begins, ends },
+        ...{ setting, middle, sea: isSea(setting), sown, built, on, followed: !!next, begins, ends },
         get ground() {
           return groundOf();
         },
@@ -127,18 +134,32 @@ export class Seeds {
     }
     return ground;
   }
-  /** The settings that a round piece of ground is ever in, with the smallest first. */
-  #around(p: Vec, wide: number): Place[] {
+  /** The numbers that a map has near a round piece of ground, for the land as well as for the sea if there is a shore. */
+  #codesOf(chart: Charted, p: Vec, reach: number): ReadonlySet<number> {
+    if (!this.#shore) return chart.around(p, reach);
+    if (this.#shore.none) return chart.around(p, reach, this.#side(p));
+    return new Set([...chart.around(p, reach, 'land'), ...chart.around(p, reach, 'sea')]);
+  }
+  /** The settings that a round piece of ground is in at some time from one year to another, with the smallest first. */
+  #around(p: Vec, wide: number, from: number, to: number): Place[] {
     const size = ({ setting: { where } }: Stead): number =>
       !where ? 3e9 : 'at' in where ? where.within : 2e9;
     const near = new Map<Charted, ReadonlySet<number>>();
+    const around = (chart: Charted): ReadonlySet<number> => {
+      const codes = near.get(chart) ?? this.#codesOf(chart, p, wide / this.#radius);
+      near.set(chart, codes);
+      return codes;
+    };
     return this.#steads
-      .filter(({ setting: { where }, on }) => {
-        if (on) {
-          const codes = near.get(on.chart) ?? on.chart.around(p, wide / this.#radius);
-          near.set(on.chart, codes);
-          return meets(on.codes, codes);
-        }
+      .filter((stead) => {
+        // a tree can stand on from one setting to the next, so those just before and after count as well
+        const over = Math.max(OLDEST, comes(stead));
+        if (stead.from - over > to || stead.to + over < from) return false;
+        const {
+          setting: { where },
+          on,
+        } = stead;
+        if (on) return meets(on.codes, around(on.chart));
         if (!where || !('at' in where)) return true;
         return this.#far(p, fromLonLat(where.at)) < where.within * (1 + EDGE) + wide;
       })
@@ -154,6 +175,30 @@ export class Seeds {
     return Math.min(1, Math.max(0, 0.5 + 0.9 * land(p[0] * s, p[1] * s, p[2] * s, seed, 2)));
   }
 
+  /** The shores near the piece of ground that is being grown. */
+  #shore: Shore | undefined;
+  #dry: Vec | undefined;
+  #inland = Number.POSITIVE_INFINITY;
+  /** How far inland a spot is, in metres. It is less than nothing in the sea and in a lake, which `inLake` tells apart. */
+  inland(p: Vec): number {
+    if (p !== this.#dry) {
+      this.#dry = p;
+      this.#inland = this.#shore?.inland(p) ?? Number.POSITIVE_INFINITY;
+    }
+    return this.#inland;
+  }
+  get inLake(): boolean {
+    return !!this.#shore?.lake;
+  }
+  #side(p: Vec): Side {
+    if (!this.#shore) return 'all';
+    return this.inland(p) > 0 || this.inLake ? 'land' : 'sea';
+  }
+  #goTo(p: Vec, wide: number): void {
+    this.#shore = this.#shores && new Shore(this.#shores, p, wide);
+    [this.#dry, this.#asked] = [undefined, undefined];
+  }
+
   readonly #near: Near = { codes: new Uint16Array(4), parts: new Float64Array(4) };
   #asked: Vec | undefined;
   #chart: Charted | undefined;
@@ -162,7 +207,7 @@ export class Seeds {
   #codeAt(chart: Charted, p: Vec): number {
     if (p === this.#asked && chart === this.#chart) return this.#code;
     const { codes, parts } = this.#near;
-    chart.near(p, this.#near);
+    chart.near(p, this.#near, this.#side(p));
     [this.#asked, this.#chart, this.#code] = [p, chart, codes[0]!];
     if (codes[1] === codes[0] && codes[2] === codes[0] && codes[3] === codes[0]) return this.#code;
     const s = this.#radius / BENDS;
@@ -178,9 +223,10 @@ export class Seeds {
   }
 
   /** Whether a spot is inside the border of a setting, at any date. */
-  #has({ setting: { where }, middle, on }: Place, p: Vec): boolean {
+  has({ setting: { where }, middle, sea, on }: Place, p: Vec): boolean {
     if (on) return on.codes.has(this.#codeAt(on.chart, p));
     if (!where || !('at' in where)) return true;
+    if (this.#shore && sea !== (this.#side(p) === 'sea')) return false;
     const far = this.#far(p, middle!) / where.within - 1;
     if (Math.abs(far) > EDGE) return far < 0;
     return far < EDGE * (2 * this.#clump(p, (where.within * 2 * EDGE) / RAGS, BORDER) - 1);
@@ -196,7 +242,7 @@ export class Seeds {
   /** Which of the settings round a spot it is in at a date, or -1. */
   at(all: readonly Place[], p: Vec, year: number): number {
     return all.findIndex(
-      (k) => this.#has(k, p) && this.#turned(k.begins, p, year) && !this.#turned(k.ends, p, year),
+      (k) => this.has(k, p) && this.#turned(k.begins, p, year) && !this.#turned(k.ends, p, year),
     );
   }
   /** How much of each setting there is at a spot, where one goes over into the next, in space as in time. */
@@ -206,8 +252,9 @@ export class Seeds {
     let shared = -1;
     let chart: Charted | undefined;
     const { codes, parts } = this.#near;
+    const side = this.#side(p);
     for (let n = 0; n < all.length; n++) {
-      const { setting, middle, begins, ends, on, followed } = all[n]!;
+      const { setting, middle, sea, begins, ends, on, followed } = all[n]!;
       const { where } = setting;
       const now = left > 1e-3 && year > begins.year - begins.over && year < ends.year + ends.over;
       out[n] = 0;
@@ -216,7 +263,7 @@ export class Seeds {
         if (shared < 0) shared = left;
         if (on.chart !== chart) {
           chart = on.chart;
-          chart.near(p, this.#near);
+          chart.near(p, this.#near, side);
           this.#asked = undefined;
         }
         let part = 0;
@@ -227,7 +274,9 @@ export class Seeds {
         continue;
       }
       let part = 1;
-      if (where && 'at' in where) part = ease((1 + EDGE - this.#far(p, middle!) / where.within) / (2 * EDGE));
+      if (where && side !== 'all' && sea !== (side === 'sea')) part = 0;
+      else if (where && 'at' in where)
+        part = ease((1 + EDGE - this.#far(p, middle!) / where.within) / (2 * EDGE));
       if (part) part *= gone(begins, year) * (followed ? 1 : 1 - gone(ends, year));
       out[n] = left * part;
       left *= 1 - part;
@@ -240,12 +289,12 @@ export class Seeds {
    */
   #years(all: readonly Place[], n: number, p: Vec, from: number, to: number): [number, number] | undefined {
     const own = all[n]!;
-    if (!this.#has(own, p)) return undefined;
+    if (!this.has(own, p)) return undefined;
     let begins = this.#turns(own.begins, p);
     let ends = this.#turns(own.ends, p);
     for (let k = 0; k < n; k++) {
       const over = all[k]!;
-      if (!this.#has(over, p)) continue;
+      if (!this.has(over, p)) continue;
       const [a, b] = [this.#turns(over.begins, p), this.#turns(over.ends, p)];
       if (a > from) ends = Math.min(ends, a);
       else if (b <= to) begins = Math.max(begins, b);
@@ -257,7 +306,7 @@ export class Seeds {
   #same(place: Place | undefined, sown: Sown, base: number, part: number, p: Vec): boolean {
     const like = place?.sown.filter((s) => s.salt === sown.salt && s.level === sown.level);
     if (!like?.length) return false;
-    const patch = place!.ground.patch(p);
+    const patch = place!.ground.patch(p, this.inland(p), this.inLake);
     const row = like.find((s) => s.patch === patch);
     return !!row && has(base, (row.part / sown.part) * part);
   }
@@ -310,9 +359,15 @@ export class Seeds {
     year: number,
   ): { readonly setting: Setting; readonly patch: Setting['patches'][number] | undefined } | undefined {
     const p = fromLonLat(at);
-    const all = this.#around(p, 0);
+    this.#goTo(p, 0);
+    const all = this.#around(p, 0, year, year);
     const place = all[this.at(all, p, year)];
-    return place && { setting: place.setting, patch: place.setting.patches[place.ground.patch(p)] };
+    return (
+      place && {
+        setting: place.setting,
+        patch: place.setting.patches[place.ground.patch(p, this.inland(p), this.inLake)],
+      }
+    );
   }
 
   /**
@@ -323,7 +378,8 @@ export class Seeds {
     const middle = middleOf(cell);
     const wide = wideOf(cell.level, this.#radius);
     const round = wide * 0.9;
-    const all = this.#around(middle, round);
+    this.#goTo(middle, round);
+    const all = this.#around(middle, round, from, to);
     const year = (from + to) / 2;
     const setting = all[this.at(all, middle, year)]?.setting;
     if (!setting) return undefined;
@@ -345,13 +401,13 @@ export class Seeds {
         ends.year - ends.over / 2 > to &&
         (where && 'at' in where
           ? this.#far(middle, place.middle!) + round < where.within * (1 - EDGE)
-          : !on || holds(on.codes, on.chart.around(middle, round / this.#radius)));
+          : !on || holds(on.codes, this.#codesOf(on.chart, middle, round / this.#radius)));
       if (covers) break;
     }
     return {
       ...{ id: nameOf(cell), cell, level: cell.level, at: toLonLat(middle), wide },
       ...{ ground: g.ground, things: g.things(this.names), streets: g.streets() },
-      ...{ setting, from, to, brief, since: 0 },
+      ...{ setting, settings: all.map((k) => k.setting), from, to, brief, since: 0 },
     };
   }
 }

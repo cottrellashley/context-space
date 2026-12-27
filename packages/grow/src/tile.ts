@@ -42,8 +42,10 @@ export interface Tile {
     readonly bare: Uint8Array;
     /** From 0 to 255 for each point: how much the pieces are too small to be told apart, so that borders must be soft. */
     readonly soft: Uint8Array;
-    /** How far it is from each point to the bank of a known water, in metres. It is less than nothing in the water. */
+    /** How far it is from each point to the nearest bank or shore, in metres. It is less than nothing in the water. */
     readonly bank: Float32Array;
+    /** How far inland each point is, in metres. It is less than nothing in the sea and in a lake. */
+    readonly shore: Float32Array;
     /**
      * Rivers that nobody wrote down, four sorts of them, so four numbers to a point: how far it is from the middle of the
      * nearest one of each sort, in metres, and half its width there. The sign says on which side of it the point is. So a
@@ -51,7 +53,11 @@ export interface Tile {
      */
     readonly aside: Float32Array;
     readonly half: Float32Array;
-    /** Which patch of its setting each point is in. */
+    /**
+     * Which of the `settings` each point is in, and which patch of that. Less than nothing is none: -2 for water, -3 for a
+     * beach, and -4 where the patches are too small to be told apart.
+     */
+    readonly whose: Int8Array;
     readonly patch: Int8Array;
   };
   readonly things: Things;
@@ -70,8 +76,9 @@ export interface Tile {
         readonly y: number;
       }
     | undefined;
-  /** The setting that its middle is in. */
+  /** The setting that its middle is in, and all that it may have a part of. */
   readonly setting: Setting;
+  readonly settings: readonly Setting[];
   /** From which year to which it holds, and how many years something had to last to be on it. */
   readonly from: number;
   readonly to: number;

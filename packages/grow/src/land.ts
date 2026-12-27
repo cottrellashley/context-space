@@ -1,5 +1,6 @@
 import {
   type Cell,
+  cellAt,
   EARTH,
   frameAt,
   fromLonLat,
@@ -12,6 +13,7 @@ import {
   type Vec,
   wideOf,
 } from './cells.ts';
+import type { Hand } from './hands.ts';
 import type { Nature, Setting } from './rules.ts';
 import { Seeds } from './seeds.ts';
 import { shown } from './show.ts';
@@ -34,6 +36,8 @@ export interface Look {
   readonly speed?: number;
   /** Whether a ball can be in the picture, by its middle in metres from the spot, and by its size. Left out, all are. */
   sees?(at: Vec, wide: number): boolean;
+  /** For a picture of one moment: all of it is grown before `look` comes back, however long that takes. */
+  readonly whole?: boolean;
 }
 /** What a reader who goes straight on will get into: something that stands there, or else the ground. */
 export interface Aim {
@@ -58,6 +62,8 @@ const LAST = 27;
 const [KEEP, BACK] = [160, 3];
 /** The next finer squares are grown a little before they are wanted, in levels. */
 const AHEAD = 0.4;
+/** So many squares are given to one hand at a time, so that it never has to wait for the next. */
+const HANDFUL = 2;
 /** A thing is chosen when the view is so many metres wide, if it is no further from the middle than this part of it. */
 const [CHOOSE, WITHIN, GROUND] = [600, 0.35, 3];
 
@@ -87,7 +93,11 @@ interface Eye {
  * to chance, whoever comes back finds everything as it was.
  */
 export class Land {
-  readonly #seeds: Seeds;
+  /** Only made if something has to be grown here, and not by a hand. */
+  #own: Seeds | undefined;
+  readonly #hands: readonly Hand[];
+  /** What the hands have been asked for. */
+  readonly #sent = new Set<string>();
   readonly #nature: Nature;
   readonly #radius: number;
   readonly #now: () => number;
@@ -114,22 +124,48 @@ export class Land {
       readonly now?: () => number;
       /** What the records know to have been somewhere. It has the place to itself. */
       readonly known?: (at: LonLat, reach: number, year: number) => readonly Kept[];
+      /** Who grows the squares. Without any they are grown here, a few in every frame. `hands()` makes some. */
+      readonly hands?: readonly Hand[];
     } = {},
   ) {
     this.#nature = nature;
     this.#radius = o.radius ?? EARTH;
-    this.#seeds = new Seeds(nature, this.#radius);
+    this.#hands = o.hands ?? [];
     this.#budget = o.budget ?? 4;
     this.#now = o.now ?? (() => performance.now());
     this.#known = o.known;
   }
 
-  /** What is written about one spot at one date, for whoever wants to read the rules that it is grown from. */
+  get #seeds(): Seeds {
+    this.#own ??= new Seeds(this.#nature, this.#radius);
+    return this.#own;
+  }
+
+  /**
+   * What is written about one spot at one date, for whoever wants to read the rules that it is grown from. If hands do the
+   * growing, it is only known for what is in view.
+   */
   rules(
     at: LonLat,
     year: number,
   ): { readonly setting: Setting; readonly patch: Setting['patches'][number] | undefined } | undefined {
-    return this.#seeds.rules(at, year);
+    if (!this.#hands.length) return this.#seeds.rules(at, year);
+    const p = fromLonLat(at);
+    let best: Tile | undefined;
+    for (const tile of this.#out) {
+      if (best && tile.level <= best.level) continue;
+      if (nameOf(cellAt(p, tile.level)) === tile.id) best = tile;
+    }
+    if (!best) return undefined;
+    const { n, at: points, whose, patch } = best.ground;
+    const [x, y] = inFrame(frameAt(fromLonLat(best.at)), p, this.#radius);
+    let [near, k] = [Number.POSITIVE_INFINITY, 0];
+    for (let i = 0; i < n * n; i++) {
+      const far = Math.hypot(points[i * 3]! - x, points[i * 3 + 1]! - y);
+      if (far < near) [near, k] = [far, i];
+    }
+    const setting = best.settings[whose[k]!];
+    return setting && { setting, patch: setting.patches[patch[k]!] };
   }
 
   /**
@@ -137,6 +173,12 @@ export class Land {
    * fine as there has been time for.
    */
   look(look: Look): readonly Tile[] {
+    // each time there can be one more level to be seen
+    for (let i = 0; this.#see(look) && look.whole && i < LAST * 2; i++);
+    return this.#out;
+  }
+  /** Puts the view together from what there is, and has more of it grown. Says how much of it was missing or old. */
+  #see(look: Look): number {
     this.#frames++;
     this.#look = look;
     // while time goes by, a square holds for the next few seconds
@@ -146,8 +188,9 @@ export class Land {
     const eye = eyeOf(look, this.#radius);
     for (let side = 0; side < 6; side++) this.#cover({ side, level: 0, i: 0, j: 0 }, eye);
     for (const tile of this.#out as { since: number }[]) tile.since ||= this.#now();
+    const some = this.#wants.filter((w) => w.when < 2).length;
     this.#grow();
-    return this.#out;
+    return some;
   }
 
   /** Puts together what there is for a square, and asks for what is not there. Says whether all of it is covered. */
@@ -216,7 +259,7 @@ export class Land {
     this.#wants.push({ cell, far, when, from: from ?? Math.floor(year / this.#span) * this.#span });
   }
 
-  /** Grows as many squares as there is time for in one frame, and at least one. */
+  /** Grows as many squares as there is time for in one frame, and at least one, or gives them to whoever has a hand free. */
   #grow(): void {
     const wants = this.#wants;
     this.missing = wants.filter((w) => w.when === 0).length;
@@ -226,24 +269,42 @@ export class Land {
     wants.sort((a, b) => a.when - b.when || a.cell.level - b.cell.level || a.far - b.far);
     const start = this.#now();
     const [span, brief] = [this.#span, this.#span / 3];
+    const here = this.#look.whole || !this.#hands.length;
     for (const { cell, when, from } of wants) {
       const name = nameOf(cell);
+      const hand = here ? undefined : this.#free();
+      if (!here && !hand) break;
+      if (hand && this.#sent.has(name)) continue;
       const wide = wideOf(cell.level, this.#radius);
-      const known = this.#known?.(toLonLat(middleOf(cell)), wide, from) ?? [];
+      const kept = this.#known?.(toLonLat(middleOf(cell)), wide, from) ?? [];
       const to = from + span;
-      const tile = this.#seeds.grow(cell, from, to, brief, known);
-      const own = this.#squares.get(name);
-      if (!own) {
-        this.#squares.set(name, { tile, next: undefined, from, to, brief, used: this.#frames });
-      } else if (when === 2) {
-        own.next = { tile, from, to };
-      } else {
-        this.#take(own, tile, from, to);
+      if (hand) {
+        this.#sent.add(name);
+        hand.grow({ cell, from, to, brief, kept }, (tile) => {
+          this.#sent.delete(name);
+          this.#put(name, when, tile, from, to, brief);
+        });
+        continue;
       }
+      this.#put(name, when, this.#seeds.grow(cell, from, to, brief, kept), from, to, brief);
       if (when === 0) this.missing--;
       if (when < 2) this.behind--;
-      if (this.#now() - start > this.#budget) break;
+      if (!this.#look.whole && this.#now() - start > this.#budget) break;
     }
+    this.#forget();
+  }
+  /** The hand that has the least to do, if it can take one more. */
+  #free(): Hand | undefined {
+    const hand = this.#hands.reduce((a, b) => (b.busy < a.busy ? b : a));
+    return hand.busy < HANDFUL ? hand : undefined;
+  }
+  #put(name: string, when: 0 | 1 | 2, tile: Tile | undefined, from: number, to: number, brief: number): void {
+    const own = this.#squares.get(name);
+    if (!own) this.#squares.set(name, { tile, next: undefined, from, to, brief, used: this.#frames });
+    else if (when === 2) own.next = { tile, from, to };
+    else this.#take(own, tile, from, to);
+  }
+  #forget(): void {
     if (this.#squares.size <= KEEP) return;
     // those that nobody has looked at for the longest time are forgotten
     const old = [...this.#squares].filter(([, h]) => h.used < this.#frames);

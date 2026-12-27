@@ -9,4 +9,4 @@ export {
   zoneAt,
 } from './find.ts';
 export type * from './types.ts';
-export { wholeEarth } from './whole.ts';
+export { type Coasts, wholeEarth } from './whole.ts';
