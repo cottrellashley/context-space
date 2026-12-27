@@ -7,9 +7,9 @@ This is the build order for the vision in [vision.md](vision.md), with the decis
 The first two stages settle what is wanted, using previews that will be thrown away. Everything from stage 3 onward is built from the ground up. No dates are set.
 
 1. **React to working models.** Quick previews show one idea at a time to react to. Small experiments answer the hard technical questions: one mapping for the space and the field, physics beside a clock that can be scrubbed, switching the subject, drawn 3D on an ordinary laptop, one journey from the mini-map into the open world, the small chart and its disc of kinds, the universe and the mind open together, one person added to the world as data alone, a speed of time that follows the view, and one thing seen in the universe, in mathematics and in the mind, one zoom that generates what it meets, and the state of the whole universe read straight from a date.
-   - Done when every conflict in the laws has been tried in a working model.
+   - Done when every conflict that the laws list under "Needs a working model" has been tried in one.
 2. **Agree the laws.** Each reaction is written down as a law that can be tested.
-   - Done when no conflict is open and the owner has agreed to the laws. The rebuild does not start before that.
+   - Done when the owner has chosen how the world looks, no conflict is left that needs a working model, and the owner has agreed to the laws. The rebuild does not start before that.
 3. **Build the engine core from scratch.** It is a block universe: given any date, it returns the state of everything, without playing through what came before. The smooth way from any event to any other comes first: loading ahead, and a boundary of compute and detail around where the view is. On top of that is one view (scale, time, the chosen object and the lens), assets with coordinates, the clock, the camera, 3D rendering, lenses, phases, physics and the field. It serves the universe, the map and the world of the mind. Everything a person can do in it can also be done by an agent, through one clear set of actions, so that the agent does not have to be added on later. Only code and data that proved themselves are carried over.
    - Done when a journey between any two events is smooth, when any date gives the same universe from whichever side it is reached, when a new asset appears at its right time and place from a filled-in recipe alone, with its tags and a page, when someone who has never seen the engine's code can add one, and a person can zoom from a galaxy to an object on the Earth and back without a break, smoothly, on an ordinary laptop.
 4. **Prove it on the Earth, from continents to one life.** The view is centred on the Earth, and opens out to the young Solar System before the Earth exists. One Earth carries the moving continents, the rise and fall of nations, and the life of Benjamin Franklin. The speed of time follows the view, and the first lens is civilisations.
@@ -65,7 +65,7 @@ The first two stages settle what is wanted, using previews that will be thrown a
 
 ## Rules that hold throughout
 
-- The three axes are settled: scale, complexity and time. Whether the pile of ages stays is open, in conflict C2 of the laws.
+- The three axes are settled: scale, complexity and time. The mini-map is one chart that changes with the date, and not a pile of ages.
 - Everything must be readable at a glance.
 - The world keeps a drawn look, now in three dimensions. How it is lit is open, in conflict C1 of the laws. The Space is never laid out as circles or hills.
 - Nothing that teaches is made up. It comes from the sources and says which.
