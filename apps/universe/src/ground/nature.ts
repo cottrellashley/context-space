@@ -38,7 +38,7 @@ const SNOW: Readonly<Record<string, number>> = {
 /** What has leaves that one can go into, the best first. */
 const LEAFY: readonly Kind['shape'][] = ['broadleaf', 'shrub', 'herb', 'palm', 'fern', 'tree-fern'];
 /** The leaf that is come to: of what there is most of, in the largest part of the land that has any. */
-function leafOf(s: Setting, kinds: ReadonlyMap<string, Kind>): { leaf: Leaf; tree: boolean } | undefined {
+function leafOf(s: Setting, kinds: ReadonlyMap<string, Kind>): { leaf: Leaf; tree?: string } | undefined {
   for (const shape of LEAFY)
     for (const p of [...s.patches].sort((a, b) => b.share - a.share)) {
       const [most] = p.holds
@@ -55,7 +55,7 @@ function leafOf(s: Setting, kinds: ReadonlyMap<string, Kind>): { leaf: Leaf; tre
           long: tree ? 0.15 : 0.08,
           lobes,
         },
-        tree,
+        ...(tree && { tree: k.id }),
       };
     }
   return undefined;
@@ -126,6 +126,7 @@ export async function gather(): Promise<Found> {
         trees: !!leaf?.tree,
         snow: SNOW[wild.setting.id] ?? 0,
         ...(leaf && { leaf: leaf.leaf }),
+        ...(leaf?.tree && { tree: leaf.tree }),
       };
     },
     steps,

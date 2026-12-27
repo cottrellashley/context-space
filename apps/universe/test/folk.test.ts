@@ -5,6 +5,7 @@ import type { Kind } from '../../../packages/nature/src/index.ts';
 import { creatureOf, flierOf } from '../src/ground/creatures.ts';
 import { beastOf } from '../src/ground/fauna.ts';
 import { personOf, SHADES, seedOf, shadeOf } from '../src/ground/folk.ts';
+import { models } from '../src/ground/models.ts';
 import { coats } from '../src/ground/tables.ts';
 
 const kinds: readonly Kind[] = JSON.parse(
@@ -69,5 +70,23 @@ describe('the people and the animals', () => {
   it('have a coat of the right colour, and not that of a belly or a beak', () => {
     expect(coats(['#23272d', '#f6f2e8', '#e0a848'])).toEqual(['#23272d']);
     expect(coats(['#6f6549', '#96885f', '#55503d'])).toHaveLength(3);
+  });
+});
+
+describe('the trees', () => {
+  it('have a trunk to go up to that goes round the plain one and into the ground', () => {
+    for (const { bole, wood } of [...models.broadleaf, ...models.conifer]) {
+      const [low, high] = height(bole!.data);
+      expect(low).toBeLessThan(-0.01);
+      const far = (data: Float32Array, from: number, to: number): number => {
+        let most = 0;
+        for (let i = 0; i < data.length; i += 14)
+          if (data[i + 1]! >= from && data[i + 1]! <= to)
+            most = Math.max(most, Math.hypot(data[i]!, data[i + 2]!));
+        return most;
+      };
+      expect(far(bole!.data, 0, 0.02)).toBeGreaterThan(far(wood!.data, 0, 0.02));
+      expect(high).toBeGreaterThan(0.6);
+    }
   });
 });

@@ -98,7 +98,12 @@ export const LAND = [
     vec3 v = view * m; vec3 t = toned(c, v, bump * (dark > .5 ? .4 : 1.), dark > .5 ? .3 : .72); 
     // water is ruled, and moves a little
     float shore = min(bank(real, edge.x), edge.z), wet = max(fwidth(shore), .02), e = max(smoothstep(wet, -wet, shore), max(cover.w, rivered(aside, half_, px)));
-    if (e > .0 || shore < wet * 3.) { vec3 s = mix(sea, paper, .25); float u = w.y * .16 + 1.6 * noise(vec3(w * .012, sec * .05)) + .3 * noise(vec3(w * .11, sec * .3)); s = mix(s, ink, cut(u * 3., .22 + .16 * noise(vec3(w * .02, 4.)), 7.) * .5 * smoothstep(110., 45., px)); t = mix(t, s, e); line = max(line * (1. - e), smoothstep(wet * 1.6, wet * .5, abs(shore)) * .75); }
+    if (e > .0 || shore < wet * 3.) { vec3 s = mix(sea, paper, .25); float u = w.y * .16 + 1.6 * noise(vec3(w * .012, sec * .05)) + .3 * noise(vec3(w * .11, sec * .3)); s = mix(s, ink, cut(u * 3., .22 + .16 * noise(vec3(w * .02, 4.)), 7.) * .5 * smoothstep(110., 45., px) * smoothstep(.006, .02, px));
+      // from close by there are smaller waves on those, each kind with a wind of its own, down to ripples of a few millimetres
+      if (px < .04) for (int k = 0; k < 6; k++) { float s_ = .62 * pow(.3, float(k)), big = s_ / px, there = smoothstep(16., 60., big) * smoothstep(1600., 420., big); if (there < .01) continue; float a = .5 * sin(float(k) * 2.4 + .4), go = sec * .22 / sqrt(s_);
+        vec2 q = mat2(cos(a), -sin(a), sin(a), cos(a)) * w / s_; float h = noise(vec3(q * vec2(.55, 1.25) + vec2(0., go * .5), go * .35)) + .4 * noise(vec3(q * vec2(1.5, 2.9) - vec2(go * .3, 0.), go * .6 + 4.));
+        s = mix(s, mix(paper, sea, dark > .5 ? .75 : .1), there * smoothstep(.88, 1.12, h) * .75); s = mix(s, mix(sea, ink, .22), there * smoothstep(.55, .3, h) * .45); s = mix(s, ink, there * cut(h * 5.5 + q.y * .35, .1 + .2 * smoothstep(.9, .4, h), 9.) * .45); }
+      t = mix(t, s, e); line = max(line * (1. - e), smoothstep(wet * 1.6, wet * .5, abs(shore)) * .75); }
     t = mix(t, ink, line * (dark > .5 ? .4 : .62)); t = hazy(t, far / (1. + max(P.y - level, 0.) / 500. + rough)); o = vec4(t, 1.) * fade * smoothstep(spread, spread * .15, length(real));
   }`,
 ] as const;
@@ -130,9 +135,11 @@ export const STAND = [
   in vec3 N, Q, E, tint; in vec2 C; in float far, seed; out vec4 o; uniform int kind; uniform float hull, lobes, clear, bush, leaves, turned, snow, shade;
   const vec3 SHADES_[8] = vec3[8](vec3(.231, .141, .094), vec3(.353, .220, .145), vec3(.478, .306, .200), vec3(.588, .388, .255), vec3(.690, .490, .341), vec3(.788, .604, .455), vec3(.863, .710, .584), vec3(.925, .816, .722));
   float worley(vec2 x) { vec2 i = floor(x), f = fract(x); float d = 9., e = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), q = g + .5 + .75 * (vec2(hash(vec3(i + g, 1.)), hash(vec3(i + g, 2.))) - .5) - f; float k = dot(q, q); if (k < d) { e = d; d = k; } else e = min(e, k); } return sqrt(e) - sqrt(d); }
+  // the same, but it comes round again after so many
+  float plates(vec2 x, float n) { vec2 i = floor(x), f = fract(x); float d = 9., e = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), h = vec2(mod(i.x + g.x, n), i.y + g.y), q = g + .5 + .8 * (vec2(hash(vec3(h, 1.)), hash(vec3(h, 2.))) - .5) - f; float k = dot(q, q); if (k < d) { e = d; d = k; } else e = min(e, k); } return sqrt(e) - sqrt(d); }
   void main() {
     // what would stand right before the eye on its way down opens, so that nothing hides the ground
-    if ((kind < 3 || kind > 4) && far < clear * (hull > 0. ? 3. : 1.4) && far < clear * (hull > 0. ? 3. : .6 + .8 * noise(Q * 14. + seed * 5.))) discard;
+    if ((kind < 3 || (kind > 4 && kind < 7)) && far < clear * (hull > 0. ? 3. : 1.4) && far < clear * (hull > 0. ? 3. : .6 + .8 * noise(Q * 14. + seed * 5.))) discard;
     // and so does a bush that stands beside somebody who is gone up to
     if (kind != 3 && kind != 4 && bush > 0. && far < bush * (hull > 0. ? 1.2 : .7 + .5 * noise(Q * 14. + seed * 5.))) discard;
     // a tree without its leaves is a cloud of twigs
@@ -146,6 +153,11 @@ export const STAND = [
       c = mix(c, mix(hot, ochre, fract(seed * 7.)), turned * .85); c = mix(c, mix(matter, ochre, .35), smoothstep(.5, .1, leaves)); c = mix(c, dark > .5 ? mix(paper, ink, .6) : paper, snow * .8 * smoothstep(.1, .6, Q.y + .3 * g)); }
     else if (kind == 2) { // boards, bricks and slates
       vec3 w = E / max(fwidth(E), vec3(1e-6)); line = (1. - smoothstep(.4, 1.3, min(w.x, min(w.y, w.z)))) * step(E.x + E.y + E.z, 26.); }
+    else if (kind == 7) { // bark: plates that are longer than wide, with cracks between them, and finer ones in those
+      vec2 u = vec2(C.x * 26. / 6.28318 + .8 * noise(vec3(3. * cos(C.x), 3. * sin(C.x), C.y * .9 + seed)), C.y * .8); float px = max(length(fwidth(u)), 1e-6), g = plates(u, 26.), g2 = plates(u * vec2(3., 5.), 78.), g3 = plates(u * vec2(13., 21.), 338.);
+      c = mix(c, mix(c, paper, .35), smoothstep(.1, .6, g) * noise(vec3(u * 2., 3.)) * .8); c = mix(c, mix(c, ink, dark > .5 ? -.25 : .5), smoothstep(.2, .02, g) * smoothstep(.5, .1, px));
+      bump = -.9 * smoothstep(.22, .02, g) * smoothstep(.4, .08, px) - .5 * smoothstep(.16, .02, g2) * smoothstep(.14, .03, px) - .35 * smoothstep(.14, .02, g3) * smoothstep(.035, .008, px) + (fbm(vec3(u * vec2(5., 1.6), 1.)) - .5) * .5;
+      line = smoothstep(px * 1.6, px * .5, g - .03) * smoothstep(.3, .1, px) * .7; }
     else if (kind > 4) { // an animal, or a person and their clothes: a number that comes with each part says which it is
       float m = C.x; int shade_ = int(clamp(seed, 0., .999) * 8.); float own = fract(seed * 8.);
       if (abs(m) < 1. || abs(m - 50.) < 2. || abs(m - 30.) < 1. || abs(m - 40.) < 1.) bump = kind == 5 ? (fbm(Q * vec3(26., 60., 60.)) - .5) * .5 : (fbm(vec3(Q.x * 9. + Q.z * 9., Q.y * 2.6, Q.z * 7. + seed * 9.)) - .5) * .8;

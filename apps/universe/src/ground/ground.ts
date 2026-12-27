@@ -14,6 +14,7 @@ import {
   toLonLat,
   WATER,
 } from '@hkp/grow';
+import type { Kind } from '@hkp/nature';
 import { add, cross, dot, type Mat, type Shape, STILL, turned, type Vec } from '@hkp/solid';
 import { smooth } from '../eye.ts';
 import type { Chip, Program } from '../gl.ts';
@@ -33,6 +34,9 @@ const UP = 2.7;
 const upOf = (s: Scene): number => (s.trees ? UP : s.leaf ? 0.45 : 0);
 /** How far the light falls in from the straight way down, which is how the leaf lies. */
 export const LEAN = 0.72;
+
+/** The tree over the spot, which the twig hangs from, told from there. */
+const SPOT_TREE = { at: [-4.9, -0.05, -2.9] as Vec, tall: 17, wide: 15, turn: [1.1, 0.4, 0] as Vec } as const;
 
 /** What the ground is told for each picture. */
 export interface Look {
@@ -81,11 +85,19 @@ interface Near extends Other {
   readonly turn: Vec;
   /** Whether it stands on a tile, which draws it with the rest until it is gone up to. */
   readonly loose?: true;
+  /** The trunk, if it is a tree. It stays where it is, and the eye comes to its bark. */
+  readonly bole?: Shape;
 }
+/** The bark that is inside has this colour, so the trunk that leads to it has it too. A birch is white, and is not gone into. */
+const BARK = '#7a6a58';
+const barked = (k: Kind | undefined): boolean => !!k?.made.includes('bark') && !/birch/.test(k.id);
+/** How high up its trunk one comes to a tree, and how high its name stands beside it, in metres. */
+const [BREAST, SIGN] = [1.35, 2.3];
 /** What the outside of an animal is called, by its step in the tables of nature. */
 export const COATS: Readonly<Record<string, string>> = {
   ...{ 'skin-human': 'skin', 'skin-mammal': 'skin', 'skin-frog': 'skin', 'skin-soft': 'skin', fur: 'fur' },
   ...{ feather: 'feathers', 'scale-reptile': 'scales', 'scale-fish': 'scales', 'shell-insect': 'shell' },
+  bark: 'bark',
 };
 /** How long it takes to turn from the leaf to somebody else, in seconds. */
 const TURNING = 1.5;
@@ -201,8 +213,8 @@ const GOES: ReadonlySet<string> = new Set(['person', 'beast', 'creature', 'flier
 /** So high over the ground one flies, in metres. */
 const aloft = (look: Kin, seed: number): number => (look.shape === 'flier' ? 4 + 9 * chance(seed, 12, 7) : 0);
 /** Where the eye meets somebody, when it comes down on them as it does on a leaf: on the face of a person, on the side of an animal. */
-function skinOf({ look, kind, seed, at, tall, wide, turn, person }: Near): Vec {
-  const { fine, core } = drawingOf(look, kind, seed);
+function skinOf({ look, kind, seed, at, tall, wide, turn, person, bole }: Near): Vec {
+  const { fine, core } = bole ? { fine: bole, core: BREAST / tall } : drawingOf(look, kind, seed);
   const { data } = fine;
   const [c, s] = [Math.cos(turn[0]), Math.sin(turn[0])];
   const P = (k: number): Vec => {
@@ -295,12 +307,11 @@ export class Ground {
   others(view: Mat): readonly { other: Other; at: Vec; tall: number }[] {
     return this.#near.map((n) => {
       const { awake = 'any' } = n.look;
-      const [x, z] = this.#strolls(n, awake);
+      const [x, z] = n.bole ? [0, 0] : this.#strolls(n, awake);
+      const tall = n.bole ? Math.min(SIGN, n.tall / 2) : n.tall * 1.12;
       const still = n.key === this.#chosen?.key ? 1 - smooth(0, 1, this.#turned) : 1;
-      const p = [x * still, n.tall * 1.12, z * still].map(
-        (v, i) => v + n.at[i]! - this.#eye[i]!,
-      ) as unknown as Vec;
-      return { other: n, at: turned(view, p), tall: n.tall * 1.12 };
+      const p = [x * still, tall, z * still].map((v, i) => v + n.at[i]! - this.#eye[i]!) as unknown as Vec;
+      return { other: n, at: turned(view, p), tall };
     });
   }
   /** How far from its place one of them has walked. It is worked out here as the chip does it, in shaders.ts. */
@@ -564,7 +575,7 @@ export class Ground {
       else if (high > HOLD) this.#spot = [at[0], at[1]];
       if (high > HOLD) this.#homely = !!home;
       this.#housed = false;
-    }
+    } else if (best.wet && !same) this.wet = true; // whoever comes down fast can miss the height at which that is told
     const jumps = this.whole || this.#anew;
     if (this.#anew && !this.#known?.land.missing && !this.#known?.land.behind) this.#anew = false;
     const now = this.#base ?? best.high;
@@ -766,6 +777,63 @@ export class Ground {
     return near;
   }
 
+  /** A tree to go up to: the one that the leaf hangs from, or else the nearest one with bark that stands before the eye. */
+  #tree(known: Known, s: Scene, tiles: readonly Tile[], year: number): readonly Near[] {
+    const [sx, sz] = this.#spot;
+    if (s.trees && s.tree && barked(known.kinds.get(s.tree))) {
+      const { tall, wide, at, turn } = SPOT_TREE;
+      const seed = Math.round(this.#at[0] * 1e3) * 3 + Math.round(this.#at[1] * 1e3) * 11;
+      return [
+        {
+          ...{
+            kind: s.tree,
+            key: `${s.tree} here`,
+            ...told(known, s.tree),
+            seed,
+            look: known.looks[s.tree]!,
+          },
+          ...{ at: [sx + at[0], (this.#base ?? 0) + at[1], sz + at[2]] as Vec, tall, wide, turn },
+          ...{ lean: [0, 0] as const, bole: models.broadleaf[0]!.bole! },
+        },
+      ];
+    }
+    let best: Near | undefined;
+    let least = REACH;
+    for (const tile of tiles) {
+      const { own, off } = this.#lay(tile);
+      if (Math.hypot(off[0] - sx, off[2] - sz) > tile.wide + REACH) continue;
+      const { things } = tile;
+      for (const { kind, first, count } of things.runs) {
+        const look = known.looks[kind];
+        if (look?.shape !== 'broadleaf' && look?.shape !== 'conifer') continue;
+        if (!barked(known.kinds.get(kind))) continue;
+        for (let i = first; i < first + count; i++) {
+          const [a, b] = [things.at[i * 3]!, things.at[i * 3 + 1]!];
+          const y = things.at[i * 3 + 2]! - (a * a + b * b) / 2 / EARTH - 0.03;
+          const at = [0, 1, 2].map(
+            (r) => own[r * 3]! * a + own[r * 3 + 1]! * y - own[r * 3 + 2]! * b + off[r]!,
+          ) as unknown as Vec;
+          // it is looked for a little way before the eye, where it can be seen from above
+          const far = Math.hypot(at[0] - sx, at[2] - sz + 8);
+          if (far > least) continue;
+          const part = grown(year, things.from[i]!, things.to[i]!, known.nature.kinds[kind]!.grows);
+          const tall = things.high[i]! * part;
+          if (tall < 5) continue;
+          least = far;
+          const seed = things.seed[i]!;
+          const list = models[look.shape];
+          best = {
+            ...{ kind, key: `${kind} ${seed}`, ...told(known, kind), seed, look, at, tall },
+            wide: things.wide[i]! * part * (look.shape === 'broadleaf' ? 1.2 : 1),
+            ...{ lean: [0, 0], turn: [things.turn[i]!, chance(seed, 1, 7), 0] },
+            bole: list[Math.floor(chance(seed, 3, 7) * list.length)]!.bole!,
+          };
+        }
+      }
+    }
+    return best ? [best] : [];
+  }
+
   /** For how long those have walked that are up by day, by night and always, in seconds. */
   readonly #walked = { day: 0, night: 0, any: 0 };
   #last = { ago: 0, sec: 0 };
@@ -808,7 +876,13 @@ export class Ground {
     if (key === this.#stood) return;
     this.#stood = key;
     this.#near =
-      high < HOLD && !this.wet ? [...this.#company(known, tiles), ...this.#passing(known, tiles, year)] : [];
+      high < HOLD && !this.wet
+        ? [
+            ...this.#company(known, tiles),
+            ...this.#passing(known, tiles, year),
+            ...this.#tree(known, s, tiles, year),
+          ]
+        : [];
     // from close by nothing may move any more, however much finer the ground gets
     const held = this.#chosen;
     if (held) {
@@ -868,6 +942,11 @@ export class Ground {
     };
     if (high < HOLD && !this.wet)
       for (const one of this.#near) {
+        if (one.bole) {
+          const { at, wide, tall, turn } = one;
+          put(one.bole, 7, 1e6, [...at, wide, tall, wide, ...turn, ...blend(tint(BARK), paper!, 0.1)]);
+          continue;
+        }
         const held = one.key === this.#chosen?.key || undefined;
         if (one.loose && !held) continue;
         lean = one.lean;
@@ -986,7 +1065,8 @@ export class Ground {
     // ---- the tree over the spot, which the twig belongs to
     if (near && s.trees) {
       const m = models.broadleaf[0]!;
-      const row = [mx - 4.9, level - 0.05, mz - 2.9, 15, 17, 15, 1.1, 0.4, 0];
+      const { at, tall, wide, turn } = SPOT_TREE;
+      const row = [mx + at[0], level + at[1], mz + at[2], wide, tall, wide, ...turn];
       put(m.wood!, 0, 1e6, [...row, ...bark], { sway: 0.2 });
       put(m.green, 1, 1e6, [...row, ...blend(life!, ochre!, 0.1)], { sway: 0.35 });
     }
@@ -1232,7 +1312,7 @@ export class Ground {
           clear: 17 * smooth(9, 26, high),
           // the others who stand about only make room for the eye itself
           bush:
-            this.#chosen && !c.held
+            this.#chosen && !c.held && c.kind !== 7
               ? (c.kind > 4 ? 0.7 : 1.6) * clamp(high, 1.2, 6) * smooth(0, 0.3, this.#turned)
               : 0,
           stay: c.held ? smooth(0, 1, this.#turned) : 0,

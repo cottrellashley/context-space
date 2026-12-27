@@ -401,7 +401,7 @@ const sceneAt = (t: number): Scene | undefined => (overLand(t) ? land.scene(t) :
 function lowest(t: number): number {
   const s = sceneAt(t);
   if (!s) return t > 1.2e5 ? 2.2e6 : 4e4;
-  return land.wet ? 40 : s.leaf || groundHere() || land.chosen ? DEEPEST : STANDING;
+  return s.leaf || groundHere() || land.chosen ? DEEPEST : STANDING;
 }
 function closest(id: PlaceId, t: number): number {
   if (!thereIs(id, t)) return standing(id, t) * 0.2;
@@ -631,13 +631,15 @@ const otherDepths = new Map<string, Depths>();
 const GROUNDS: Readonly<Record<string, string>> = {
   ...{ soil: 'soil', sand: 'sand', mud: 'mud', granite: 'rock', 'stone-cobble': 'stone' },
   ...{ schist: 'rock', basalt: 'rock', limestone: 'rock', lava: 'lava' },
-  ...{ ice: 'ice', 'sea-ice': 'ice', snow: 'snow' },
+  ...{ ice: 'ice', 'sea-ice': 'ice', snow: 'snow', water: 'water', 'sea-water': 'water' },
 };
 /** The ground that one can go into at the spot. */
-const groundHere = (): string | undefined =>
-  !land.wet && land.under && GROUNDS[land.under] ? land.under : undefined;
+function groundHere(): string | undefined {
+  if (land.wet) return /(^|-)sea(-|$)/.test(land.scene(is.ago)?.id ?? '') ? 'sea-water' : 'water';
+  return land.under && GROUNDS[land.under] ? land.under : undefined;
+}
 /** Whether the way down leads into the ground: because the reader chose it, or because nothing there has a leaf. */
-const intoGround = (s: Scene | undefined): boolean => !!groundHere() && (land.below || !s?.leaf);
+const intoGround = (s: Scene | undefined): boolean => !!groundHere() && (land.below || land.wet || !s?.leaf);
 /** What is inside the thing that the way down leads into. */
 function depthsHere(): Depths | undefined {
   const { chosen } = land;
@@ -1218,15 +1220,17 @@ function draw(dt: number): void {
       const words_ = taken();
       for (const { other, at: v, tall } of land.others(M)) {
         if (!other.made || other.key === land.chosen?.key || told.has(other.name) || v[2] >= -0.5) continue;
-        const [x, y] = page(v);
+        const [on, y] = page(v);
         // over the head, or at the feet where there are words already
         const half = other.name.length * 5.2 + 8;
+        // the name of what stands at the side of the page moves in a little
+        const x = Math.min(Math.max(on, half), W - half);
         const free = (mid_: number): boolean =>
           !words_.some(
             (b) => x + half > b.x && x - half < b.x + b.w && mid_ + 9 > b.y && mid_ - 9 < b.y + b.h,
           );
         const place_ = [y - 8, y + (tall * focal) / -v[2] + 12].find(free);
-        if (place_ === undefined || x < half || x > W - half || y < 0 || y > H) continue;
+        if (place_ === undefined || on < 0 || on > W || y < 0 || y > H) continue;
         told.add(other.name);
         const to = (): void => meetIt(other.key);
         list.push({ key: `other:${other.name}`, text: other.name, x, y: place_, size: 15, rank: 4, to });
@@ -1374,7 +1378,8 @@ function onGround(): { readonly name: string; readonly say: string } | undefined
   const level = deep ? depthsHere()?.here : undefined;
   if (s && level) return { name: level.name, say: `${level.say} ${SURE[level.sure]}`.trim() };
   if (s && land.chosen && eye.high < 30) return land.chosen;
-  if (eye.high > 0.9 || !s) return s;
+  // a drop is only one from close by
+  if (eye.high > (land.wet ? 0.04 : 0.9) || !s) return s;
   const own = intoGround(s) ? chain(land.steps, groundHere()!)[0] : undefined;
   return own ?? s.leaf ?? s;
 }
@@ -1477,10 +1482,16 @@ $('#here .down').addEventListener('click', () => {
     fall(now > 1.2e5 ? DATES[0] : DATES[1], undefined, plot);
   } else fall(is.ago, undefined, landing(is.ago));
 });
-/** The land that is nearest to the middle of the view, or Philadelphia. */
-function landing(t: number): Spot | undefined {
+/** From so many degrees off the land one goes down to the open sea, and not to the shore. */
+const OPEN = 4.5;
+/** The land that is nearest to the middle of the view, or the sea if that is wide, or else Philadelphia. */
+function landing(t: number): (Spot & { readonly sea?: true }) | undefined {
   const [lon, lat] = below();
-  for (let r = 0; r < 60; r += 1.5)
+  for (let r = 0; r < 60; r += 1.5) {
+    if (r === OPEN && Math.abs(lat) < 88) {
+      const here = earth.crust(lon, lat, t);
+      if (here) return { ...here, sea: true };
+    }
     for (let k = 0; k < (r ? 12 : 1); k++) {
       const a = (k / 12) * 2 * Math.PI;
       const y = lat + r * Math.sin(a);
@@ -1490,7 +1501,15 @@ function landing(t: number): Spot | undefined {
       const spot = earth.crust(((x + 540) % 360) - 180, y, t);
       if (spot && (t < 1.2e5 || land.dry(spot.lon, spot.lat, t))) return spot;
     }
+  }
   return earth.crust(PHILADELPHIA.lon, PHILADELPHIA.lat, 0);
+}
+/** Whether the way down leads to the sea. It is only asked again once the view or the date has changed enough. */
+let asked = { key: '', sea: false };
+function toSea(t: number): boolean {
+  const key = [...below().map((v) => v.toFixed(1)), t.toPrecision(3)].join();
+  if (key !== asked.key) asked = { key, sea: !!landing(t)?.sea };
+  return asked.sea;
 }
 /** Goes up to somebody near the spot, who then stands still, to where all of them is on the page. */
 function meetIt(key: string): void {
@@ -1860,10 +1879,17 @@ function tell(dt = 0): void {
       ? is.ago > 1.2e5
         ? 'The same spot in 1752'
         : 'The same spot 66 million years ago'
-      : 'Go down to the ground',
+      : way.hidden || !toSea(is.ago)
+        ? 'Go down to the ground'
+        : 'Go down to the water',
   );
   $('#here .into').hidden =
-    !low_ || !!eye.trip || eye.high > 90 || !!(land.chosen && eye.high < 5) || !land.scene(is.ago)?.leaf;
+    !low_ ||
+    !!eye.trip ||
+    eye.high > 90 ||
+    !!(land.chosen && eye.high < 5) ||
+    land.wet ||
+    !land.scene(is.ago)?.leaf;
   // whoever has gone up again chooses anew
   if (eye.high > 120 && !eye.trip) land.below = false;
   const under = groundHere();

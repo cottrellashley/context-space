@@ -34,10 +34,37 @@ const trunk = (m: Maker, to: number, thick: number, lean = 0, cols = 7): void =>
 /** Two shapes for each plant: the wood and the green, each one metre tall. A plain one has fewer corners, for far off. */
 export interface Model {
   readonly wood?: Shape;
+  /** The trunk alone, for whoever stands beside it. */
+  readonly bole?: Shape;
   readonly green: Shape;
   readonly plain?: Shape;
   /** One with next to no corners, for what is only a few pixels high. There are thousands of those on a page. */
   readonly tiny?: Shape;
+}
+/**
+ * The trunk of a tree that is gone up to, which goes round the one that it has from afar. It has roots that spread, and
+ * the two measures of each corner are how far round and how far up it is, both against its thickness, for the bark.
+ */
+function bole(to: number, thick: number, lean: number, k: number): Shape {
+  const m = new Maker();
+  const [rows, cols] = [44, 48];
+  const up = (i: number): number => (i / rows) ** 2.2;
+  m.skin(
+    (i, j) => {
+      const [u, b] = [up(i), (j / cols) * TAU];
+      // as thick as the plain one is there, and a little more
+      const plain = u < 0.12 ? 1.5 - (u / 0.12) * 0.554 : 1 - 0.45 * u;
+      const foot = Math.exp(-u * to * 40);
+      const roots =
+        foot * (0.3 + 0.5 * Math.max(0, Math.sin(b * 5 + k * 2 + 0.8 * Math.sin(b * 2 + k))) ** 2);
+      const r = thick * (plain * 1.12 + roots + 0.05 * wave(Math.cos(b) * 2 + k, Math.sin(b) * 2 + u * 9, k));
+      return [lean * u * u + Math.cos(b) * r, u * (to + 0.02) - 0.02, -Math.sin(b) * r];
+    },
+    rows,
+    cols,
+    (i, j) => [(j / cols) * TAU, (up(i) * (to + 0.02)) / thick],
+  );
+  return m.shape(`bole${to}${k}`);
 }
 function broadleaf(k: number): Model {
   const [wood, green, plain] = [new Maker(), new Maker(), new Maker()];
@@ -74,6 +101,7 @@ function broadleaf(k: number): Model {
   lump(tiny, [0, 0.62, 0], [0.42, 0.38, 0.42], k * 7 + 1, 3, 5);
   return {
     wood: wood.shape(`wood${k}`),
+    bole: bole(0.62, 0.021, 0.03 * (chance(k, 1, 3) - 0.5), k),
     green: green.shape(`green${k}`),
     plain: plain.shape(`plain${k}`),
     tiny: tiny.shape(`tiny${k}`),
@@ -105,6 +133,7 @@ function conifer(k: number): Model {
   return {
     tiny: tiny.shape(`ctiny${k}`),
     wood: wood.shape(`cwood${k}`),
+    bole: bole(0.9, 0.018, 0, k),
     green: green.shape(`cgreen${k}`),
     plain: plain.shape(`cplain${k}`),
   };
