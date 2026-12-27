@@ -125,7 +125,7 @@ function sayMoon() {
   [atAgo(late ? 3.875 : 3.925), 'The blow that made the ring of Imbrium, on the side that faces the Earth.', late ? 'It is disputed. Most now hold that there were [fewer and fewer blows].' : 'This is disputed. Many have held that most of the great blows came in [one late storm] at about this time.'],
   [P + 0.004, 'Smaller stones fall far more often. This one is a kilometre wide.', 'It stands for thousands like it. Nobody knows where each of them fell, or when.'],
   [atSecond(0), 'It hits at seventeen kilometres a second. The stone and the rock under it are gone in a flash.', 'Left alone, the minute after it passes in ten seconds.'],
-  [atSecond(7), 'The ground is thrown up and out in a thin curtain. The hole opens behind it, down to two kilometres and more.', 'Left alone, the minute after the blow passes in ten seconds.'],
+  [atSecond(7), 'The ground is thrown up and out in a thin curtain. The hole opens behind it, until it is more than two kilometres from rim to floor.', 'Left alone, the minute after the blow passes in ten seconds.'],
   [atSecond(50), (n, w) => `The hole has stopped growing. It is ${w} kilometres wide, and all of it was made in less than a minute.`, 'The last of the curtain falls for many minutes more, some of it far away.'],
   [P + (Q - P) * 0.94, 'From far off, the new mark is one among thousands.'],
   [atAgo(3.74), 'Dark lava comes up and fills the low ground. The Moon begins to look as it does now.', 'The outlines of the lava plains are only roughly drawn.']);
