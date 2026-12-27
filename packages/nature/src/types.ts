@@ -74,7 +74,10 @@ export type Cover =
   | 'bare'
   | 'beach'
   | 'river'
-  | 'sea';
+  | 'sea'
+  /** A few huts or tents, and a cluster of houses that is not a town. */
+  | 'camp'
+  | 'village';
 
 export interface Patch extends Known {
   readonly cover: Cover;
@@ -115,6 +118,9 @@ export interface Holds {
   readonly in?: readonly Realm[];
   /** The only half of the Earth where it is found. */
   readonly half?: 'north' | 'south';
+  /** For a living: the only regions of ways.json where it is found, or those where it is not. */
+  readonly only?: readonly string[];
+  readonly not?: readonly string[];
   /** The years in which it is found there, where they are not those of the setting. */
   readonly from?: number;
   readonly to?: number;
@@ -165,6 +171,27 @@ export interface Area extends Known {
   readonly cover: Cover;
   /** Rings, the outer one first. */
   readonly rings: readonly (readonly (readonly [lon: number, lat: number])[])[];
+}
+
+/** The ways of living that archaeologists were asked about, region by region. */
+export type Way = 'foraging' | 'herding' | 'shifting' | 'farming' | 'cities';
+/**
+ * How people lived by one of those ways, in some regions for some time. It is laid over the wild country. How much of the
+ * land it takes comes from peopled.ts and the map in ways.json.
+ */
+export interface Living extends Known {
+  readonly id: string;
+  readonly name: string;
+  readonly way: Way;
+  /** Names of regions in ways.json. */
+  readonly regions: readonly string[];
+  readonly from: number;
+  readonly to: number;
+  /** The land that they made their own. The shares are of that land, and add up to 1. */
+  readonly patches: readonly Patch[];
+  /** What they brought to country that stayed wild, by its cover. The numbers are for where this way of living was the main one. */
+  readonly adds?: readonly { readonly to: readonly Cover[]; readonly holds: readonly Holds[] }[];
+  readonly say: string;
 }
 
 export type Shape =

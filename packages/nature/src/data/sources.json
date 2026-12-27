@@ -83,6 +83,190 @@
   "url": "https://en.wikipedia.org/wiki/Mammoth_steppe",
   "read": "part"
  },
+ "cao-2024": {
+  "cite": "Cao and others, Earth's tectonic and plate boundary evolution over 1.8 billion years, Geoscience Frontiers 2024, and its plate model, CC BY 4.0",
+  "url": "https://zenodo.org/records/13628813",
+  "read": "part"
+ },
+ "scotese-wright-2018": {
+  "cite": "Scotese and Wright, PALEOMAP Paleodigital Elevation Models for the Phanerozoic, 2018, CC BY 4.0",
+  "url": "https://zenodo.org/records/5460860",
+  "read": "part"
+ },
+ "kocsis-scotese-2023": {
+  "cite": "Kocsis and Scotese, PaleoMAP PaleoCoastlines data, with the plate model of the PALEOMAP maps, 2023, CC BY 4.0",
+  "url": "https://zenodo.org/records/7994000",
+  "read": "part"
+ },
+ "terrain-tiles": {
+  "cite": "Mapzen Terrain Tiles on AWS, joined from SRTM, GMTED2010, ETOPO1 and other public elevation maps",
+  "url": "https://registry.opendata.aws/terrain-tiles/",
+  "read": "part"
+ },
+ "grwl-2018": {
+  "cite": "Allen and Pavelsky, Global extent of rivers and streams, Science 2018, and its data GRWL, CC BY 4.0",
+  "url": "https://zenodo.org/records/1297434",
+  "read": "part"
+ },
+ "natural-earth": {
+  "cite": "Natural Earth, rivers and lake centrelines, public domain",
+  "url": "https://www.naturalearthdata.com/",
+  "read": "part"
+ },
+ "stephens-2019": {
+  "cite": "Stephens and others, Archaeological assessment reveals Earth's early transformation through land use, Science 2019, and its data ArchaeoGLOBE",
+  "url": "https://doi.org/10.7910/DVN/CNCANQ",
+  "read": "part"
+ },
+ "hyde-2017": {
+  "cite": "Klein Goldewijk and others, Anthropogenic land use estimates for the Holocene, HYDE 3.2, Earth System Science Data 2017, as summed for 13 parts of the world by Our World in Data",
+  "url": "https://doi.org/10.5194/essd-9-927-2017",
+  "read": "part"
+ },
+ "copernicus-dem": {
+  "cite": "Copernicus DEM GLO-90, European Space Agency and Airbus, 2021, free to use with this name",
+  "url": "https://registry.opendata.aws/copernicus-dem/",
+  "read": "part"
+ },
+ "general-knowledge": {
+  "cite": "General knowledge",
+  "read": "known"
+ },
+ "wiki-banpo-east": {
+  "cite": "Wikipedia, Banpo",
+  "url": "https://en.wikipedia.org/wiki/Banpo",
+  "read": "summary"
+ },
+ "wiki-hemudu-east": {
+  "cite": "Wikipedia, Hemudu culture",
+  "url": "https://en.wikipedia.org/wiki/Hemudu",
+  "read": "summary"
+ },
+ "sannai-maruyama-dwellings-east": {
+  "cite": "Sannai Maruyama Site, Aomori Prefecture, Large pit dwellings",
+  "url": "https://sannaimaruyama.pref.aomori.jp/english/about/remains-dwellings/",
+  "read": "summary"
+ },
+ "carter-2021-angkor-east": {
+  "cite": "Carter and others, Diachronic modeling of the population within the medieval Greater Angkor Region settlement complex, Science Advances 2021",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8104873",
+  "read": "summary"
+ },
+ "worldhistory-djenne-east": {
+  "cite": "World History Encyclopedia, Djenne-Djenno",
+  "url": "https://www.worldhistory.org/Djenne-Djenno/",
+  "read": "summary"
+ },
+ "stronach-yurt-antiquity-east": {
+  "cite": "Stronach, On the Antiquity of the Yurt: Evidence from Arjan and Elsewhere, The Silk Road",
+  "url": "https://edspace.american.edu/silkroadjournal/wp-content/uploads/sites/984/2017/09/On-the-Antiquity-of-the-Yurt.pdf",
+  "read": "summary"
+ },
+ "golson-2017-kuk-east": {
+  "cite": "Ten Thousand Years of Cultivation at Kuk Swamp in the Highlands of Papua New Guinea, ANU Press, chapter 1",
+  "url": "https://press-files.anu.edu.au/downloads/press/n2540/html/ch01.xhtml?referer=2540&page=7",
+  "read": "summary"
+ },
+ "wiki-pa-east": {
+  "cite": "Wikipedia, Pā",
+  "url": "https://en.wikipedia.org/wiki/P%C4%81",
+  "read": "summary"
+ },
+ "wiki-changan-east": {
+  "cite": "Wikipedia, Chang'an",
+  "url": "https://en.wikipedia.org/wiki/Chang%27an",
+  "read": "summary"
+ },
+ "worksinprogress-edo-east": {
+  "cite": "Works in Progress, Samurai city",
+  "url": "https://worksinprogress.co/issue/samurai-city/",
+  "read": "summary"
+ },
+ "nma-budj-bim-east": {
+  "cite": "National Museum of Australia, Budj Bim Cultural Landscape",
+  "url": "https://nma.gov.au/defining-moments/resources/budj-bim-cultural-landscape",
+  "read": "summary"
+ },
+ "lander-russell-2018-africa": {
+  "cite": "Lander and Russell, The archaeological evidence for the appearance of pastoralism and farming in southern Africa, PLoS ONE 2018",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6002040",
+  "read": "summary"
+ },
+ "wiki-longhouse-neolithic": {
+  "cite": "Wikipedia, Neolithic long house",
+  "url": "https://en.wikipedia.org/wiki/Neolithic_long_house",
+  "read": "summary"
+ },
+ "wiki-mureybet": {
+  "cite": "Wikipedia, Mureybet",
+  "url": "https://en.wikipedia.org/wiki/Mureybet",
+  "read": "summary"
+ },
+ "yurt-2017": {
+  "cite": "On the Antiquity of the Yurt, Silk Road Journal",
+  "url": "https://edspace.american.edu/silkroadjournal/wp-content/uploads/sites/984/2017/09/On-the-Antiquity-of-the-Yurt.pdf",
+  "read": "summary"
+ },
+ "wiki-open-field": {
+  "cite": "Wikipedia, Open-field system",
+  "url": "https://en.wikipedia.org/wiki/Open-field_system",
+  "read": "summary"
+ },
+ "ce-longhouse": {
+  "cite": "The Canadian Encyclopedia, Longhouse",
+  "url": "https://thecanadianencyclopedia.ca/index.php/en/article/longhouse",
+  "read": "summary"
+ },
+ "roman-streets-2019": {
+  "cite": "Urban form, infrastructure and spatial organisation in the Roman Empire, Antiquity",
+  "url": "https://www.cambridge.org/core/product/0A1433E14B6469E08B2B027B7C54ED6B/core-reader",
+  "read": "summary"
+ },
+ "plains-horse": {
+  "cite": "Encyclopedia of the Great Plains, University of Nebraska-Lincoln, entry egp.na.038 on the horse",
+  "url": "https://plainshumanities.unl.edu/encyclopedia/doc/egp.na.038.html",
+  "read": "summary"
+ },
+ "wiki-trypillia": {
+  "cite": "Wikipedia, Settlements of the Cucuteni-Trypillia culture",
+  "url": "https://en.wikipedia.org/wiki/Settlements_of_the_Cucuteni%E2%80%93Trypillia_culture",
+  "read": "summary"
+ },
+ "maya-lidar-2018": {
+  "cite": "Canuto and others, lidar survey of northern Guatemala, Science 2018",
+  "url": "https://par.nsf.gov/servlets/purl/10097677",
+  "read": "summary"
+ },
+ "wiki-deir-el-medina": {
+  "cite": "Wikipedia, Deir el-Medina",
+  "url": "https://en.wikipedia.org/wiki/Deir_el-Medina",
+  "read": "summary"
+ },
+ "wiki-anden": {
+  "cite": "Wikipedia, Andén",
+  "url": "https://en.wikipedia.org/wiki/And%C3%A9n",
+  "read": "summary"
+ },
+ "wiki-maloca": {
+  "cite": "Wikipedia, Maloca",
+  "url": "https://en.wikipedia.org/wiki/Maloca",
+  "read": "summary"
+ },
+ "reindeer-2020": {
+  "cite": "Study of ancient and modern reindeer DNA and the start of reindeer herding in Siberia and Fennoscandia, PMC7487228",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7487228",
+  "read": "summary"
+ },
+ "penn-black-tent": {
+  "cite": "Penn Museum, Expedition Magazine, Portable Architecture",
+  "url": "https://www.penn.museum/sites/expedition/portable-architecture/",
+  "read": "summary"
+ },
+ "bristol-dairying": {
+  "cite": "University of Bristol, news of 2012 on the first dairying in Saharan Africa",
+  "url": "https://www.bristol.ac.uk/news/2012/8566.html",
+  "read": "summary"
+ },
  "abrams-2006": {
   "cite": "Abrams, Ecological and ecophysiological attributes and responses to fire in eastern oak forests, USDA Forest Service General Technical Report NRS-P-1, 2006, table 1",
   "url": "https://www.nrs.fs.usda.gov/pubs/gtr/gtr_nrs-p1/abrams_p1_074.pdf",
@@ -132,10 +316,6 @@
   "cite": "Penn Museum, Expedition Magazine, Fulfilling a Prophecy: The Past and Present of the Lenape of Pennsylvania",
   "url": "https://www.penn.museum/sites/expedition/fulfilling-a-prophecy-the-past-and-present-of-the-lenape-of-pennsylvania/",
   "read": "part"
- },
- "general-knowledge": {
-  "cite": "General knowledge",
-  "read": "known"
  },
  "nhd": {
   "cite": "United States Geological Survey, National Hydrography Dataset, units 02040202 and 02040203, public domain",

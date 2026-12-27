@@ -4,7 +4,7 @@
  *   node tools/nature/check.ts [--write] [file.json ...]
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import type { Kind, Setting, Step } from '../../packages/nature/src/types.ts';
+import type { Kind, Living, Patch, Setting, Step } from '../../packages/nature/src/types.ts';
 
 interface Source {
   cite: string;
@@ -15,6 +15,7 @@ interface Evidence {
   settings?: Setting[];
   kinds?: Kind[];
   steps?: Step[];
+  livings?: Living[];
   sources?: Record<string, Source>;
 }
 const root = new URL('../../', import.meta.url);
@@ -28,6 +29,7 @@ const no = (id: string, what: string) => {
 };
 
 const settings: Setting[] = [];
+const livings: Living[] = [];
 const kinds = new Map<string, Kind>();
 const steps = new Map<string, Step>();
 const sources: Record<string, Source> = {};
@@ -48,6 +50,11 @@ for (file of readdirSync(from)
     if (settings.some((o) => o.id === s.id)) no(s.id, 'written twice');
     settings.push(s);
     home.set(s, file);
+  }
+  for (const l of e.livings ?? []) {
+    if (livings.some((o) => o.id === l.id)) no(l.id, 'written twice');
+    livings.push(l);
+    home.set(l, file);
   }
   for (const [list, all] of [
     [e.kinds, kinds],
@@ -83,6 +90,19 @@ const step = (id: string, what: string, s: string) => {
   if (!steps.has(s)) no(id, `${what} is a step that is not there: ${s}`);
 };
 
+function patchesOf(id: string, patches: readonly Patch[]) {
+  for (const p of patches) {
+    if (!['any', 'high', 'low', 'water'].includes(p.lies)) no(id, `${p.cover} lies ${p.lies}`);
+    known(id, p.cover, p);
+    range(id, `${p.cover} across`, p.across);
+    step(id, `${p.cover} ground`, p.ground);
+    for (const h of p.holds) {
+      range(id, `${p.cover} ${h.kind}`, h.many, true);
+      if (!kinds.has(h.kind)) no(id, `${p.cover} holds a kind that is not there: ${h.kind}`);
+    }
+  }
+}
+
 for (const s of settings) {
   file = home.get(s)!;
   known(s.id, 'it', s);
@@ -96,18 +116,80 @@ for (const s of settings) {
   if (s.patches.some((p, i) => p.rank !== i + 1))
     no(s.id, 'the ranks are not 1, 2, 3 in the order of the patches');
   for (const x of [...(s.lines ?? []), ...(s.areas ?? [])]) known(s.id, x.id, x);
-  for (const p of s.patches) {
-    if (!['any', 'high', 'low', 'water'].includes(p.lies)) no(s.id, `${p.cover} lies ${p.lies}`);
-    known(s.id, p.cover, p);
-    range(s.id, `${p.cover} across`, p.across);
-    step(s.id, `${p.cover} ground`, p.ground);
-    for (const h of p.holds) {
-      range(s.id, `${p.cover} ${h.kind}`, h.many, true);
-      if (!kinds.has(h.kind)) no(s.id, `${p.cover} holds a kind that is not there: ${h.kind}`);
-    }
+  patchesOf(s.id, s.patches);
+}
+
+interface Ways {
+  at: number[];
+  regions: (Record<string, string> & { name: string })[];
+}
+const ways: Ways = JSON.parse(
+  readFileSync(new URL('packages/assets/src/history/data/ways.json', root), 'utf8'),
+);
+// the last answers are carried on to today
+ways.at.push(2000);
+for (const r of ways.regions)
+  for (const way of ['foraging', 'herding', 'shifting', 'farming', 'cities']) r[way] += r[way]!.at(-1)!;
+const names = new Set(ways.regions.map((r) => r.name));
+for (const l of livings) {
+  file = home.get(l)!;
+  known(l.id, 'it', l);
+  words(l.id, l.say);
+  if (!(l.from < l.to)) no(l.id, 'ends before it begins');
+  for (const r of l.regions) if (!names.has(r)) no(l.id, `there is no region called ${r}`);
+  const sum = l.patches.reduce((a, p) => a + p.share, 0);
+  if (l.patches.length && Math.abs(sum - 1) > 0.001) no(l.id, `the shares add up to ${sum.toFixed(3)}`);
+  if (!l.patches.length && !l.adds?.length) no(l.id, 'changes nothing');
+  patchesOf(l.id, l.patches);
+  for (const h of l.adds?.flatMap((a) => a.holds) ?? []) {
+    range(l.id, `adds ${h.kind}`, h.many, true);
+    if (!kinds.has(h.kind)) no(l.id, `adds a kind that is not there: ${h.kind}`);
   }
 }
-const held = new Set(settings.flatMap((s) => s.patches.flatMap((p) => p.holds.map((h) => h.kind))));
+/** Where people live there is always a roof, in each region and at each date. */
+for (const l of livings) {
+  file = home.get(l)!;
+  for (const h of [...l.patches, ...(l.adds ?? [])].flatMap((p) => p.holds))
+    for (const r of [...(h.only ?? []), ...(h.not ?? [])])
+      if (!l.regions.includes(r)) no(l.id, `${h.kind} names a region that is not its own: ${r}`);
+  const homes = l.patches.filter((p) => ['camp', 'village', 'town'].includes(p.cover));
+  for (const r of homes.length ? l.regions : [])
+    for (const at of [
+      l.from,
+      ...homes.flatMap((p) => p.holds.flatMap((h) => [h.from ?? l.from, h.to ?? l.from])),
+    ]) {
+      if (at < l.from || at >= l.to) continue;
+      const roof = homes.some((p) =>
+        p.holds.some(
+          (h) =>
+            ['house', 'tent'].includes(kinds.get(h.kind)?.shape ?? '') &&
+            (h.from ?? at) <= at &&
+            at < (h.to ?? at + 1) &&
+            (!h.only || h.only.includes(r)) &&
+            !h.not?.includes(r),
+        ),
+      );
+      if (!roof) no(l.id, `has no house or tent in ${r} in ${at}`);
+    }
+}
+/** Wherever a way of living is on the map, somebody has to have written how it looked there. */
+if (livings.length) {
+  file = 'livings';
+  for (const r of ways.regions)
+    for (const way of ['foraging', 'herding', 'shifting', 'farming', 'cities'])
+      ways.at.forEach((at, i) => {
+        if (Number(r[way]![i]) < 1) return;
+        const n = livings.filter(
+          (l) => l.way === way && l.regions.includes(r.name) && l.from <= at && at < l.to,
+        ).length;
+        if (n !== 1) no(r.name, `has ${n} ways of ${way} in ${at}`);
+      });
+}
+const everyPatch = [...settings, ...livings].flatMap((s) => s.patches);
+const held = new Set([
+  ...everyPatch.flatMap((p) => p.holds.map((h) => h.kind)),
+  ...livings.flatMap((l) => l.adds?.flatMap((a) => a.holds.map((h) => h.kind)) ?? []),
+]);
 for (const k of kinds.values()) {
   file = home.get(k)!;
   known(k.id, 'it', k);
@@ -161,17 +243,23 @@ for (const s of steps.values()) {
 }
 
 for (const w of wrong) console.log(w);
-console.log(`${settings.length} settings, ${kinds.size} kinds, ${steps.size} steps, ${wrong.length} wrong`);
+console.log(
+  `${settings.length} settings, ${livings.length} livings, ${kinds.size} kinds, ${steps.size} steps, ${wrong.length} wrong`,
+);
 if (process.argv.includes('--write') && !wrong.length) {
-  const used = new Set<string>();
+  // the maps and totals are made by other tools, and name their sources in their own files
+  const maps = JSON.parse(readFileSync(new URL('ground.json', from), 'utf8'));
+  const used = new Set<string>(Object.keys(maps.sources));
   const note = (r: Row | undefined) => r?.sources?.forEach((x) => void used.add(x));
   for (const s of settings)
     [s, s.climate, s.relief, s.lay, ...s.patches, ...(s.lines ?? []), ...(s.areas ?? [])].forEach(note);
+  for (const l of livings) [l, ...l.patches].forEach(note);
   for (const x of [...kinds.values(), ...steps.values()]) note(x);
   const put = (name: string, x: unknown) =>
     writeFileSync(new URL(name, to), `${JSON.stringify(x, null, 1)}\n`);
   put('settings.json', settings);
   put('kinds.json', [...kinds.values()]);
+  put('livings.json', livings);
   put('steps.json', [...steps.values()]);
   put('sources.json', Object.fromEntries(Object.entries(sources).filter(([id]) => used.has(id))));
 }

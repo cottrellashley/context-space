@@ -25,3 +25,20 @@ A source is `"smith-2010": { "cite": "Smith, Title, Journal 2010", "url": "https
 - Do not copy sentences from a source.
 
 `node tools/nature/check.ts` says what is wrong. Run it until it says nothing about your file.
+
+## How people lived
+
+`"livings": []` in an evidence file says how people lived by one way (`Way` in types.ts) in some regions for some time. The map
+of which way was common where and when is `packages/assets/src/history/data/ways.json`: 255 archaeologists were asked about 146
+regions at ten dates. A living only says how it looked.
+
+- Wherever the map says that a way was there, there has to be exactly one living for it. `check.ts` says where there is none or two.
+- `patches` are the land that people made their own: fields, pastures, orchards, a village, a camp. For cities it is the town alone.
+  `adds` puts herds, herders, hunters and tents on country that stayed wild, by its cover.
+- For shifting fields the resting land is a patch of its own, as `scrub`, and larger than the fields.
+- `many` for people is those who are out of doors at one moment: about a tenth of those who live there.
+- A fence, hedge or wall round fields, the size of plots and the plan of streets go in `plan`.
+- Name a people only where a source ties them to that region and time, and say it with respect. Otherwise say farmer, herder, hunter.
+- Say who was enslaved or driven off where that was so, in plain words.
+- `only` and `not` on something held name the regions where it is or is not found, for a living that covers several.
+- Where people live there has to be a house or tent in every region at every date. `check.ts` says where there is none.

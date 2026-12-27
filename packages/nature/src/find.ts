@@ -119,6 +119,7 @@ const LIKE: Partial<Record<Cover, Looks>> = {
   orchard: 'wood',
   field: 'field',
   town: 'town',
+  village: 'town',
   river: 'water',
   sea: 'water',
 };
@@ -150,16 +151,12 @@ const MADE: Readonly<Record<string, string>> = {
 };
 const TREES = new Set(['broadleaf', 'conifer', 'palm', 'tree-fern']);
 const BUILT = new Set(['house', 'fence', 'tent']);
-type Pair = readonly [number, number];
+export type Pair = readonly [number, number];
 /** The middle of a range by even shares, so that one large number does not decide it. */
-const middle = ([a, b]: Pair): number => (a > 0 ? Math.sqrt(a * b) : b / 2);
+export const middle = ([a, b]: Pair): number => (a > 0 ? Math.sqrt(a * b) : b / 2);
 
-/**
- * The same, in the form that @hkp/grow grows a place from. Water, and any cover whose place is known, stand only where they are
- * known to be, and nothing of them is left to chance.
- */
-export function rulesFor(t: Tables, found: Found) {
-  const s = found.setting;
+/** One setting as @hkp/grow has it. */
+function grown(s: Setting) {
   const lines = s.lines ?? [];
   const wet = lines.some((l) => LIKE[l.cover] === 'water');
   // a river that is there as a line is not wanted as an area too, and its islands are left out with it
@@ -179,58 +176,67 @@ export function rulesFor(t: Tables, found: Found) {
     })),
     ...s.patches,
   ];
-  const held = new Set(s.patches.flatMap((p) => p.holds.map((h) => h.kind)));
   return {
-    settings: [
-      {
-        id: s.id,
-        ...('at' in s.where ? { where: s.where } : {}),
-        ...(s.comes ? { comes: s.comes } : {}),
-        from: s.from,
-        to: s.to,
-        relief: s.relief.height,
-        known: drawn.map((d) =>
-          'rings' in d
-            ? { cover: d.cover, area: d.rings[0]! }
-            : { cover: d.cover, line: d.along, wide: d.wide },
-        ),
-        patches: patches.map((p) => {
-          const like = looksOf(p.cover, p.ground);
-          return {
-            cover: p.cover,
-            ...(like ? { like } : {}),
-            made: MADE[p.ground] ?? p.ground,
-            share: placed.has(p.cover) ? 0 : p.share,
-            wide: middle(p.across),
-            // with no water drawn, the low ground is where the wet places are
-            lies: p.lies === 'water' && !wet ? ('low' as const) : p.lies,
-            holds: p.holds.map((h) => ({
-              ...{ kind: h.kind, many: middle(h.many) },
-              ...(h.from === undefined ? {} : { from: h.from }),
-              ...(h.to === undefined ? {} : { to: h.to }),
-            })),
-            ...(p.plan && 'streets' in p.plan ? { plan: p.plan } : {}),
-          };
-        }),
-      },
-    ],
-    kinds: Object.fromEntries(
-      t.kinds
-        .filter((k) => held.has(k.id))
-        .map((k) => [
-          k.id,
-          {
-            high: k.high,
-            wide: k.wide,
-            life: k.life,
-            grows: k.grows,
-            ...(k.moves ? { moves: k.moves } : {}),
-            ...(BUILT.has(k.shape) ? { built: true } : {}),
-            // the widest view in which one of them may stand for the rest
-            ...(TREES.has(k.shape) ? { across: 4e6 } : k.shape === 'house' ? { across: 6e4 } : {}),
-            ...(k.made[0] ? { made: k.made[0] } : {}),
-          },
-        ]),
+    id: s.id,
+    ...('at' in s.where ? { where: s.where } : {}),
+    ...(s.comes ? { comes: s.comes } : {}),
+    from: s.from,
+    to: s.to,
+    relief: s.relief.height,
+    known: drawn.map((d) =>
+      'rings' in d ? { cover: d.cover, area: d.rings[0]! } : { cover: d.cover, line: d.along, wide: d.wide },
     ),
+    patches: patches.map((p) => {
+      const like = looksOf(p.cover, p.ground);
+      return {
+        cover: p.cover,
+        ...(like ? { like } : {}),
+        made: MADE[p.ground] ?? p.ground,
+        share: placed.has(p.cover) ? 0 : p.share,
+        wide: middle(p.across),
+        // with no water drawn, the low ground is where the wet places are
+        lies: p.lies === 'water' && !wet ? ('low' as const) : p.lies,
+        holds: p.holds.map((h) => ({
+          ...{ kind: h.kind, many: middle(h.many) },
+          ...(h.from === undefined ? {} : { from: h.from }),
+          ...(h.to === undefined ? {} : { to: h.to }),
+        })),
+        ...(p.plan && 'streets' in p.plan ? { plan: p.plan } : {}),
+      };
+    }),
+  };
+}
+
+type Drawn = ReturnType<typeof draw>;
+const draw = (k: Kind) => ({
+  high: k.high,
+  wide: k.wide,
+  life: k.life,
+  grows: k.grows,
+  ...(k.moves ? { moves: k.moves } : {}),
+  ...(BUILT.has(k.shape) ? { built: true } : {}),
+  // the widest view in which one of them may stand for the rest
+  ...(TREES.has(k.shape) ? { across: 4e6 } : k.shape === 'house' ? { across: 6e4 } : {}),
+  ...(k.made[0] ? { made: k.made[0] } : {}),
+});
+const all = new WeakMap<Tables, Record<string, Drawn>>();
+/** Every kind as @hkp/grow has it, made once. */
+export function drawnKinds(t: Tables): Record<string, Drawn> {
+  const had = all.get(t) ?? Object.fromEntries(t.kinds.map((k) => [k.id, draw(k)]));
+  all.set(t, had);
+  return had;
+}
+
+/**
+ * The same, in the form that @hkp/grow grows a place from. Water, and any cover whose place is known, stand only where they are
+ * known to be, and nothing of them is left to chance. Several, one after the other, let the land change bit by bit between them.
+ */
+export function rulesFor(t: Tables, found: Found | readonly Found[]) {
+  const list = ('setting' in found ? [found] : found).map((f) => f.setting);
+  const kinds = drawnKinds(t);
+  const held = new Set(list.flatMap((s) => s.patches.flatMap((p) => p.holds.map((h) => h.kind))));
+  return {
+    settings: list.map(grown),
+    kinds: Object.fromEntries([...held].flatMap((id) => (kinds[id] ? [[id, kinds[id]] as const] : []))),
   };
 }
