@@ -1,8 +1,8 @@
 /** The bench page: one place, drawn in each way that the build knows, with how long each takes. */
 import type { Build, Frame } from '@hkp/contract';
-import { openChip, Page, Painter, Trouble } from '@hkp/engine';
+import { Budget, Dates, type Left, openChip, Painter, Trouble } from '@hkp/engine';
 import build from '../../../build.json' with { type: 'json' };
-import { dayOf, measured, type Way } from './measure.ts';
+import { dayOf, filmed, measured, type Way } from './measure.ts';
 import { sounion } from './sounion.ts';
 import './bench.css';
 
@@ -23,15 +23,13 @@ const start = async (): Promise<void> => {
     console.error(e.error.message);
   });
   const context = canvas.getContext('webgpu')!;
-  context.configure({ device, format });
+  const { RENDER_ATTACHMENT, COPY_DST } = GPUTextureUsage;
+  context.configure({ device, format, usage: RENDER_ATTACHMENT | COPY_DST });
   const grain = Number.parseFloat(finest as string) / 100;
   const [live, keeping] = await Promise.all([
     Painter.make(device, format, grain),
     Painter.make(device, format, grain),
   ]);
-  const { radii } = frames.find((f) => f.id === 'earth')!;
-  await keeping.keep({ page: new Page(radii!, angle), plates: 128 });
-
   const open = async (near: 'whole' | 'sides') => {
     let loaded = 0;
     const scene = await sounion(live.tray, frames, angle, async (name) => {
@@ -44,14 +42,25 @@ const start = async (): Promise<void> => {
     return { ...scene, loaded };
   };
   const [whole, sides] = await Promise.all([open('whole'), open('sides')]);
-  const wayOf = (name: string, painter: Painter, scene: typeof whole): Way => ({
-    ...{ name, painter },
-    paint: (look, size, view) => painter.paint(view, ...size, scene.picture(look, size)),
+  await keeping.keep({ page: sides.page, plates: 128 });
+  const anew = (name: string, scene: typeof whole): Way => ({
+    ...{ name, painter: live },
+    paint: (look, size, view) => live.paint(view, ...size, scene.picture(look, size)),
   });
-  const ways = [
-    ...[wayOf('whole', live, whole), wayOf('sides', live, sides)],
-    wayOf('plates', keeping, sides),
-  ];
+  const [budget, dates] = [new Budget(), new Dates(sides.ground)];
+  let made = 0;
+  const kept: Way = {
+    ...{ name: 'plates', painter: keeping },
+    paint: (look, size, view, pace, clock) => {
+      budget.took(keeping.timer.whole, made);
+      const shown = dates.at(sides.momentOf(look), pace, clock);
+      const left = keeping.paint(view, ...size, sides.picture(look, size, shown), budget.pace);
+      made = left.made;
+      dates.told(left, clock);
+      return left;
+    },
+  };
+  const ways = [anew('whole', whole), anew('sides', sides), kept];
 
   const look = { when: dayOf(-437.5), hour: 9, across: 44, east: 0, north: 0 };
   let way = ways[2]!;
@@ -68,6 +77,13 @@ const start = async (): Promise<void> => {
   resize();
 
   const [year, hour] = [find<HTMLInputElement>('[name=year]'), find<HTMLInputElement>('[name=hour]')];
+  const play = find<HTMLInputElement>('[name=play]');
+  /** How many years go by in a second: few while it is built, and many while it stands. */
+  const paceAt = (y: number): number => (y < -439 ? 1 : y < -420 ? 6 : 90);
+  play.addEventListener('change', () => {
+    if (play.checked && Number(year.value) > Number(year.max) - 1) year.value = year.min;
+    dirty = true;
+  });
   const told = find<HTMLElement>('.when');
   const read = (): void => {
     const y = Math.floor(Number(year.value));
@@ -116,7 +132,7 @@ const start = async (): Promise<void> => {
   );
 
   const mb = (bytes: number): string => `${(bytes / 1e6).toFixed(0)} MB`;
-  const report = (left: number): void => {
+  const report = ({ missing, rough }: Left): void => {
     const { painter } = way;
     const passes = [...painter.timer.last].map(([name, ms]) => `${name} ${ms.toFixed(2)} ms`);
     const plates = painter.plates ? `, and the plates ${mb(painter.plates.bytes)}` : '';
@@ -124,23 +140,32 @@ const start = async (): Promise<void> => {
       `${chip.name}, ${size[0]} by ${size[1]} dots.`,
       `The things take ${mb((way.name === 'whole' ? whole : sides).bytes)}, the picture ${mb(painter.bytes)}${plates}.`,
       ...(passes.length ? [`${passes.join(', ')}, all in ${painter.timer.whole.toFixed(2)} ms.`] : []),
-      ...(left ? [`${left} plates are missing.`] : []),
+      ...(missing ? [`${missing} plates are missing.`] : []),
+      ...(rough ? [`${rough} are getting cleaner.`] : []),
     ].join(' ');
   };
 
-  let [busy, rest] = [false, 0];
-  const loop = (): void => {
+  let [busy, rest, last] = [false, 0, 0];
+  const loop = (now: number): void => {
     requestAnimationFrame(loop);
     if (busy) return;
+    const passed = Math.min(now - last, 100) / 1000;
+    last = now;
+    const pace = play.checked ? paceAt(Number(year.value)) : 0;
+    if (pace) {
+      year.value = String(Number(year.value) + pace * passed);
+      if (Number(year.value) >= Number(year.max)) play.checked = false;
+      read();
+    }
     // for a while after the last change it goes on, and makes what may be seen next
     rest = dirty ? 0 : rest + 1;
     if (rest > 120) return;
     dirty = false;
-    const left = way.paint(look, size, context.getCurrentTexture().createView());
-    if (left) dirty = true;
+    const left = way.paint(look, size, context.getCurrentTexture().createView(), pace, now / 1000);
+    if (left.missing + left.soon + left.rough || dates.busy) dirty = true;
     report(left);
   };
-  loop();
+  requestAnimationFrame(loop);
 
   /** Makes the same runs in every way, and tells how long each picture took, in thousandths of a second. */
   const measure = async (sizes: readonly (readonly [number, number])[], names = ['sides', 'plates']) => {
@@ -153,7 +178,13 @@ const start = async (): Promise<void> => {
     dirty = true;
     return { chip: chip.name, loaded: { whole: whole.loaded, sides: sides.loaded }, out };
   };
-  Object.assign(window, { measure });
+  /** Shows a run as a sheet of small pictures instead of the view. */
+  const film = async (what: Parameters<typeof filmed>[4], across = 44) => {
+    busy = true;
+    const from = { ...look, when: dayOf(-437.5), hour: 9, across, east: 0, north: 0 };
+    await filmed(device, context.getCurrentTexture(), way, from, what);
+  };
+  Object.assign(window, { measure, film });
 };
 
 start().catch((error: Error) => {

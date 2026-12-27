@@ -80,7 +80,7 @@ fn point_of(v: Seen, r: vec3f, front: bool) -> Point {
   o.face = folded(normalize(turned_to_room(s.normal)));
   o.what = named(its.thing.number, s.part, s.hand, s.rough, grey(s.through), 1.0, true);
   o.high = r.z * room.metres + room.base;
-  o.made = s.made;
+  o.made = vec2f(s.made, its.thing.turn);
   o.rule = ruling(s.rule, dpdx(s.rule), dpdy(s.rule));
   return o;
 }
@@ -95,5 +95,7 @@ fn change(x: f32) -> f32 {
   begin();
   let p = place(Vertex(c.at, c.normal, c.uv, c.colour, c.index));
   if (p.x > 1e29) { return vec4f(2.0, 2.0, 2.0, 1.0); }
-  return room.shade[SHADE] * vec4f(to_room(p), 1.0);
+  let at = room.shade[SHADE] * vec4f(to_room(p), 1.0);
+  // what stands far outside still throws its shadow in, however low the lamp
+  return vec4f(at.xy, clamp(at.z, 0.0, 1.0), 1.0);
 }

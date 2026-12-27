@@ -66,7 +66,7 @@ export class Builder {
     const base = job.lines.filter((l) => l.layer < job.layer);
     if (job.layer) {
       const finest = base.reduce((n, l) => Math.max(n, l.cell.level), 0);
-      this.#under = new Before(job.out, base).under(finest);
+      this.#under = new Before(job.out, base).under(finest, job.rules.nearest);
     }
     this.#enough = Math.max(job.rules.off, stepOf(job.finest, job.rules));
   }
@@ -91,7 +91,7 @@ export class Builder {
     }
     for (const p of parts) {
       if (!p) continue;
-      const [far, lost] = apart(grid, p.grid);
+      const [far, lost] = apart(grid, p.grid, rules.nearest);
       [least, most] = [Math.min(least, p.line.least), Math.max(most, p.line.most)];
       error = Math.max(error, far + p.line.error);
       loss = Math.max(loss, lost + p.loss);
@@ -121,7 +121,9 @@ export class Builder {
           [least, most] = [Math.min(least, v * grid.step), Math.max(most, v * grid.step)];
         }
       }
-      line = { ...line, least, most };
+      // errors of levels are added up, but two numbers that both lie between the least and the most are no further apart
+      if (!base && most >= least) error = Math.min(error, most - least);
+      line = { ...line, error, least, most };
     }
     const mine = waiting.filter((w) => w.line.cell.level === cell.level + SHARE);
     if (mine.length) under.push(...this.#write(mine, cell));

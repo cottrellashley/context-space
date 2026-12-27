@@ -8,6 +8,7 @@ export { type Hidden, hiddenIn, type Things, thingsIn, thingsOf } from './hidden
 export { type Group, isAt, type Near, near, nearness, sayNear, sayValue, valueAt, whereAt } from './near.ts';
 export * from './outline.ts';
 export { sayFar, sayLeft, sayNumber, saySpan, sayWhen, sayYears } from './say.ts';
+export type { Stage } from './stage.ts';
 export * from './store.ts';
 export * from './times.ts';
 export * from './wire.ts';

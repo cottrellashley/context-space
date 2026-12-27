@@ -4,7 +4,7 @@
 struct Room {
   /// From the room to the screen.
   clip: mat4x4f,
-  /// From the room to the picture of what the Sun sees, and to that of what is seen from straight above.
+  /// From the room to the picture of what the lamp sees, and to that of what is seen from straight above.
   shade: array<mat4x4f, 2>,
   /// What lies to the right on the screen, what is up, and the way the eye looks.
   right: vec3f,
@@ -44,6 +44,10 @@ struct Room {
   metres: f32,
   /// How high the middle of the room is above the sea, in metres.
   base: f32,
+  /// By how many pixels everything is moved to the right and down. Only while a plate is made.
+  aside: vec2f,
+  /// How far the drawing of the next date has come to take the place of this one. 0 when there is none.
+  next: f32,
 }
 
 @group(0) @binding(0) var<uniform> room: Room;

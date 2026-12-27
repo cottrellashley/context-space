@@ -21,8 +21,8 @@ struct Raw {
   @location(2) what: u32,
   /// Metres above the sea.
   @location(3) high: f32,
-  /// How far it has come to be.
-  @location(4) made: f32,
+  /// How far it has come to be, and when it changes while one date gives way to the next.
+  @location(4) made: vec2f,
   /// Along what the lines run: see `ruling`.
   @location(5) rule: vec4u,
 }
@@ -30,11 +30,11 @@ struct Raw {
 /// The number of the thing and of its part, the hand that draws it, how rough it is, how much light comes through it, how much
 /// of the Sun reaches it past what is not in the picture of the shade, and whether its outline is known already.
 fn named(number: u32, part: u32, hand: u32, rough: f32, through: f32, lit: f32, lined: bool) -> u32 {
-  // one number for both, which is almost never the same for two that lie side by side
-  let mixed_ = (number * 0x9e3779b1u) ^ (part * 0x85ebca77u);
-  // and never 0, which is nothing at all
-  return (((mixed_ ^ (mixed_ >> 15u)) | 1u) << 16u) | (hand & 7u) | (sixteenth(rough) << 3u) | (sixteenth(through) << 7u)
-    | (sixteenth(lit) << 11u) | (select(0u, 1u, lined) << 15u);
+  // things that lie side by side almost never get the same number, and nor do two parts of one thing. No thing gets 0, which
+  // is nothing at all
+  let mixed_ = part * 0x9e3779b1u;
+  return ((number % 63u + 1u) << 26u) | (((mixed_ ^ (mixed_ >> 11u)) >> 6u) & 0x3ff0000u) | (hand & 7u)
+    | (sixteenth(rough) << 3u) | (sixteenth(through) << 7u) | (sixteenth(lit) << 11u) | (select(0u, 1u, lined) << 15u);
 }
 fn sixteenth(x: f32) -> u32 { return u32(clamp(x, 0.0, 1.0) * 15.0 + 0.5); }
 fn hand_of(what: u32) -> u32 { return what & 7u; }
@@ -42,4 +42,6 @@ fn rough_of(what: u32) -> f32 { return f32((what >> 3u) & 15u) / 15.0; }
 fn through_of(what: u32) -> f32 { return f32((what >> 7u) & 15u) / 15.0; }
 fn lit_of(what: u32) -> f32 { return f32((what >> 11u) & 15u) / 15.0; }
 fn is_lined(what: u32) -> bool { return (what & 0x8000u) != 0u; }
+/// The thing and its part in one number, and the thing alone.
 fn number_of(what: u32) -> u32 { return what >> 16u; }
+fn thing_of(what: u32) -> u32 { return what >> 26u; }

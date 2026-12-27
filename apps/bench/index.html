@@ -11,7 +11,8 @@
     <canvas aria-label="The temple at Sounion. Drag to move, and scroll to come closer."></canvas>
     <form>
       <p class="when"></p>
-      <label>Year <input type="range" name="year" min="-444" max="2024" step="0.08333" value="-437.5" /></label>
+      <label class="play"><input type="checkbox" name="play" /> let time run</label>
+      <label>Year <input type="range" name="year" min="-444" max="2024" step="any" value="-437.5" /></label>
       <label>Hour <input type="range" name="hour" min="0" max="24" step="0.05" value="9" /></label>
       <fieldset>
         <label><input type="radio" name="near" value="whole" /> whole model</label>

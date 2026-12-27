@@ -14,6 +14,8 @@ On the Moon, the numbers of the first level are 11 km apart, and those of the ei
 
 **Coarse tiles are means.** A coarse number is the mean of the ground round it, as wide as the grain of its level. Nothing flickers when a view moves away.
 
+**Unless a mean says nothing.** Numbers can stand for names, such as those of owners, or jump from one place to the next. A map says so with `"mean": "nearest"`. Each number of a tile is then one that stands in the source, at every level. `about.mean` tells the engine, which must then take the closest number and never mix two. `value` does so by itself.
+
 ## How much is kept
 
 **The grain follows the scale.** A view that is 2,000 km wide has no use for numbers that are 100 m apart. The engine takes the level on which one step is about as wide as one dot on the screen.
@@ -22,7 +24,7 @@ On the Moon, the numbers of the first level are 11 km apart, and those of the ei
 
 **Where nothing more is known, there is no finer tile.** If a coarse tile is as good as the finest one, to within the error of the source, the finer ones are left out. A calm sea or a flat plain costs almost nothing. Whoever asks for a finer tile there is given the coarse one.
 
-**Every tile says how far off it is.** `error` is the most that any number of the source differs from what the tile says at that place. It is worked out from all the numbers, and not guessed. The engine can go by it: when the error is smaller than a dot on the screen, the tile is good enough. `least` and `most` hold all that was measured in it, so a peak that is lost in a mean still counts.
+**Every tile says how far off it is.** `error` is the most that any number of the source differs from what the tile says at that place. It is worked out from all the numbers, and not guessed. For numbers that have no mean, an edge that lies a little beside is no error, but an island that is left out is one. The engine can go by it: when the error is smaller than a dot on the screen, the tile is good enough. `least` and `most` hold all that was measured in it, so a peak that is lost in a mean still counts.
 
 **What was not measured stays a hole.** It does not become a height of zero.
 
@@ -49,18 +51,31 @@ const tile = await heights.tile({ face: 0, level: 5, x: 3, y: 17 });
 
 `tile.cell` says which cell it is of. If there is no finer one, that is a larger cell than the one that was asked for. Until a tile is here, the one that holds it is shown. `heights.cost(line)` says how large a tile is, and names that one under `until`.
 
+## What it was like at another date
+
+A map can come in a row of dates, such as the heights of the Moon from its first crust until today. Each date is a map of its own. Maps that say the same `of` the same globe are a row, and there can be only one for each date.
+
+```ts
+const { fields, share, from, to } = maps.at('moon', 'height', when);
+```
+
+If a map holds at that date, `fields` has that one. Between two maps it has both, the earlier one first, and `share` says how far the date is from the one to the other. The engine mixes them by that. With `"changes": "in steps"` the earlier one holds until the next begins, as with who owned a province. `from` and `to` say how long it stays with these maps, so the engine knows when to ask for others. Before the first map and after the last there is no answer, because nobody knows.
+
+Between two dates, the ground of a square is asked for with both: `one.under(square, angle, { heights: fields })`. That gives all the ground that is seen in the square at any time between them.
+
 ## What a square of the page needs
 
 Close to the ground the engine draws squares of a flat page and not cells of a globe. It asks which tiles have ground in a square:
 
 ```ts
-const { lines, from, to } = await heights.under({ level: 12, x: 2151, y: 1465 }, angle);
-const colours = await photograph.under(square, angle, { heights });
+const square = { level: 12, x: 2151, y: 1465 };
+const lines = await heights.under(square, angle);
+const colours = await photograph.under(square, angle, { heights: [heights] });
 ```
 
 High ground is seen farther away than it stands, so it leans into the squares behind it. The answer has those tiles too. How far to look follows from the lowest and the highest ground of each cell, which the directory knows. A map of colours has to be told where the heights are.
 
-The tiles are as fine as a dot of the square, or as fine as there is. For a square of 512 dots there are about 16 of them, and 25 at most in the test. Where one tile lies inside another, the finer one is the one to read. `from` and `to` say how long the answer holds.
+The tiles are as fine as a dot of the square, or as fine as there is. For a square of 512 dots there are about 16 of them, and 25 at most in the test. Where one tile lies inside another, the finer one is the one to read.
 
 ## The source stays named
 
