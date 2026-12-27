@@ -22,7 +22,7 @@ export async function makeLook(canvas, opts = {}) {
   const g0l = dev.createBindGroupLayout({ entries: [{ binding: 0, visibility: vis, buffer: {} }, ...[1, 2, 3, 4].map((binding) => ({ binding, visibility: vis, sampler: {} }))] });
   const samp = (u, v = u, w = u) => dev.createSampler({ magFilter: 'linear', minFilter: 'linear', mipmapFilter: 'linear', addressModeU: u, addressModeV: v, addressModeW: w });
   const g0 = dev.createBindGroup({ layout: g0l, entries: [{ binding: 0, resource: { buffer: ubuf } }, { binding: 1, resource: samp('clamp-to-edge') }, { binding: 2, resource: samp('repeat') }, { binding: 3, resource: samp('repeat', 'clamp-to-edge') }, { binding: 4, resource: samp('clamp-to-edge', 'repeat', 'clamp-to-edge') }] });
-  const T = { t2: { texture: {} }, a2: { texture: { viewDimension: '2d-array' } }, t3: { texture: { viewDimension: '3d' } }, cube: { texture: { viewDimension: 'cube' } }, s2: { storageTexture: { format: F16 } }, s3: { storageTexture: { format: F16, viewDimension: '3d' } }, sa: { storageTexture: { format: F16, viewDimension: '2d-array' } }, u: { buffer: { hasDynamicOffset: true } }, buf: { buffer: { type: 'read-only-storage' } } };
+  const T = { t2: { texture: {} }, a2: { texture: { viewDimension: '2d-array' } }, t3: { texture: { viewDimension: '3d' } }, cube: { texture: { viewDimension: 'cube' } }, s2: { storageTexture: { format: F16 } }, s3: { storageTexture: { format: F16, viewDimension: '3d' } }, n8: { storageTexture: { format: 'rgba8snorm', viewDimension: '3d' } }, sa: { storageTexture: { format: F16, viewDimension: '2d-array' } }, u: { buffer: { hasDynamicOffset: true } }, buf: { buffer: { type: 'read-only-storage' } } };
   const lay = (visibility, ...k) => dev.createBindGroupLayout({ entries: k.map((x, binding) => ({ binding, visibility, ...T[x] })) });
   const C = GPUShaderStage.COMPUTE, Fr = GPUShaderStage.FRAGMENT, Ve = GPUShaderStage.VERTEX;
   const compute = (name, k, parts) => { const l = lay(C, ...k); return { l, p: dev.createComputePipeline({ label: name, layout: dev.createPipelineLayout({ bindGroupLayouts: [g0l, l] }), compute: { module: mod(name, ...parts) } }) }; };
@@ -30,7 +30,7 @@ export async function makeLook(canvas, opts = {}) {
   const bind = (pipe, ...r) => dev.createBindGroup({ layout: pipe.l, entries: r.map((x, binding) => ({ binding, resource: x.createView ? x.createView(x.asCube ? { dimension: 'cube' } : x.asArray ? { dimension: '2d-array' } : {}) : x })) });
 
   const P = {
-    noise: compute('noise', ['s3'], ['common', 'noise']),
+    noise: compute('noise', ['n8'], ['common', 'noise']),
     map: compute('map', ['a2', 't3', 's2'], ['common', 'map']),
     volume: compute('volume', ['t2', 't3', 's3'], ['common', 'eddies', 'volume']),
     light: compute('light', ['t3', 's3'], ['common', 'light']),
@@ -51,10 +51,10 @@ export async function makeLook(canvas, opts = {}) {
   const stamp = (name) => { if (!timed || tq.busy) return {}; const i = tq.names.length * 2; tq.names.push(name); return { timestampWrites: { querySet: TQ, beginningOfPassWriteIndex: i, endOfPassWriteIndex: i + 1 } }; };
 
   // ---- things made once ----
-  const G = { nr: 384, np: 640, nz: 64, na: 72, noise: 128, mapP: 2048, mapR: 1024, sky: 1024, ...opts.grid };
+  const G = { nr: 384, np: 640, nz: 40, na: 48, noise: 128, mapP: 2048, mapR: 1024, sky: 1024, ...opts.grid };
   const tex = (size, format, usage, more = {}) => dev.createTexture({ size, format, usage, ...more });
   const TB = GPUTextureUsage.TEXTURE_BINDING, SB = GPUTextureUsage.STORAGE_BINDING, RA = GPUTextureUsage.RENDER_ATTACHMENT, CD = GPUTextureUsage.COPY_DST;
-  const noise = tex([G.noise, G.noise, G.noise], F16, TB | SB, { dimension: '3d' });
+  const noise = tex([G.noise, G.noise, G.noise], 'rgba8snorm', TB | SB, { dimension: '3d' });
   const map = tex([G.mapP, G.mapR], F16, TB | SB), vol = tex([G.nr, G.np, G.nz], F16, TB | SB, { dimension: '3d' }), lit = tex([G.nr, G.np, G.na], F16, TB | SB, { dimension: '3d' });
   const man = await fetch('data/wakes.json').then((r) => r.json());
   const wakes = tex([man.angles, man.rings, man.layers], 'rg16float', TB | CD); wakes.asArray = true;
@@ -107,9 +107,9 @@ export async function makeLook(canvas, opts = {}) {
     if (tilesDone < tiles.length && k.sky > 0) { const p = en.beginComputePass(); p.setBindGroup(0, g0); p.setPipeline(P.nebula.p); for (let q = 0; q < (opts.skyRate ?? 6) && tilesDone < tiles.length; q++) { p.setBindGroup(1, NB, [tilesDone++ * 256]); p.dispatchWorkgroups(TS / 8, TS / 8); } p.end(); }
     if (!k.hold || fresh) { go('map', P.map, B.map, G.mapP / 8, G.mapR / 8); go('volume', P.volume, B.volume, Math.ceil(G.nr / 8), Math.ceil(G.np / 8), G.nz); go('light', P.light, B.light, Math.ceil(G.np / 4), Math.ceil(G.na / 4)); }
     pass(en, P.march, B.march, R.m, 3, 1, 'clear', 'march'); pass(en, P.gather, R.g[i], R.a[i], 3, 1, 'clear', 'gather');
-    pass(en, P.sky, B.sky, [R.back]); if (starCount) pass(en, P.stars, B.stars, [R.back], 4, starCount, 'load');
-    pass(en, P.join, R.j[i], [R.full]);
-    for (let q = 0; q < 7; q++) pass(en, P.down, R.db[q], [R.dn[q]]);
+    pass(en, P.sky, B.sky, [R.back], 3, 1, 'clear', 'sky'); if (starCount) pass(en, P.stars, B.stars, [R.back], 4, starCount, 'load', 'stars');
+    pass(en, P.join, R.j[i], [R.full], 3, 1, 'clear', 'join');
+    for (let q = 0; q < 7; q++) pass(en, P.down, R.db[q], [R.dn[q]], 3, 1, 'clear', q ? '' : 'down');
     for (let q = 5; q >= 0; q--) pass(en, P.up, R.ub[q], [R.up[q]]);
     const out = opts.grab ? (R.out ??= tex([W, H], fmt, RA | GPUTextureUsage.COPY_SRC)) : ctx.getCurrentTexture(); pass(en, P.show, R.s, [out], 3, 1, 'clear', 'show');
     if (timed && !tq.busy) { en.resolveQuerySet(TQ, 0, tq.names.length * 2, tq.r, 0); en.copyBufferToBuffer(tq.r, 0, tq.m, 0, 512); }

@@ -1,5 +1,5 @@
 // Four octaves of gradient noise that repeat, one in each channel, made once.
-@group(1) @binding(0) var outTex: texture_storage_3d<rgba16float, write>;
+@group(1) @binding(0) var outTex: texture_storage_3d<rgba8snorm, write>;
 fn grad(c: vec3i, n: i32, seed: u32) -> vec3f { let w = vec3u(((c % n) + n) % n); return normalize(hash3(vec3u(w.x + seed * 131u, w.y + seed * 57u, w.z + seed * 17u)) * 2.0 - 1.0 + 1e-4); }
 fn perlin(p: vec3f, n: i32, seed: u32) -> f32 {
   let i = vec3i(floor(p)); let f = fract(p); let u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
