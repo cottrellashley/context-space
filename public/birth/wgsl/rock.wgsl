@@ -17,6 +17,11 @@ fn stars(uv: vec2f) -> vec3f {
   let far = length(g - c - at) / px; return mix(vec3f(0.72, 0.84, 1.0), vec3f(1.0, 0.82, 0.62), hash(id + 400009u)) * clamp((big - far) * unit() + 0.5, 0.0, 1.0) * (0.35 + 0.6 * hash(id + 500009u));
 }
 fn lat(uv: vec2f) -> vec2f { let k = textureSampleLevel(face, lin, uv, 0.0).w; let m = textureSampleLevel(mark, lin, uv, 0.0).xyz / max(k, 1e-4); return vec2f(dot(m, normalize(vec3f(0.25, -0.12, 1.0))), length(m)); }
+// How far a spot of the picture lies outside the Earth's path round the Sun, in radii of the Earth, where it meets the plane of that path.
+fn beyond(uv: vec2f) -> vec2f {
+  let R = 23455.0; let q = uv * 2.0 - 1.0; let v = W.fwd.xyz + W.right.xyz * W.right.w * q.x - W.up.xyz * W.up.w * q.y; let n = cross(W.sun.xyz, W.far.xyz); let c = W.eye.xyz - W.here.xyz;
+  let t = -dot(c, n) / dot(v, n); let at = c + v * t; let w = dot(at, at) - 2.0 * R * dot(at, W.sun.xyz); return vec2f(w / (sqrt(max(w + R * R, 0.0)) + R), t);
+}
 @fragment fn fs(in: Full) -> @location(0) vec4f {
   let t = textureSampleLevel(toned, lin, in.uv, 0.0); let free = room(in.uv); let q = mix(t.a, steps(t.a, W.pen2.x), W.pen2.y); let warm = max(smoothstep(0.44, 0.62, t.r / max(t.r + t.b, 0.01)), smoothstep(0.62, 0.80, t.a));
   let k = textureSampleLevel(face, lin, in.uv, 0.0).w; let cover = smoothstep(0.03, 0.25, k); let u = unit();
@@ -42,8 +47,8 @@ fn lat(uv: vec2f) -> vec2f { let k = textureSampleLevel(face, lin, uv, 0.0).w; l
       o += (vec3f(1.0, 0.55, 0.22) * 0.5 * exp(-far / (R * 3.0)) + vec3f(0.5, 0.18, 0.10) * 0.3 * exp(-far / (R * 11.0))) * open_; o = mix(o, vec3f(1.0, 0.95, 0.84), max(ray * 0.85, clamp((R - far) * u + 0.5, 0.0, 1.0)) * open_ * free);
     }
     if (W.far.w > 0.0) {
-      let p = W.viewProj * vec4f(W.here.xyz, 1.0); let g = W.viewProj * vec4f(W.here.xyz + W.far.xyz * p.w * 0.05, 1.0); let half = W.size.xy * 0.5; let c0 = p.xy / p.w * half; let dir = normalize(g.xy / g.w * half - c0 + vec2f(1e-6)); let q3 = (in.uv * 2.0 - 1.0) * vec2f(1.0, -1.0) * half - c0; let far = length(q3) / u;
-      let path = clamp(0.45 * u + 0.5 - abs(dir.x * q3.y - dir.y * q3.x), 0.0, 1.0) * smoothstep(7.0, 9.0, far); o = mix(o, LINE, max(path, max(clamp((2.2 - far) * u + 0.5, 0.0, 1.0), 0.5 * clamp(0.4 * u + 0.5 - abs(far - 7.0) * u, 0.0, 1.0))) * W.far.w * mix(0.3, 1.0, free));
+      let p = W.viewProj * vec4f(W.here.xyz, 1.0); let far = length((p.xy / p.w * vec2f(0.5, -0.5) + 0.5 - in.uv) * W.size.xy) / u; let b0 = beyond(in.uv); let foot = max(length(vec2f(beyond(in.uv + vec2f(W.size.z, 0.0)).x, beyond(in.uv + vec2f(0.0, W.size.w)).x) - b0.x), 1e-9);
+      let path = clamp(0.45 * u + 0.5 - abs(b0.x) / foot, 0.0, 1.0) * step(0.0, b0.y) * smoothstep(7.0, 9.0, far); o = mix(o, LINE, max(path, max(clamp((2.2 - far) * u + 0.5, 0.0, 1.0), 0.5 * clamp(0.4 * u + 0.5 - abs(far - 7.0) * u, 0.0, 1.0))) * W.far.w * mix(0.3, 1.0, free));
     }
   }
   let dirt = (hash(u32(in.pos.x) + u32(in.pos.y) * 8192u) - 0.5) * 0.010; return vec4f(max(o + dirt, vec3f(0.0)), 1.0);

@@ -14,7 +14,7 @@ const A = 0.46, C = 0.60;
 const discCanvas = $('disc'), nearCanvas = $('c'); let chip, disc, near;
 const trouble = (e) => { showFault(e, nearCanvas); B.run = false; B.fault = e.kind ?? 'other'; };
 const B = window.bench = { at: +(q.get('at') ?? 0.18), az: 118, el: 17, dist: 15, sharp: 1, run: true, t: 0, knobs: {}, years: 0, hour: 0 }, want = B.want = { at: B.at, az: B.az, el: B.el, dist: B.dist };
-try { chip = await openChip(); [disc, near] = await Promise.all([makeLook(discCanvas, { dev: chip, trouble }), makeImpact(nearCanvas, { dev: chip })]); } catch (e) { trouble(e); throw e; }
+try { chip = await openChip(); [disc, near] = await Promise.all([makeLook(discCanvas, { dev: chip, trouble, time: q.has('time') }), makeImpact(nearCanvas, { dev: chip })]); } catch (e) { trouble(e); throw e; }
 Object.assign(B, { disc, near }); const END = near.data.hours.at(-1) - 0.3;
 const fit = () => { const s = devicePixelRatio * B.sharp, w = Math.round(innerWidth * s), h = Math.round(innerHeight * s); disc.resize(w, h, 0.35); near.resize(w, h); }; fit(); addEventListener('resize', fit);
 
@@ -38,7 +38,8 @@ function paint(dt) {
   const g = wayIn(), dist = Math.exp(lerp(Math.log(B.dist), Math.log(B.dist * NEAR_DIST / 15), g)), hold = smooth(0, 0.35, g), target = earth.map((x) => x * hold);
   const a = B.az * Math.PI / 180, e = B.el * Math.PI / 180, off = [Math.cos(e) * Math.cos(a), Math.cos(e) * Math.sin(a), Math.sin(e)].map((x) => x * dist), fov = lerp(48, 38, g); B.scale = 2 * dist * Math.tan(fov * Math.PI / 360);
   const mix = 1 - smooth(Math.log(0.004), Math.log(0.05), Math.log(dist)); B.mix = mix; nearCanvas.style.opacity = mix; const mark = smooth(0.05, 0.3, g);
-  if (mix < 1) { const going = { pace: (B.years - wasYears) / dt, rest, shutter: dt }; B.S = state(B.years, going); disc.frame(B.years, { eye: off.map((x, i) => x + target[i]), target, fov, quiet: B.quiet, ring: [1, EARTH, 0.55 * mark, mark] }, B.t, { ink: true, exposure: 140 * Math.pow(Math.max(dist, 0.5) / 15, 0.8) * (dist > 15 ? Math.pow(dist / 15, -0.25) : 1), ...B.knobs }, going); }
+  const worn = SPAN[1] / Math.max(SPAN[1], FIRST_SOLIDS.best - agoAt(B.at));      // the last dust and rubble grind themselves away, about as fast as the time gone by grows
+  if (mix < 1) { const going = { pace: (B.years - wasYears) / dt, rest, shutter: dt }; B.S = state(B.years, going); disc.frame(B.years, { eye: off.map((x, i) => x + target[i]), target, fov, quiet: B.quiet, ring: [1, EARTH, 0.55 * mark, mark] }, B.t, { ink: true, exposure: 140 * worn * Math.pow(Math.max(dist, 0.5) / 15, 0.8) * (dist > 15 ? Math.pow(dist / 15, -0.25) : 1), ...B.knobs }, going); }
   if (mix > 0) { const m = near.middle(B.hour), d = into(off).map((x) => x / RE), away = smooth(Math.log(40), Math.log(400), Math.log(dist / RE)); near.frame(B.hour, { eye: d.map((x, i) => x + m[i]), target: m, up, sun, fov, quiet: B.quiet, pace: (B.hour - wasHour) / dt, far: [...into(east.map((x) => -x)), away] }, B.t, B.knobs); }
 }
 
