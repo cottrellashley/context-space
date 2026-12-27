@@ -1,5 +1,6 @@
 import type { Land, LonLat, Setting, Tile } from '@hkp/grow';
-import { type At, before, HOME, hereAt, type Lies, landing, round } from './arrive.ts';
+import { before, HOME, hereAt, landing, round } from './arrive.ts';
+import type { At, Lies } from './lie.ts';
 import type { Looks } from './tables.ts';
 import { type Stand, seenFrom, tipped } from './view.ts';
 

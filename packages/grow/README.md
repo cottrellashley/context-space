@@ -28,8 +28,9 @@ A tile is a square of land, at most 384 pixels wide on the screen. None lies on 
 - `things`: everything that stands or walks on it, as columns, one kind after another (`runs`), so that each kind can be drawn
   with one call for many copies.
 - `streets`: how the streets of a town cross it, for whoever draws the ground.
-- `squares`: the open squares of that town, and the great building on each, for whoever looks for a good place to stand. Only
-  tiles less than 4 km wide have them.
+- `squares`: the open squares of that town that have their middle on the tile, and the great building of each, for whoever looks
+  for a good place to stand. Only tiles less than 4 km wide have them. The building itself is with the `things` of the tile that
+  it stands on, which can be the next one.
 
 A few trees stand for the whole forest when it is seen from far off. `shown(rank, far, fine)` says how strongly each thing is
 there, `drawn(high, far, fine)` how large to draw it, and `grown(year, from, to, grows)` how much of its height it has at a
@@ -38,6 +39,11 @@ still at nothing when they take over. So there is no cut on the way in or out.
 
 For a picture of one moment pass `whole: true` to `look`: then everything is grown before it comes back. Without `hands` a few
 squares are grown in every frame, right there. That is what the tests do.
+
+Whoever falls to the ground from far up is there before the land can be grown, so somebody has to go ahead. `look` can be asked
+for a view that is still to come. With `level` it gives all squares of that one level, as on a map, to find a good spot. And
+`land.keep` says how many squares are kept, so that those that were grown early are not forgotten again. The open world does
+this in `apps/universe/src/ground/scout.ts`.
 
 ## Adding to the world
 

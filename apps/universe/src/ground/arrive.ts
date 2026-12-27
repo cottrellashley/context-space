@@ -1,16 +1,9 @@
 import type { Setting, Square, Tile } from '@hkp/grow';
-import type { Mat, Vec } from '@hkp/solid';
+import type { Vec } from '@hkp/solid';
+import type { At, Lies } from './lie.ts';
 import { SPOT_TREE } from './near.ts';
 import type { Looks } from './tables.ts';
 
-/** A spot on the ground, in metres east and south of where all distances are measured from. */
-export type At = readonly [east: number, south: number];
-/** A tile, and the way from its own flat plane to the ground that is drawn. */
-export interface Lies {
-  readonly tile: Tile;
-  readonly own: Mat;
-  readonly off: Vec;
-}
 type Point = readonly [east: number, north: number];
 /** Where something is that a tile tells of. */
 const placed =
@@ -161,6 +154,21 @@ export function hereAt(laid: readonly Lies[], [sx, sz]: At): Here | undefined {
   return best;
 }
 
+/** Tells of a country which of its patches people have their houses or tents on. */
+export function homesBy(looks: Looks): (country: Setting) => readonly boolean[] {
+  const known = new WeakMap<Setting, readonly boolean[]>();
+  return (o) => {
+    let found = known.get(o);
+    if (!found) {
+      const many = (n: number | readonly [number, number]): number => (typeof n === 'number' ? n : n[1]);
+      found = o.patches.map((p) =>
+        p.holds.some((h) => looks[h.kind]?.shape === 'house' && many(h.many) > 100),
+      );
+      known.set(o, found);
+    }
+    return found;
+  };
+}
 /** From so far off a village draws whoever comes down, in metres, and so far they go for dry ground. */
 export const HOME = 12_000;
 const DRY = 6000;

@@ -183,6 +183,37 @@ describe('looking at it', () => {
     },
   );
 
+  it('gives squares of one level, and no others, to whoever only wants to know how the land lies', () => {
+    const land = new Land(nature, { budget: 50 });
+    const [across, eye] = [5000, [0, 0, 1e6]] as const;
+    const tiles = settle(land, view(FOREST, across, { eye, fine: 1, level: 13 }));
+    expect(new Set(tiles.map((t) => t.level))).toEqual(new Set([13]));
+    const frame = frameAt(fromLonLat(FOREST));
+    for (let n = 0; n < 100; n++) {
+      const [x, y] = [((n * 0.618034) % 1) - 0.5, ((n * 0.754877) % 1) - 0.5];
+      const { side, i, j } = cellAt(outOf(frame, x * across, y * across, RADIUS), 13);
+      expect(tiles.filter((t) => t.cell.side === side && t.cell.i === i && t.cell.j === j).length).toBe(1);
+    }
+    // the coarser ones over them have not been grown for that
+    land.look(view(FOREST, 2e5));
+    expect(land.missing).toBeGreaterThan(0);
+  });
+
+  it('keeps as many squares as it is told to for whoever comes back', () => {
+    const [here, there] = [FOREST, [-76.3, 40.6] as LonLat];
+    const back = (keep: number): number => {
+      const land = new Land(nature, { budget: 50 });
+      land.keep = keep;
+      settle(land, view(here, 700));
+      // whoever is somewhere else for a while does not ask for what is here
+      for (let i = 0; i < 80; i++) land.look(view(there, 700 * 1.05 ** i));
+      land.look(view(here, 700));
+      return land.behind;
+    };
+    expect(back(20)).toBeGreaterThan(0);
+    expect(back(2000)).toBe(0);
+  });
+
   it('never leaves a hole on the way in, on the way out or while time goes by', () => {
     const land = new Land(nature, { budget: 0 });
     settle(land, view(FOREST, 3e5));
