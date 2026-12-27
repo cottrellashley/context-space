@@ -88,8 +88,12 @@ Some dates are known only roughly. Write them as the source has them, and the pa
 | `between 1810 and 1842` | At some moment in those years |
 | `1840s`, `17th century`, `1st century BC` | The same |
 | `about 1660` | Close to that year. How close has to be told: `{ "from": "{year}", "within": "10 years" }` |
-| `by 1842` | It was there in 1842, and nobody knows since when. The words are kept |
+| `before 1842` | At some moment before that year began |
+| `by 1842` | At some moment before that year was over |
+| `after 1842` | At some moment once that year was over |
 | `1582-10-04 Julian` | A date of the old calendar |
+
+The last three do not say how far they reach. From `1800` to `before 1842` that is clear, because a thing does not end before it begins: it ended in those 42 years. From `by 1842` to `1900` it is not, so say how much earlier it can have begun: `{ "from": "{start}", "to": "{end}", "within": "50 years" }`. Then it is "perhaps" there for up to 50 years, and there for certain from 1843.
 
 If the source also says when people came to know of something, put it under `known`. That is not when it was so.
 

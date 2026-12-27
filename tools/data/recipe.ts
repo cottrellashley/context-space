@@ -45,7 +45,8 @@ export interface Thing {
   readonly where: Where | { readonly [role in Role]?: Where };
   /**
    * A date, or a beginning and an end. Dates can be rough: `between 1810 and 1842`, `about 1660`, `1840s`. `within` says
-   * how far off `about` can be, such as `10 years`.
+   * how far off `about` can be, such as `10 years`, and how far `before`, `by` and `after` can reach where the thing itself
+   * does not begin or end there.
    */
   readonly when: string | { readonly from: string; readonly to?: string; readonly within?: string };
   /** When people came to know of it, if that is told. That is not when it was so. */

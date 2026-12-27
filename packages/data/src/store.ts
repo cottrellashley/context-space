@@ -2,6 +2,7 @@ import type { Column, Event, Globe, Store, Tile, Wanted } from '@hkp/contract';
 import type { Block, Gathered, Loaded, Want } from './block.ts';
 import { type Look, lookAt } from './block.ts';
 import type { Kept, SetAbout, Sort } from './files.ts';
+import { thingsIn } from './hidden.ts';
 import { outward } from './round.ts';
 
 /** What it costs to have a tile, so that the engine can choose well when there is not time for all of them. */
@@ -52,9 +53,15 @@ export class Shelves implements Store {
     return lookAt(event, this.#frames.get(event.in) ?? {}, { pace });
   }
 
-  /** What there is at an event besides what is shown one by one, because it is over too soon or too small. */
-  gathered(event: Event, pace: number): readonly Gathered[] {
-    return this.#block.gathered(this.#look(event, pace));
+  /**
+   * What there is at an event besides what is shown one by one, because it is over too soon or too small. `held` are the
+   * tiles that the engine has, by their ids. There can be things in them that are not shown yet.
+   */
+  gathered(event: Event, pace: number, held: ReadonlyMap<string, Tile>): readonly Gathered[] {
+    return this.#block.gathered(this.#look(event, pace), (id) => {
+      const tile = held.get(id);
+      return tile && thingsIn(tile);
+    });
   }
 
   async fetch(id: string, stop: AbortSignal): Promise<Tile> {

@@ -13,7 +13,7 @@ import {
   type PackEntry,
 } from '../src/index.ts';
 import { makeBlock, makeDirectory, makePack, type Pieces, type TileLine } from '../src/make.ts';
-import { Shelves } from '../src/store.ts';
+import { forEngine, Shelves } from '../src/store.ts';
 
 const EARTH: Globe & { radii: readonly [number, number] } = { radii: [6378137, 6356752.314245] };
 
@@ -267,6 +267,86 @@ it('says that there is more, where something is too small or over too soon to be
   const now = p.from.filter((from, i) => from <= 2700 && p.to[i]! >= 700).length;
   expect(shown + more.reduce((n, m) => n + m.count, 0)).toBeGreaterThanOrEqual(now);
   expect(more.every((m) => m.sort?.kind === 'thing' && m.radius > 0 && m.to >= m.from)).toBe(true);
+});
+
+it('marks everything in a view that it does not show, also what lies in a tile that is here', async () => {
+  const p = some(6000, 23);
+  const b = (await blockOf(p)).block();
+  const shelves = new Shelves(b, new Map([['earth', EARTH]]));
+  const r = chance(6);
+  let [inTiles, apart] = [0, 0];
+  for (let k = 0; k < 60; k++) {
+    const at = [r() * 360 - 180, r() * 160 - 80, 0] as const;
+    const event: Event = { in: 'earth', at, across: 10 ** (4.5 + r() * 3), when: 1500 + r() * 500 };
+    const pace = r() < 0.5 ? 0 : 10 ** (r() * 4 - 2);
+    const view = lookAt(event, EARTH, { pace });
+    const tiles = await b.reach(view);
+    const marks = b.gathered(view);
+    // what the engine is told from the tiles that it keeps is the same
+    const held = new Map(tiles.map((t) => [t.id, forEngine(t, b.sortOf(t.line))]));
+    const told = shelves.gathered(event, pace, held);
+    expect(told.map((m) => [m.why, m.count])).toEqual(marks.map((m) => [m.why, m.count]));
+
+    const seen = new Set<number>();
+    for (const { head, columns: c } of tiles) {
+      for (let i = 0; i < head.count; i++) {
+        if (c.widestOf[i]! >= view.across && c.over[i]! >= pace) seen.add(c.value![i]!);
+        else inTiles++;
+      }
+    }
+    let missing = 0;
+    for (let i = 0; i < p.from.length; i++) {
+      if (seen.has(i) || !(p.from[i]! <= view.year && view.year < p.to[i]!)) continue;
+      const far = (from: Float64Array, to: ArrayLike<number>): number =>
+        Math.hypot(...[0, 1, 2].map((d) => from[i * 3 + d]! - to[d]!));
+      if (Math.min(far(p.place, view.at), far(p.by!, view.at)) > p.radius[i]! + view.across / 2) continue;
+      missing++;
+      const why = p.over[i]! < pace ? 'over too soon' : 'too small';
+      const round = marks.some(
+        (m) =>
+          (m.why === why || m.count > 1) &&
+          far(p.place, m.middle) <= m.radius * 1.0001 + 1 &&
+          m.from <= view.year &&
+          m.to >= view.year,
+      );
+      expect(round, `${i} is ${why} and has no mark`).toBe(true);
+    }
+    apart += missing;
+    expect(marks.reduce((n, m) => n + m.count, 0)).toBeGreaterThanOrEqual(missing);
+  }
+  // it is no test if there was nothing to miss
+  expect(inTiles).toBeGreaterThan(100);
+  expect(apart).toBeGreaterThan(100);
+});
+
+it('counts exactly what waits in a tile until the view is closer or time goes slower', async () => {
+  // so few that all of them lie in one tile, which the directory can only show as a whole
+  const p = some(400, 31);
+  p.by?.set(p.place);
+  for (let i = 0; i < 400; i++) p.from[i] = 1500 + (i % 300);
+  p.to.fill(2000);
+  p.rank[0] = 1e9;
+  p.over[0] = 1e9;
+  const b = (await blockOf(p)).block();
+  for (const [across, pace] of [
+    [2e7, 0],
+    [2e6, 10],
+    [3e5, 1000],
+  ] as const) {
+    const view = lookAt({ in: 'earth', at: [20, 10, 0], across, when: 1700 }, EARTH, { pace });
+    const tiles = await b.reach(view);
+    expect(tiles.reduce((n, t) => n + t.head.count, 0)).toBe(400);
+    const count = { 'over too soon': 0, 'too small': 0 };
+    for (let i = 0; i < 400; i++) {
+      const far = Math.hypot(...[0, 1, 2].map((d) => p.place[i * 3 + d]! - view.at[d]!)) - p.radius[i]!;
+      if (p.from[i]! > 1700 || far > across * 0.75) continue;
+      if (p.over[i]! < pace) count['over too soon']++;
+      else if (p.rank[i]! < across) count['too small']++;
+    }
+    const marks = Object.fromEntries(b.gathered(view).map((m) => [m.why, m.count]));
+    expect({ 'over too soon': 0, 'too small': 0, ...marks }).toEqual(count);
+    if (across > 1e6) expect(count['too small']).toBeGreaterThan(0);
+  }
 });
 
 it('does not mix an old block with a new one', async () => {

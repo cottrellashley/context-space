@@ -241,6 +241,7 @@ describe('going on later', () => {
     expect(first!.layer.finest).toBe(0);
     const before = lab.files();
     const promised = new Map(lab.lines().map((l) => [cellName(l.cell), l]));
+    const coarse = (await lab.open().get('globe')!.tile({ face: 1, level: 0, x: 0, y: 0 }))!;
 
     // nothing is done twice
     expect((await lab.build())[0]!.fresh).toBe(0);
@@ -257,6 +258,15 @@ describe('going on later', () => {
     }
     expect(sweep(lab.out)).toBeGreaterThan(0);
     expect(lab.files()).toEqual(after);
+    // whoever has a coarse tile can go on with it, and every finer one names what to show until it comes
+    const field = lab.open().get('globe')!;
+    expect(field.stands(coarse)).toBe(true);
+    const names = new Set(lab.lines().map((l) => cellName(l.cell)));
+    for (const l of lab.lines()) {
+      const { until } = field.cost(l);
+      if (l.cell.level) expect(names).toContain(until);
+      else expect(until).toBeUndefined();
+    }
     expect(holdToPromise(lab, made, 20_000).broken).toEqual([]);
     expect([...edges(lab, lab.lines()).values()].filter((v) => v.size > 1)).toEqual([]);
   }, 90_000);
@@ -284,6 +294,8 @@ describe('going on later', () => {
     for (const [name, bytes] of before) expect(after.get(name) === bytes, name).toBe(true);
 
     const field = lab.open().get('globe')!;
+    const names = new Set(lab.lines().map((l) => cellName(l.cell)));
+    for (const l of lab.lines()) if (l.cell.level) expect(names).toContain(field.cost(l).until);
     const top = (await field.value([Math.SQRT1_2, Math.SQRT1_2, 0]))!;
     expect(Math.abs(top.is[0]! - hill([Math.SQRT1_2, Math.SQRT1_2, 0]))).toBeLessThan(8);
     expect(field.about.layers[top.line.layer]!.id).toBe('hill');
@@ -302,6 +314,25 @@ describe('going on later', () => {
     expect(Math.max(...steps)).toBeLessThan(12);
   }, 90_000);
 
+  it('makes the map of a part anew when the one under it gets finer, and says that its old tiles are over', async () => {
+    const lab = new Lab();
+    lab.add('globe', { width: 1440, height: 720 }, { grain: '12 km' });
+    const part: MadeUp = { width: 300, height: 300, lon: [40, 60], lat: [10, -10] };
+    lab.add('part', part, { over: 'globe', blend: '50 km', grain: '3 km' });
+    await lab.build('globe', 1);
+    const cell = cellAt([Math.cos(0.87), Math.sin(0.87), 0], 2);
+    const [coarse, fine] = [{ ...cell, level: 0, x: 0, y: 0 }, cell];
+    const field = lab.open().get('globe')!;
+    const tiles = [(await field.tile(coarse))!, (await field.tile(fine))!];
+    expect(tiles.map((t) => t.layer)).toEqual([0, 1]);
+    lab.change('globe', { grain: '8 km' });
+    const [below, above] = await lab.build('globe', 1);
+    expect([below!.layer.finest, above!.layer.finest]).toEqual([1, 2]);
+    // they go over into each other at the edge, so the one follows from the other
+    const now = lab.open().get('globe')!;
+    expect(tiles.map((t) => now.stands(t))).toEqual([true, false]);
+  }, 30_000);
+
   it('goes on reading when a newer build takes the place of an old one', async () => {
     const lab = new Lab();
     lab.add('globe', { width: 720, height: 360 });
@@ -311,12 +342,22 @@ describe('going on later', () => {
     other.add('globe', { width: 720, height: 360, of: (up) => madeUp(up) + 100 });
     await other.build('globe', 1);
     const cell = { face: 0, level: 0, x: 0, y: 0 };
-    const was = (await fields.get('globe')!.tile(cell))!.bands[0]![5000]!;
+    const field = fields.get('globe')!;
+    const old = (await field.tile(cell))!;
+    expect(field.stands(old)).toBe(true);
+    let told = 0;
+    fields.renewed = () => {
+      told++;
+      // before any new tile is there, the old one is known to be old
+      expect(field.stands(old)).toBe(false);
+    };
     cpSync(other.out, lab.out, { recursive: true });
     sweep(lab.out);
     // the page that names the old file is still in memory, and the file is not there any more
-    const is = (await fields.get('globe')!.tile(cell))!.bands[0]![5000]!;
-    expect(is - was).toBeGreaterThan(30);
+    const both = await Promise.all([field.tile(cell), field.tile({ ...cell, face: 1 })]);
+    expect(both[0]!.bands[0]![5000]! - old.bands[0]![5000]!).toBeGreaterThan(30);
+    expect(both.every((t) => field.stands(t!))).toBe(true);
+    expect(told).toBe(1);
   }, 30_000);
 });
 

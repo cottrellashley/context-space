@@ -9,7 +9,7 @@ This package finds what is at an event, and fetches it. It runs in a browser and
 | A page or an agent | `near(block, frame, view)`. It gives the nearest things from each set, the closest set first |
 | One record | `block.find('battles/q48965466')` |
 | What a view does not show one by one | `block.gathered(view)`. It says how much there is, where, and why it is not shown |
-| A measured map, such as heights | `(await Fields.open('/fields')).get('moon-heights')`. `tile(cell)` brings a tile, and `value(up)` a single number |
+| A measured map, such as heights | `(await Fields.open('/fields')).get('moon-heights')`. `tile(cell)` brings a tile, and `value(up)` a single number. When `fields.renewed` is called, `stands(tile)` says which tiles to let go |
 
 ```ts
 import { Block, lookAt, near, sayNear } from '@hkp/data';

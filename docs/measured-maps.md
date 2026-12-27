@@ -34,6 +34,8 @@ The same goes for a finer map of one part. It lies over the first one, and goes 
 
 This works because what is known of a tile is kept in the directory and not in the tile.
 
+**A corrected source is another matter.** Its new tiles do not meet the old ones at their edges, so the two must not lie side by side. When a visit comes upon a newer directory, the reader calls `fields.renewed`. The engine then asks `field.stands(tile)` for each tile that it has, and lets go of those that do not. Tiles that only got finer ones beneath them still stand.
+
 ## How a tile is found
 
 `fields.json` names every map. For each there is a first page with the tiles of the first four levels, and the names of the other pages. Each page has all the tiles of one part of the globe. So any tile is four trips from nothing: `fields.json`, the first page, one more page, and the tile. The next one takes one or two.
@@ -45,7 +47,7 @@ const heights = (await Fields.open('/fields')).get('moon-heights');
 const tile = await heights.tile({ face: 0, level: 5, x: 3, y: 17 });
 ```
 
-`tile.cell` says which cell it is of. If there is no finer one, that is a larger cell than the one that was asked for. Until a tile is here, the one that holds it is shown.
+`tile.cell` says which cell it is of. If there is no finer one, that is a larger cell than the one that was asked for. Until a tile is here, the one that holds it is shown. `heights.cost(line)` says how large a tile is, and names that one under `until`.
 
 ## The source stays named
 

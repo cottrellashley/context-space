@@ -73,8 +73,39 @@ describe('dates that are known only roughly', () => {
     expect(roughly('1840s')).toEqual({ from: 1840, to: 1850, sure: false, words: '1840s' });
     expect(roughly('17th century')).toMatchObject({ from: 1601, to: 1701, sure: false });
     expect(roughly('1st century BC')).toMatchObject({ from: -99, to: 1, sure: false });
-    expect(roughly('by 1842')).toEqual({ from: 1842, to: 1843, sure: true, words: 'by 1842' });
     expect(roughly('1842')).toEqual({ from: 1842, to: 1843, sure: true });
+  });
+  it('tells before, by and after apart', () => {
+    expect(roughly('before 1842')).toMatchObject({ from: -Infinity, to: 1842, sure: false });
+    expect(roughly('by 1842')).toMatchObject({ from: -Infinity, to: 1843, sure: false });
+    expect(roughly('after 1842')).toMatchObject({ from: 1843, to: Infinity, sure: false });
+    const of = (...all: Parameters<typeof stay>) => {
+      const { from, to, surely } = stay(...all)!;
+      return [from, ...surely, to];
+    };
+    // from when it may have been there, from when to when it was there for certain, and until when it may have been
+    expect(of('by 1842', '1900', '50 years')).toEqual([1793, 1843, 1901, 1901]);
+    expect(of('before 1842', '1900', '50 years')).toEqual([1792, 1842, 1901, 1901]);
+    expect(of('1800', 'after 1842', '50 years')).toEqual([1800, 1800, 1843, 1893]);
+    // a thing does not end before it begins, so here nobody has to say how far
+    expect(of('after 1800', '1842')).toEqual([1801, 1843, 1843, 1843]);
+    expect(of('1800', 'by 1842')).toEqual([1800, 1800, 1800, 1843]);
+    expect(of('1800', 'before 1842')).toEqual([1800, 1800, 1800, 1842]);
+    // and where it does not follow, it is not made up
+    for (const [from, to] of [
+      ['before 1842', undefined],
+      ['after 1842', undefined],
+      ['by 1842', '1900'],
+      ['1800', 'after 1842'],
+      ['after 1842', '*'],
+      ['*', 'before 1842'],
+    ] as const) {
+      expect(() => stay(from, to), `${from} to ${to}`).toThrow(/(before|by|after) 1842.*when\.within/);
+    }
+    // an event that happened before 1842 did not happen in it
+    expect(of('before 1842', undefined, '10 years')).toEqual([1832, 1842, 1832, 1842]);
+    expect(stay('after 1842', '1842')).toBeUndefined();
+    expect(stay('1842', 'before 1842')).toBeUndefined();
   });
   it('does not guess how far off "about" can be', () => {
     expect(() => stay('about 1660')).toThrow(/when\.within/);
@@ -99,7 +130,7 @@ describe('dates that are known only roughly', () => {
 
   it('says "perhaps" while it is not certain, all the way to the reader', async () => {
     const rows = 'id,lon,lat,a,b\nmill,10,50,between 1810 and 1842,1900\nmoat,10,50,by 1700,1900\n';
-    const when = { from: '{a}', to: '{b}' };
+    const when = { from: '{a}', to: '{b}', within: '100 years' };
     const where = sets({ s: { rows, thing: thing({ when, widest: '1000 km' }) } });
     const block = await blockOf(where);
     const at = async (year: number) => {
@@ -108,10 +139,12 @@ describe('dates that are known only roughly', () => {
       const [group] = await near(block, EARTH, view);
       return Object.fromEntries(
         await Promise.all(
-          group!.best.map(async (n) => [(await block.record(n.pack, n.key)).name, sayNear(n, view)]),
+          (group?.best ?? []).map(async (n) => [(await block.record(n.pack, n.key)).name, sayNear(n, view)]),
         ),
       );
     };
+    expect(await at(1590)).toEqual({});
+    expect(await at(1650)).toEqual({ moat: 'perhaps here' });
     expect(await at(1805)).toEqual({ moat: 'here' });
     expect(await at(1820)).toEqual({ mill: 'perhaps here', moat: 'here' });
     expect(await at(1850)).toEqual({ mill: 'here', moat: 'here' });
@@ -188,6 +221,18 @@ describe('rows become records', () => {
       expect(Math.hypot(...at)).toBeCloseTo(6378137, -1);
       expect([...p.place.slice(i * 3 + 3, i * 3 + 6)]).toEqual(at);
     }
+  });
+
+  it('does not say that something still holds, or holds already, while nobody knows', async () => {
+    const rows =
+      'id,lon,lat,a,b\nx,10,50,1800,1850\nx,10,50,between 1810 and 1842,before 1900\ny,10,50,1800,by 1842\n';
+    const when = { from: '{a}', to: '{b}' };
+    const { pieces } = await made(sets({ s: { rows, thing: thing({ when, between: 'holds' }) } }), 's');
+    const { from, to, surely } = pieces[0]!;
+    // the first can go on until the second has begun for certain
+    expect([...from]).toEqual([1800, 1810, 1800]);
+    expect([...to]).toEqual([1843, 1900, 1843]);
+    expect([...surely!]).toEqual([1800, 1810, 1843, 1810, 1800, 1800]);
   });
 
   it('follows a way with a date for each point', async () => {

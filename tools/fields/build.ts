@@ -72,7 +72,8 @@ export async function buildField(
     const { file, sha256 } = await fileOf(recipe.net, path, join(cache, 'files'));
     const { file: _, fetch: __, sha256: ___, ...net } = recipe.net;
     const of = createHash('sha256')
-      .update(JSON.stringify([WAY, sha256, net, rules]))
+      // what lies over another goes over into it at its edge, so it follows from that one as well
+      .update(JSON.stringify([WAY, sha256, net, rules, layers.map((l) => [l.of, l.finest])]))
       .digest('hex')
       .slice(0, 16);
     const old = same ? had?.layers[n] : undefined;

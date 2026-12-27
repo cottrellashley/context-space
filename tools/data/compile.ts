@@ -488,11 +488,15 @@ function build(
     });
     const ends = steps.map((s, i) => {
       if (way === 'still') return s.to > s.from ? s.to : s.from + (lasts ?? 0);
-      return steps[i + 1]?.from ?? (lasts === undefined ? s.to : s.from + lasts);
+      const next = steps[i + 1];
+      if (!next) return lasts === undefined ? s.to : s.from + lasts;
+      // as long as nobody knows whether the next one has begun, this one may still hold
+      return way === 'holds' ? Math.max(next.from, next.surely[0]) : next.from;
     });
-    // it was there for certain no longer than it was there at all
     const surely = steps.map((s, i): Stay['surely'] => {
-      const last = way === 'still' && s.to > s.from ? s.surely[1] : ends[i]!;
+      const next = way === 'still' ? undefined : steps[i + 1];
+      const last = next ? next.from : ends[i] === s.to ? s.surely[1] : ends[i]!;
+      // it was there for certain no longer than it was there at all
       return [s.surely[0], Math.min(last, ends[i]!)];
     });
     if (!nameAt.has(d.name)) nameAt.set(d.name, names.push(d.name) - 1);

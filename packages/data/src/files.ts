@@ -137,7 +137,7 @@ export interface TileHead {
 }
 
 /**
- * The columns that a tile can have. All but the first five are left out where nobody needs them, and a set can add
+ * The columns that a tile can have. All but the first six are left out where nobody needs them, and a set can add
  * columns of its own under the names that it gives them.
  */
 export interface TileColumns extends Columns {
@@ -151,8 +151,13 @@ export interface TileColumns extends Columns {
   readonly until: Float64Array;
   /** The widest view, in metres, in which it is still shown. */
   readonly widestOf: Float32Array;
+  /** The most years a second, at which it is still shown. */
+  readonly over: Float32Array;
   /** The number of its record in the pack. */
   readonly key: Uint32Array;
+  /** Where it is at the end of its time, if it moves, and how far it reaches from its middle. */
+  readonly by?: Float32Array;
+  readonly radius?: Float32Array;
   /**
    * Two for each piece, from the epoch: from when to when it was there for certain. Left out where that is all of its
    * time. Where the second is not after the first, it was there at some moment that nobody knows.

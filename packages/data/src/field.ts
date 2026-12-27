@@ -1,4 +1,4 @@
-import { type Cell, cellAt, cellName, type Vec3 } from '@hkp/contract';
+import { type Cell, cellAt, cellName, parentOf, type Vec3 } from '@hkp/contract';
 import { Outdated } from './block.ts';
 import { type Columns, readColumns } from './columns.ts';
 import type { Source } from './files.ts';
@@ -33,7 +33,10 @@ export interface Layer {
   readonly finest: number;
   readonly tiles: number;
   readonly bytes: number;
-  /** The hash of the numbers that it was made from, and of the way in which it was made. */
+  /**
+   * The hash of the numbers that it was made from, of the way in which it was made, and of what it lies over. Finer levels
+   * do not change it.
+   */
   readonly of: string;
 }
 
@@ -78,6 +81,8 @@ export interface FieldLine {
 export interface FieldTile extends FieldLine {
   /** One list for each band, `WIDE` numbers along each side, and not a number where nothing was measured. */
   readonly bands: readonly Float32Array[];
+  /** `of` of the layer that it was made from. Tiles of a source that was corrected later have another one. */
+  readonly of: string;
 }
 
 /** A page of the directory, in the order in which cells lie inside each other. */
@@ -153,6 +158,8 @@ export class Field {
    * nothing more than is known.
    */
   async line(cell: Cell, stop?: AbortSignal): Promise<FieldLine | undefined> {
+    // a newer directory can have left the field out
+    if (!this.about) return undefined;
     const root = await this.#page(this.about.root, stop);
     // a page has all that lies in its cell, and all that its cell lies in
     const page = cell.level > TOP && root.pages.find((p) => holds(p.cell, cell) || holds(cell, p.cell));
@@ -162,10 +169,23 @@ export class Field {
       undefined,
     );
   }
-  /** What it costs to have the tile of a line. Until it comes, the tile that holds it is shown. */
+  /**
+   * What it costs to have the tile of a line. Until it comes, the tile of the cell that holds it is shown, and `until` is
+   * the `cellName` of that one. There is always one, but for the six that nothing holds.
+   */
   cost(line: FieldLine): Cost {
     const room = this.about.bands.length * WIDE * WIDE * 4;
-    return { bytes: line.part[2], room: line.room + room, needs: [] };
+    return {
+      ...{ bytes: line.part[2], room: line.room + room, needs: [] },
+      ...(line.cell.level > 0 && { until: cellName(parentOf(line.cell)) }),
+    };
+  }
+  /**
+   * Whether a tile still belongs to what is known now. It does when finer ones were added, and does not when its source was
+   * corrected. A tile that does not stand must not lie beside one that does, because their edges do not meet.
+   */
+  stands(tile: Pick<FieldTile, 'of'>): boolean {
+    return !!this.about?.layers.some((l) => l.of === tile.of);
   }
   async grid(line: FieldLine, stop?: AbortSignal): Promise<Grid> {
     const grid = readGrid(await this.#fields.open(line.part, stop));
@@ -182,6 +202,7 @@ export class Field {
       const { step, bands } = await this.grid(line, stop);
       return {
         ...line,
+        of: this.about.layers[line.layer]!.of,
         bands: bands.map((list) => Float32Array.from(list, (v) => (v === HOLE ? Number.NaN : v * step))),
       };
     });
@@ -204,6 +225,11 @@ export class Field {
 /** All measured maps. */
 export class Fields {
   file: FieldsFile;
+  /**
+   * Called when a newer directory has taken the place of the old one, and before any tile of it is given out. Whoever keeps
+   * tiles then asks `stands` for each, and lets go of those that do not.
+   */
+  renewed: () => void = () => undefined;
   readonly #get: Get;
   readonly #all = new Map<string, Field>();
   constructor(file: FieldsFile, get: Get) {
@@ -227,20 +253,27 @@ export class Fields {
   open(part: Part, stop?: AbortSignal): Promise<Uint8Array> {
     return open(this.#get, part, stop);
   }
-  /** Does something, and once more with a new directory if a file is gone because there is one. */
+  /**
+   * Does something, and does it again with a new directory if a file is gone because there is one. What comes out always
+   * follows from the directory that is here when it comes out.
+   */
   async fresh<T>(work: () => Promise<T>): Promise<T> {
-    const was = this.file;
-    try {
-      return await work();
-    } catch (e) {
-      if (!(e instanceof Gone)) throw e;
-      if (this.file === was) {
-        const now = await Fields.#read(this.#get);
+    for (let tries = 4; ; tries--) {
+      const was = this.file;
+      try {
+        const done = await work();
+        if (this.file === was) return done;
+        if (!tries) throw new Error('The fields change faster than they can be read');
+      } catch (e) {
+        if (!(e instanceof Gone) || !tries) throw e;
+        const now = this.file === was ? await Fields.#read(this.#get) : was;
+        // somebody else can have found out first
+        if (this.file !== was) continue;
         if (JSON.stringify(now) === JSON.stringify(was)) throw e;
         if (now.format !== FIELDS) throw new Outdated('There are newer fields, which this cannot read.');
         this.file = now;
+        this.renewed();
       }
-      return work();
     }
   }
 }

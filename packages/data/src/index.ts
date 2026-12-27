@@ -3,6 +3,7 @@ export { type Columns, grow, type Numbers, readColumns, shrink, writeColumns } f
 export * from './field.ts';
 export * from './files.ts';
 export * from './grid.ts';
+export { type Hidden, hiddenIn, type Things, thingsIn, thingsOf } from './hidden.ts';
 export { type Group, isAt, type Near, near, nearness, sayNear, sayValue, valueAt, whereAt } from './near.ts';
 export * from './outline.ts';
 export { sayFar, sayLeft, sayNumber, saySpan, sayWhen, sayYears } from './say.ts';

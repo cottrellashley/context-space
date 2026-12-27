@@ -16,6 +16,7 @@ import {
   type TileWords,
   type Tree,
 } from './files.ts';
+import { ballOf, type Hidden, hiddenIn, type Things, thingsOf } from './hidden.ts';
 import type { Outline } from './outline.ts';
 import { type Get, Gone, getFrom, open, Recent } from './wire.ts';
 
@@ -73,16 +74,9 @@ export interface Want {
  * Things that a view does not show one by one, because they are over too soon or too small. There is always a mark for
  * them, so that nothing is missing without a word.
  */
-export interface Gathered {
-  readonly why: 'over too soon' | 'too small';
+export interface Gathered extends Hidden {
   /** What they are, if they are all of one sort. */
   readonly sort?: Sort;
-  readonly count: number;
-  /** The ball and the time that they lie in. Some of them may lie outside the view. */
-  readonly middle: Vec3;
-  readonly radius: number;
-  readonly from: number;
-  readonly to: number;
 }
 
 /** Which sorts of which packs to look at, from `Block.only`. */
@@ -195,27 +189,25 @@ export class Block {
 
   /**
    * What there is in a view besides what it shows one by one. It is known without fetching anything, as far as the
-   * directory is here.
+   * directory and the tiles are here. Whoever keeps tiles elsewhere has to say what is in them.
    */
-  gathered(view: Look): readonly Gathered[] {
+  gathered(
+    view: Look,
+    here: (id: string) => Things | undefined = (id) => {
+      const t = this.#tiles.get(id);
+      return t && thingsOf(t);
+    },
+  ): readonly Gathered[] {
     const out: Gathered[] = [];
     this.#walk(
       view,
-      () => undefined,
+      (id, line) => {
+        const things = line.page ? undefined : here(id);
+        if (things) for (const h of hiddenIn(things, view)) out.push({ ...h, sort: this.sortOf(line) });
+      },
       (l, box) => {
-        const [half, middle] = [
-          [0, 1, 2],
-          [0, 1, 2],
-        ].map((ds, k) => ds.map((d) => (k ? box[d]! + box[d + 4]! : box[d + 4]! - box[d]!) / 2)) as [
-          number[],
-          number[],
-        ];
-        const sort = l.page ? undefined : this.file.packs[l.pack]!.sorts[l.sort]!;
-        out.push({
-          ...{ why: l.over < view.pace ? 'over too soon' : 'too small', count: l.pieces },
-          ...{ middle: middle as unknown as Vec3, radius: Math.hypot(...half), from: box[3]!, to: box[7]! },
-          ...(sort && { sort }),
-        });
+        const why = l.over < view.pace ? 'over too soon' : 'too small';
+        out.push({ why, count: l.pieces, ...ballOf(box), ...(!l.page && { sort: this.sortOf(l) }) });
       },
     );
     return out;

@@ -22,13 +22,13 @@ Three things keep this honest.
 
 ## What is not known is said
 
-**Dates.** A date is kept to its last digit, so where one thing ends and the next begins there is no gap and no overlap. Some dates are known only roughly, such as "between 1810 and 1842". Then the record keeps those words, and from when to when the thing was there for certain. Outside that time the page says "perhaps here".
+**Dates.** A date is kept to its last digit, so where one thing ends and the next begins there is no gap and no overlap. Some dates are known only roughly, such as "between 1810 and 1842". Then the record keeps those words, and from when to when the thing was there for certain. Outside that time the page says "perhaps here". "Before 1842", "by 1842" and "after 1842" are three different things. None of them says how far it reaches, so where that does not follow from the thing itself, the set has to say it.
 
 **Numbers.** A number can be unknown, or somebody can know it and not say it. Neither is a zero, and a set says which it is.
 
 **Rows.** What could not be placed is counted, and shown with the set: so many rows, and so large a part of the whole.
 
-**Views.** A view cannot show everything. For what is too small in it, or over too soon, there is a gathered mark that says how much there is. So nothing is missing without a word.
+**Views.** A view cannot show everything. For what is too small in it, or over too soon, there is a gathered mark that says how much there is. That goes for tiles that are not fetched, and for things in a tile that is here. So nothing is missing without a word.
 
 ## What there is
 
@@ -98,6 +98,7 @@ The compiler works on several sets at the same time and leaves alone those that 
 
 - **Finding by word.** You can find by place, date and name, but not yet search the text. The pages of names are sorted, so it can be added in the same way.
 - **A copy of what we fetch.** Eight sets come from Zenodo and npm when they are compiled. If one of those closes, the hash will tell us, but we would have to find the file. We should keep our own copies.
+- **Old files for open visits.** When a new block takes the place of an old one, a visit that is going on has to open the block again. Files are named by what is in them, so the old ones could stay for some days and nobody would notice. That is to be settled together with the store for large files.
 - **Borders that change.** Counties and countries have the borders of today. A place can have other outlines at other dates, but nobody has added them.
 - **When something came to be known.** A record can say it, but no set does so yet, and a view cannot ask what was known in a given year.
 - **How exact a place is.** A place in a tile is good to about a ten millionth of the width of the tile. For something seen from all over the Earth that is half a metre. The record has it exactly.

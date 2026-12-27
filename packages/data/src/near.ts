@@ -72,7 +72,7 @@ export const isAt = ({ head, columns: c }: Loaded, i: number, year: number): boo
   c.since[i]! + head.epoch <= year && year < c.until[i]! + head.epoch;
 
 /** Years from a date to a stretch. The last moment of a stretch is the first of the next, and belongs to that one. */
-function gapOf(from: number, to: number, year: number): number {
+export function gapOf(from: number, to: number, year: number): number {
   if (year < from) return from - year;
   return year >= to && to > from ? Math.min(to - year, -1e-6) : 0;
 }
