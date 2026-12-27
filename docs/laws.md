@@ -243,7 +243,7 @@ A lens and a story do different jobs. A lens says what kinds of thing to look at
 
 | No. | Law | How to test it | Status |
 | --- | --- | --- | --- |
-| A1 | An asset is a real three-dimensional thing. It has form, depth and dimensions, and it can be seen from more than one side. | Move the camera around it. It has another side, and it hides what is behind it. | Settled, C1 |
+| A1 | An asset is a real three-dimensional thing. It has form, depth and dimensions, and it can be seen from more than one side. | Move the camera around it. It has another side, and it hides what is behind it. | Settled |
 | A2 | Every asset has researched phases. The date decides which phase it is in. | For any date, the asset gives its phase and a source for it. | Settled |
 | A3 | An asset moves by its own real physics where that is possible, worked out beforehand so that its state at any date is known. Where it is not possible, its behaviour is prescribed. | Take an asset that has physics to one date from the past and from the future. Its state is the same, and obeys its law. Every other asset lists what it follows. | Settled |
 | A4 | How assets travel through the space on a scroll, click or zoom is choreographed. | The same action from the same state gives the same movement. | Settled |
@@ -365,6 +365,7 @@ In a lesson the simulation has a clean setting, with sliders for the quantities 
 | Q2 | It is built with the care of a major game, as if every part had its own team. | Each part is reviewed by itself, against this page, before it is shown. | Settled |
 | Q3 | It is visually stunning. It is not enough that it works. | The owner's reaction decides. The simulations shown up to 27 December 2026 were judged far too crude. | Settled |
 | Q8 | A few things finished to the full standard come before many. No asset is made quickly just to satisfy a rule. | For each asset, show the sources, the design that was agreed and the review it passed. Without these it stays out. | Settled |
+| Q9 | Omnia has a look of its own, inked and animated. It never tries to pass for reality. A picture that almost looks real loses people, because it can never quite get there. A look of our own can stun with simpler means. | Show a still to someone new. They take it neither for a photograph nor for another game, and they still stop to look. | Settled, C60 |
 | Q4 | Nothing is added as a separate feature. Each addition works through the world, the field and the assets. | Remove the addition. Something else in the world feels poorer. | Settled |
 | Q5 | It runs smoothly on an ordinary computer, and not only on a powerful one. | Measure it on a laptop without a separate graphics card, such as a MacBook Air. The target is 60 frames a second, and never below 30. | Exploring |
 | Q7 | It is made for browsers on a computer, Macs and PCs alike. Mobile is set aside for now, and may come later. | Open it in Chrome, Edge, Safari and Firefox on a computer. All of it works in each. No work waits on a phone. | Settled |
@@ -373,15 +374,6 @@ In a lesson the simulation has a clean setting, with sliders for the quantities 
 ## Conflicts
 
 Two laws can pull against each other. Each conflict below has a recommendation, and they are sorted by what would close them.
-
-### Needs the owner
-
-These two are one question: how real should the world look, now that it is three-dimensional? It is best answered by looking at pictures of the same place, side by side.
-
-| No. | What pulls apart | Recommendation |
-| --- | --- | --- |
-| C1 | The look is drawn, like an engraving, and that look was approved in the planets scene. But assets must also be real three-dimensional things, and stunning. An earlier rule also forbade shaded spheres. | Drop the old rule. Keep the drawn line and light it in true 3D, then judge it on a cell, a brain and a city, not only on planets. In the rebuild the finish of the picture is one last step that can be swapped, so both looks can be shown on the same finished thing. |
-| C9 | The map has a drawn look. A simulated universe usually looks realistic. But everything must feel made by one hand. | Carry the drawn line and its light into the open world. Try one place both ways before deciding. |
 
 ### Needs a working model
 
@@ -404,6 +396,7 @@ A recommendation is being tried, or has to be. What the model shows, and how the
 | C55 | The way between events is always smooth (U10). But each event has a limit on detail (O20), and a leap from the Big Bang to a street in 1752 needs a whole new world at once. | When both cannot be had, let detail give way and never smoothness. Keep a simple form of everything ready, so there is always something true to show, and let it sharpen on arrival. Let a long journey take as long as the loading needs. The boundary changes how finely a thing is worked out, and never whether it is there or what state it is in (U3, U7). **Trial:** the way from New York in 1890 to Rome in AD 100 took 14 seconds, and no data came late, even on a slow line. At three times that pace one small piece did. This was timed with the drawing off. The picture itself broke in the middle of the way, with a square of other colours round New York, so U10 was not met. The ground needs one recipe for its colour at every distance. A leap from the Big Bang has not been tried. |
 
 The notes marked **Trial** come from the engine trial of 27 December 2026. It ran without a graphics chip, so nothing is known yet about speed on a real computer, and Safari and Firefox have not been tried. The tables are in decision 11, which has not reached the main branch yet. The owner has not reacted, so none of these is closed. C4 and C21 have not been tested.
+| C60 | The look is inked and does not copy reality (Q9). But the universe is made of light, and the birth of the Solar System has to take a person's breath away (Q3). A first trial in ink and pale wash on paper lost much of the splendour of skies, planets and young stars. | Read ink as the hand that draws, and not as a page of paper. Let it glow, move and carry strong colour, on dark as well as on light. Judge it on one sky, one planet and one street before anything else is made in it. |
 
 ### Working rules
 
@@ -549,6 +542,7 @@ These were assumed in earlier versions of this page, and the owner corrected the
 | The rebuild waits until every law is agreed | It has begun, with the engine and the base mechanics first |
 | The world is a simulation that runs forward, and a visitor can set things going in it | It is a block that is already complete, and only the view moves (U7, U8) |
 | The map is a full experience of its own, where fine detail can be found too | It is for finding things and going to them, and the main view has the detail (N10, N12) |
+| A world that looks exactly like reality, or the choice between a realistic look and a drawn one | A look of our own, inked and animated. Coming close to reality and falling short loses people (Q9) |
 
 ## Folded in
 
@@ -572,13 +566,13 @@ These numbers are retired, because another law now covers what they said.
 | O3 | O1, O4 |
 | O10 | O7 |
 
-Twelve conflicts were settled. Time follows what is in view (T6), which answers C3. An idea is reached through the place where it was found (B4), which answers C12. The mind is inside the one world, past a border (B6), which answers C15. The universe cannot be changed by a visitor, and experiments belong in lessons (U8, I3), which answers C22. Making it for computers only (Q7) answers C31 and C39. The mini-map is one chart and not a pile of slides (N9, N13), which answers C2. Mathematical physics is the circled part of mathematics, with its line to the physical world (M18), which answers C6. The universe and the mind are explored freely, each at its own place, scale and time (B10), which answers C37 and C40. Everything is prepared beforehand (U12), which answers C5. Later the mini-map was given types with a disc of kinds (N4, N10), which answers C29.
+Fourteen conflicts were settled. The world has an inked and animated look of its own, on real three-dimensional things (Q9, A1), which answers C1 and C9. Time follows what is in view (T6), which answers C3. An idea is reached through the place where it was found (B4), which answers C12. The mind is inside the one world, past a border (B6), which answers C15. The universe cannot be changed by a visitor, and experiments belong in lessons (U8, I3), which answers C22. Making it for computers only (Q7) answers C31 and C39. The mini-map is one chart and not a pile of slides (N9, N13), which answers C2. Mathematical physics is the circled part of mathematics, with its line to the physical world (M18), which answers C6. The universe and the mind are explored freely, each at its own place, scale and time (B10), which answers C37 and C40. Everything is prepared beforehand (U12), which answers C5. Later the mini-map was given types with a disc of kinds (N4, N10), which answers C29.
 
 ## Keeping it in step
 
 - After every preview, each reaction becomes a new law, a changed status or an entry in **Tried and dropped**.
 - A law moves from **Exploring** to **Settled** only when the owner says so. A working experiment is evidence for it, not agreement.
-- The rebuild began on 27 December 2026, at the owner's request. Conflicts that are still open are answered as the new base is designed and shown, starting with how the world looks (C1, C9).
+- The rebuild began on 27 December 2026, at the owner's request. Conflicts that are still open are answered as the new base is designed and shown, starting with what its own look is like (C60).
 
 | Date | What changed |
 | --- | --- |
@@ -606,3 +600,4 @@ Twelve conflicts were settled. Time follows what is in view (T6), which answers 
 | 27 December 2026 | Corrected C26, C46 and C55 from the engine trial's handover: its data came in time, but its picture broke on the way |
 | 27 December 2026 | Added the rebuild's design to C1, C21, C24 and C26, and its choice of renderer to the plan |
 | 27 December 2026 | The project is named Omnia. It was The Human Knowledge Project before |
+| 27 December 2026 | The owner chose an inked and animated look of the project's own, and not a copy of reality. Added Q9 and C60, and settled C1 and C9 |

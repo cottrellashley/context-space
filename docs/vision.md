@@ -60,7 +60,7 @@ Where your view is at any moment is called an **event**: a time and a region, an
 
 Physicists call this idea the block universe. It is how this world is built, and not a claim that the future is really fixed.
 
-There is one universe, and it runs from the Big Bang to today. It should feel as vast and as real as [Universe Simulator](https://universesimulator.org). But it is about stories, and not about every object that exists.
+There is one universe, and it runs from the Big Bang to today. It should feel as vast and as alive as [Universe Simulator](https://universesimulator.org), in an inked and animated look of its own that never tries to pass for reality. But it is about stories, and not about every object that exists.
 
 What you see depends on four things: how close you are, the date, the object you have chosen, and the lens you look through. Everything in the universe is an asset with coordinates on those four. When your view meets its coordinates, it comes into sight and can be opened. That is also how anything new is added: it is given its coordinates, and the world does the rest.
 
