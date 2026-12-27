@@ -91,6 +91,20 @@ function think(id: string): void {
   thought = id;
 }
 const placeName = (): string => (now ? nestOf(now).at(-1)!.name.replace('near ', '') : '');
+/** The mind opens at the idea nearest to what is in view, or on the whole land where no hill stands for it. */
+function openMind(): void {
+  const id = DEEP[now?.type ?? ''] ?? (now && subjectOf(now.with, atlas.asset(now.with)?.tags));
+  if (id !== undefined && hillOf(id)) {
+    think(id);
+    return;
+  }
+  side.turn(undefined);
+  thought = undefined;
+  last = 'mind';
+  $('#mind').hidden = false;
+  land.home();
+  lay();
+}
 function closeMind(): void {
   land.close();
   $('#mind').hidden = true;
@@ -122,10 +136,7 @@ land.setDark(isDark());
 $('#mind').append(land.root);
 $('#cross').addEventListener('click', () => {
   if (!$('#mind').hidden) closeMind();
-  else
-    think(
-      DEEP[now?.type ?? ''] ?? (now && subjectOf(now.with, atlas.asset(now.with)?.tags)) ?? 'mathematics',
-    );
+  else openMind();
 });
 
 // -------------------------------------------------------------------------------------------------------------- the page
@@ -406,14 +417,26 @@ function beat(t: number): void {
     const id = besideOf(own);
     return [on(id), on(fieldOf(id)?.id ?? id)];
   });
+  // the mark stands at the subject that the idea belongs to: the land and the small map are not laid out alike
+  const beside = minded && ofMind(on(besideOf(minded)));
+  const field =
+    beside &&
+    beside !== 'mathematics' &&
+    (minds.find((f) => f.id === beside) ??
+      minds.find((f) => f.id === fieldOf(besideOf(minded))?.id) ??
+      mathematics.find((f) => f.id === beside));
   map.show({
     at: site.view
       ? both
       : [inside.universe.state.picked ?? '', inside.universe.state.track ?? '', n.object, ...both],
     ...{ across: n.across, ago: Math.max(0, n.ago), say: n.say, dark, dt },
     on: site.view ? undefined : n.type,
-    world: inThought ? worldOf(inMind(besideOf(inThought))) : 'matter',
-    ...(shares.mind && !site.view && { thought: { at: land.at, wide: clamp(land.across / 3.4, 0.05, 1) } }),
+    world: inThought
+      ? worldOf(inMind(besideOf(inThought)))
+      : last === 'mind' && !site.view
+        ? 'mind'
+        : 'matter',
+    ...(field && !site.view && { thought: { at: [field.at[0], field.at[1] + 0.07], wide: 0.2 } }),
   });
   const asset = atlas.asset(n.with);
   const life = lifeOf(asset, n.with);

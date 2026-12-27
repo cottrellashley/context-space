@@ -237,7 +237,7 @@ export class MindLand {
 
   /** The top of a hill, on the page. */
   #top(spot: Spot): [number, number, number] {
-    return this.#on(spot.x, spot.y, spot.depth ? 0.07 : 0);
+    return this.#on(spot.x, spot.y, spot.depth ? 0.12 * Math.min(1, 0.5 / this.#eye.across) : 0);
   }
   #on(x: number, y: number, over = 0): [number, number, number] {
     const level = Math.max(0, levelAt(this.#hills, x, y)) + over;
@@ -260,7 +260,7 @@ export class MindLand {
       const high = heights.get(idea.id) ?? 0;
       const size = r / this.#eye.across;
       const [x, top, far] = this.#top(n.spot);
-      const y = top - 5;
+      const y = top - (depth ? 7 : 5);
       const on = idea.id === this.#picked;
       let want = high > 0.05 && far < 1.7 && far > 0.5 && (on || (depth ? size > 0.035 : size < 0.75));
       const box = [x - n.wide / 2 - 6, y - n.tall - 2, x + n.wide / 2 + 6, y + 6] as const;
@@ -306,9 +306,10 @@ export class MindLand {
   /** The places that hold the idea in view, as posts round its hill. Each is a way back to the Earth. */
   #posts(): void {
     const spot = this.#picked ? this.spots.get(this.#picked) : undefined;
-    const came = this.#came;
+    const came = spot && this.#came;
     const places = spot?.depth ? heldAt(spot.idea, this.#year).filter((h) => h.place !== came?.place) : [];
-    const held = came ? [came, ...places.slice(0, 8)] : places.slice(0, 9);
+    const most = this.#width < 560 ? 5 : 9;
+    const held = came ? [came, ...places.slice(0, most - 1)] : places.slice(0, most);
     const key = spot ? `${spot.idea.id}|${held.map((h) => h.place + h.from).join()}` : '';
     if (key !== this.#posted) {
       this.#posted = key;
@@ -389,7 +390,7 @@ export class MindLand {
   #words(idea: Idea, year: number, part: number | undefined): string {
     const { since } = idea;
     if (since !== undefined && year < since)
-      return `In ${yearWords(year)} there is no record of it yet. The first is from ${yearWords(since)}.`;
+      return `There is no record of it yet. The first is from ${yearWords(since)}.`;
     if (part !== undefined) {
       const n = part * 100;
       if (!n) return `None of the ${idea.of} had it in ${yearWords(year)}.`;
