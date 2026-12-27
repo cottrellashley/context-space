@@ -111,52 +111,54 @@ export class Change {
   stretch(year: number): number {
     return this.speed(year) * BREATH;
   }
-  /**
-   * The speed for a clock, which asks for thousands of dates in every picture. It is worked out once, at dates that lie
-   * closer together where more happens, and read off between them. That is right to within a tenth, and it cannot jump
-   * either.
-   */
-  clock(): (year: number) => number {
-    this.#clock ??= this.#wind();
-    return this.#clock;
-  }
-  #clock: ((year: number) => number) | undefined;
-  #wind(): (year: number) => number {
-    if (!this.total) return (year) => this.#wait(year);
-    const [first, end] = [this.#dates[0]!, this.#dates.at(-1)!];
-    const years = [first];
-    const found = [this.#around(first)];
-    while (years.at(-1)! < end) {
-      const [year, is] = [years.at(-1)!, found.at(-1)!];
-      const next = Math.min(end, year + is / 5);
-      years.push(next);
-      // going so far further cannot have altered it by more
-      found.push(this.#around(next, is + (next - year), 0.01));
-    }
-    const dates = Float64Array.from(years);
-    const around = (year: number): number => {
-      const i = last(dates, year);
-      // outside of all that is known, it is that much further away
-      if (i < 0) return found[0]! + first - year;
-      if (i === dates.length - 1) return found[i]! + year - end;
-      const u = (year - dates[i]!) / (dates[i + 1]! - dates[i]!);
-      return found[i]! + (found[i + 1]! - found[i]!) * u;
+  /** The answer to the last question. The next one is mostly about a date close by, so it is a good first guess. */
+  #guess = 1;
+  /** How far one has to look on both sides of a date to find so much change. */
+  #around(year: number): number {
+    const [dates, up] = [this.#dates, this.#up];
+    // how much is missing at a distance, and how fast that grows with the distance
+    let slope = 0;
+    const missing = (h: number): number => {
+      const [i, j] = [last(dates, year + h), last(dates, year - h)];
+      let is = -this.#part;
+      slope = 0;
+      if (i >= 0) {
+        const next = i + 1 < dates.length;
+        const k = next ? (up[i + 1]! - up[i]!) / (dates[i + 1]! - dates[i]!) : 0;
+        is += up[i]! + (k ? k * (year + h - dates[i]!) : 0);
+        slope += k;
+      }
+      if (j >= 0) {
+        const next = j + 1 < dates.length;
+        const k = next ? (up[j + 1]! - up[j]!) / (dates[j + 1]! - dates[j]!) : 0;
+        is -= up[j]! + (k ? k * (year - h - dates[j]!) : 0);
+        slope += k;
+      }
+      return is;
     };
-    return (year) => Math.min(around(year) * RUSH, this.#wait(year));
-  }
-  /** How far one has to look on both sides of a date to find so much change. It is looked for from a first guess on. */
-  #around(year: number, high = 1, fine = 1e-6): number {
-    const within = (h: number): number => this.upTo(year + h) - this.upTo(year - h);
-    while (within(high) < this.#part) high *= 2;
-    let low = high / 2;
-    // nothing is told apart that is closer together than a minute
-    while (low > 1e-6 && within(low) >= this.#part) [low, high] = [low / 2, low];
-    while (high - low > high * fine) {
-      const mid = (low + high) / 2;
-      if (within(mid) < this.#part) low = mid;
-      else high = mid;
+    let [low, high] = [0, this.#guess];
+    let is = missing(high);
+    while (is < 0) {
+      low = high;
+      high *= 2;
+      is = missing(high);
     }
-    return high;
+    let h = high;
+    // nothing is told apart that is closer together than a minute
+    while (high - low > high * 1e-9 && high > 1e-6) {
+      // where it would be if it went on as here, which is right unless there is a date in between
+      const straight = h - is / slope;
+      h = straight > low && straight < high ? straight : (low + high) / 2;
+      is = missing(h);
+      if (Math.abs(is) < this.#part * 1e-9) {
+        high = h;
+        break;
+      }
+      if (is < 0) low = h;
+      else high = h;
+    }
+    this.#guess = Math.max(1e-6, high);
+    return this.#guess;
   }
 }
 

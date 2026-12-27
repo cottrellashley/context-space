@@ -60,6 +60,7 @@ const AT_ONCE = 6;
 const KEEP = 160;
 /** How many changes that are only just worth showing make as much as one great event. */
 const SMALL = 8;
+const GREAT = Math.log2(SMALL);
 /** Time waits for so many of all that comes in a view: those that matter most. */
 const WAITS = 20;
 /** The years in a second at which there is time to see something, as a part of the longest stretch that it is worth showing in. */
@@ -366,13 +367,19 @@ function pull(row: Leaf[]): Leaf {
 
 /** How far a mark is from the middle of the view, as a share of what can be seen: 1 inside, and 0 past the edge. */
 function near(t: Table, i: number, year: number, eye: Eye): number {
-  let [lon, lat] = [t.at[i * 4]!, t.at[i * 4 + 1]!];
+  const mid = middlesOf(t);
+  let [px, py, pz] = [mid[i * 3]!, mid[i * 3 + 1]!, mid[i * 3 + 2]!];
   if (moves(t, i)) {
-    [lon, lat] = between([lon, lat], [t.at[i * 4 + 2]!, t.at[i * 4 + 3]!], part(t, i, year));
+    const [from, to] = [
+      [t.at[i * 4]!, t.at[i * 4 + 1]!] as const,
+      [t.at[i * 4 + 2]!, t.at[i * 4 + 3]!] as const,
+    ];
+    const at = between(from, to, part(t, i, year));
+    [px, py, pz] = [x(...at), y(...at), z(at[1])];
   }
-  const [dx, dy, dz] = [x(lon, lat) - eye.x, y(lon, lat) - eye.y, z(lat) - eye.z];
+  const [dx, dy, dz] = [px - eye.x, py - eye.y, pz - eye.z];
   const d = dx * dx + dy * dy + dz * dz;
-  return byPlace(Math.sqrt(d), eye.edge);
+  return d < eye.far ? byPlace(Math.sqrt(d), eye.edge) : 0;
 }
 
 /**
@@ -410,8 +417,8 @@ function gather(leaf: Leaf, v: View, eye: Eye, come: number, seen: Seen[]): void
   for (let i = 0; i < t.count; i++) {
     if (v.year < t.from[i]! - v.stretch * BEFORE || v.year > t.to[i]! + v.stretch * AFTER) continue;
     if (!sorts[t.sort[i]!] || t.joins[i]! & LEFT || most(t, i) <= wide - 1 || v.held?.has(t.id(i))) continue;
-    const scale = scaleOf(t, i, v.year, wide, long);
-    const here = scale && come * scale * then(t, i, v) * near(t, i, v.year, eye);
+    const place = near(t, i, v.year, eye);
+    const here = place && come * place * then(t, i, v) * scaleOf(t, i, v.year, wide, long);
     if (here > 0) seen.push({ leaf, i, much: muchOf(t, i, v.year) + luck(leaf, i), part: here });
   }
 }
@@ -444,7 +451,8 @@ function floorOf(seen: readonly { much: number; part: number }[], room: number, 
 }
 
 /** How much of a change something is: a small part of one if it only just matters in this view, and a whole one if it is great. */
-const weigh = (over: number): number => upTo(over, 0) * Math.min(1, 2 ** over / SMALL);
+const weigh = (over: number): number =>
+  over <= -1 ? 0 : over >= GREAT ? 1 : upTo(over, 0) * Math.min(1, 2 ** over / SMALL);
 
 /** Going as far as `far` is a small change of its own. */
 function count(
@@ -457,14 +465,16 @@ function count(
   waits: number[],
 ): void {
   const mid = middlesOf(t);
-  const off = (i: number): number =>
-    Math.hypot(mid[i * 3]! - eye.x, mid[i * 3 + 1]! - eye.y, mid[i * 3 + 2]! - eye.z);
   for (let i = 0; i < t.count; i++) {
-    if (!sorts[t.sort[i]!] || t.joins[i]! & LEFT) continue;
+    // what most marks fail by comes first, because there are so many of them
     const over = (t.across[i * 2]! + t.across[i * 2 + 1]!) / 2 - wide;
-    let much = t.joins[i]! & 4 && !moves(t, i) ? 0 : weigh(over);
-    const here = much > 0 ? byPlace(off(i), eye.edge) : 0;
-    much *= here;
+    if (over <= -1) continue;
+    const [dx, dy, dz] = [mid[i * 3]! - eye.x, mid[i * 3 + 1]! - eye.y, mid[i * 3 + 2]! - eye.z];
+    const d = dx * dx + dy * dy + dz * dz;
+    if (d >= eye.far || !sorts[t.sort[i]!] || t.joins[i]! & LEFT) continue;
+    if (t.joins[i]! & 4 && !moves(t, i)) continue;
+    const here = byPlace(Math.sqrt(d), eye.edge);
+    const much = weigh(over) * here;
     if (much <= 0) continue;
     const [from, to, joins] = [t.from[i]!, t.to[i]!, t.joins[i]!];
     if (!(joins & 5) && from > -Infinity) waits.push(from, t.over[i]!, over, here);

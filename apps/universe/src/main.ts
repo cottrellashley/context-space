@@ -387,11 +387,11 @@ function pace(): (ago: number) => number {
     });
   // what is known to change on the ground in this view slows time down to where a person can take it in. Whoever goes
   // along with somebody goes by that one life, and not by everything round it
-  const known = eye.place.radius && !universe.state.track ? universe.change.clock() : undefined;
+  const known = eye.place.radius && !universe.state.track ? universe.change : undefined;
   const till =
     (idle: (t: number) => number) =>
     (t: number): number =>
-      known ? (idle(t) ** -8 + known(NOW - t) ** -8) ** -0.125 : idle(t);
+      known ? (idle(t) ** -8 + known.speed(NOW - t) ** -8) ** -0.125 : idle(t);
   if (at === 'earth') {
     // fast enough that a plate, which goes five centimetres in a year, can be seen to go across the page
     const drift = clamp(((h / focal) * 42) / 0.05, 1e5, 1.9e7);
