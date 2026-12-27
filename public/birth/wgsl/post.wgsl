@@ -8,13 +8,13 @@
 // its neighbours show now, so that nothing lingers.
 @fragment fn gather(in: Full) -> Out2 {
   let n = vec2f(textureDimensions(a)); let at = in.uv * n - 0.5 - S.jitter.xy; let base = floor(at + 0.5);       // the nearest ray of this picture
-  var now = vec4f(0.0); var dep = vec4f(0.0); var ws = 0.0; var m1 = vec4f(0.0); var m2 = vec4f(0.0); var near = 1e9; var wt = 0.0;
+  var now = vec4f(0.0); var dep = vec4f(0.0); var ws = 0.0; var m1 = vec4f(0.0); var m2 = vec4f(0.0); var far = 0.0; var wt = 0.0;
   for (var y = -1; y <= 1; y++) { for (var x = -1; x <= 1; x++) {
     let q = clamp(vec2i(base) + vec2i(x, y), vec2i(0), vec2i(n) - 1); let s = textureLoad(a, q, 0); let e = textureLoad(b, q, 0); let o = vec2f(q) - at; let w = exp(-2.3 * dot(o, o));
-    now += s * w; dep += e * w; ws += w; m1 += s; m2 += s * s; near = min(near, e.x); wt = max(wt, exp(-3.2 * dot(o, o) * 1.6)); } }
+    now += s * w; dep += e * w; ws += w; m1 += s; m2 += s * s; far += 1.0 / max(e.x, 1e-3); wt = max(wt, exp(-3.2 * dot(o, o) * 1.6)); } }
   now /= ws; dep /= ws; m1 /= 9.0; let sd = sqrt(max(m2 / 9.0 - m1 * m1, vec4f(0.0)));
   let q = in.uv * 2.0 - 1.0; let rd = normalize(S.fwd.xyz + S.right.xyz * S.right.w * q.x - S.up.xyz * S.up.w * q.y);
-  var p = S.eye.xyz + rd * min(dep.x, 1e4); if (dep.x < 500.0) { let r = max(length(p.xy), 0.05); let an = -TAU * pow(r, -1.5) * S.eye.w; let c = cos(an); let k = sin(an); p = vec3f(p.x * c - p.y * k, p.x * k + p.y * c, p.z); }
+  let reach = 9.0 / max(far, 1e-4); var p = S.eye.xyz + rd * min(reach, 1e4); if (reach < 500.0) { let r = max(length(p.xy), 0.05); let an = -TAU * sign(S.eye.w) * min(pow(r, -1.5) * abs(S.eye.w), S.fwd.w); let c = cos(an); let k = sin(an); p = vec3f(p.x * c - p.y * k, p.x * k + p.y * c, p.z); }
   let w = S.prevViewProj * vec4f(p, 1.0); let was = w.xy / w.w * vec2f(0.5, -0.5) + 0.5;
   var keep = S.jitter.w; if (any(was < vec2f(0.0)) || any(was > vec2f(1.0)) || w.w <= 0.0) { keep = 0.0; }
   var old = textureSampleLevel(c, lin, was, 0.0); var oldT = textureSampleLevel(d, lin, was, 0.0);

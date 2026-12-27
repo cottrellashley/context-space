@@ -69,7 +69,7 @@ export async function makeLook(canvas, opts = {}) {
   const B = { map: bind(P.map, wakes, noise, map), volume: bind(P.volume, map, noise, vol), light: bind(P.light, vol, lit), march: bind(P.march, vol, lit, noise, map), sky: bind(P.sky, sky, noise), stars: bind(P.stars, { buffer: starBuf }) };
 
   // ---- things that follow the size of the window ----
-  let R = null, W = 0, H = 0, n = 0, fresh = true, prevVP = null, prevYears = null;
+  let R = null, W = 0, H = 0, n = 0, fresh = true, prevVP = null, prevYears = null, prevSeconds = null;
   function resize(w, h, share = opts.share ?? 0.5) {
     W = w; H = h; canvas.width = w; canvas.height = h; const vw = Math.ceil(w * share), vh = Math.ceil(h * share), rw = Math.ceil(vw * (opts.rays ?? 0.5)), rh = Math.ceil(vh * (opts.rays ?? 0.5));
     const rt = (x, y) => tex([Math.max(1, x), Math.max(1, y)], F16, TB | RA);
@@ -91,7 +91,7 @@ export async function makeLook(canvas, opts = {}) {
   function frame(years, view, seconds, knobs = {}, clock) {
     const s = state(years, clock); const turned = clock?.turned ?? years; const k = { exposure: 140, even: 0.36, bloom: 0.05, grain: 0.012, opacity: 3, keep: 0.9, sky: 0.16, calm: 0, ext: 0.32, ragged: 2.6, haze: 0.0015, streaks: 2.2, red: 0.9, contrast: 1.4, colour: 1.45, relief: 0.6, stride: 0.8, glare: 1, bounce: 0.35, soak: 0.003, soakHot: 0.015, still: false, ...knobs };
     const cam = camera(view, W / H); let o = 0; const put = (...v) => { for (const x of v) U[o++] = x; };
-    put(...cam.vp, ...(prevVP ?? cam.vp)); put(...cam.r, cam.tx, ...cam.u, cam.ty, ...cam.f, 0, ...view.eye, Math.max(-5, Math.min(5, turned - (prevYears ?? turned)))); prevYears = turned;
+    put(...cam.vp, ...(prevVP ?? cam.vp)); put(...cam.r, cam.tx, ...cam.u, cam.ty, ...cam.f, 0.62 / 7 * Math.max(0, seconds - (prevSeconds ?? seconds)), ...view.eye, Math.max(-5, Math.min(5, turned - (prevYears ?? turned)))); prevYears = turned; prevSeconds = seconds;
     const jx = halton(n % 64 + 1, 2) - 0.5, jy = halton(n % 64 + 1, 3) - 0.5;
     put(W, H, 1 / W, 1 / H); put(jx, jy, n % 4096, fresh ? 0 : k.still ? n / (n + 1) : k.keep); put(s.m, seconds, k.calm, k.still ? 1 : 0);
     const c = blackbody(s.sun.T); const y = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; put(...c.map((x) => x / y * s.sun.L), s.sun.R);
