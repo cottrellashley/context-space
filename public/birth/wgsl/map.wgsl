@@ -21,9 +21,9 @@ fn wake(p: Planet, r: f32, phi: f32) -> vec2f {
   for (var i = 0; i < 5; i++) { w += wake(S.planets[i], r, phi); }
   let inner = smoothstep(S.edge.x * (1.0 - S.edge.z), S.edge.x * (1.0 + S.edge.z), r);
   let outer = exp(-pow(r / S.edge.y, 2.2));
-  let base = inner * outer / r;                              // surface density falls as 1/r
+  let base = inner * outer / r;                              // surface density falls as 1/r; the finest dust, which hides the most, falls more slowly
   // fine dust goes with the gas, and thins where pebbles have swept it up; pebbles gather in the rings
-  let fine = S.disc.x * base * pow(10.0, clamp(w.x * 1.15 + 0.25 * min(w.y, 0.0), -3.0, 1.2));
+  let fine = S.disc.x * base * pow(max(r, 0.5) / 5.4, 0.45) * pow(10.0, clamp(w.x * 1.15 + 0.25 * min(w.y, 0.0), -3.0, 1.2));
   let peb = S.disc.y * base * pow(10.0, clamp(w.y, -3.0, 1.6));
   let h = S.disc.z * pow(r, S.disc.w) * pow(10.0, clamp(w.x, -1.0, 1.0) * 0.08);
   textureStore(outMap, id.xy, vec4f(fine, peb, h, w.x));

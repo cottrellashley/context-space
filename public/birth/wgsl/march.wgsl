@@ -64,11 +64,11 @@ fn cover(ro: vec3f, rd: vec3f) -> vec2f {    // where the ray is inside the oute
         let c = dot(rd, p / R); let col = S.sun.rgb / (R * R); let alb = albedo(r);
         // the Sun, through what dust lies on the way, and bounced a few times
         var s = vec3f(0.0); var am = 1.0; var e = 1.0; var gg = 1.0;
-        for (var o = 0; o < 3; o++) { s += am * exp(-l.x * E * e) * (0.72 * hg(c, 0.62 * gg) + 0.28 * hg(c, -0.22 * gg)); am *= 0.5; e *= 0.25; gg *= 0.45; }
-        var src = col * (s * shade + exp(-l.y * E * 0.5) * 0.006) * alb;
+        for (var o = 0; o < 3; o++) { s += am * exp(-l.x * E * e) * (0.72 * hg(c, 0.62 * gg) + 0.28 * hg(c, -0.22 * gg)); am *= S.edge2.x; e *= 0.25; gg *= 0.45; }
+        var src = col * (s * shade + exp(-l.y * E * 0.5) * S.edge2.y) * alb;
         // the hot neighbour, from its own side of the disc
         let mu = S.ext.z * sign(p.z + 1e-6); let hot = select(0.0, 1.0, mu > 0.0);
-        src += S.extCol.rgb * alb * (hot * exp(-l.y / max(abs(mu), 0.15) * E) * hg(dot(rd, S.ext.xyz), 0.5) * 1.6 + exp(-l.y * E * 0.3) * 0.03);
+        src += S.extCol.rgb * alb * (hot * exp(-l.y / max(abs(mu), 0.15) * E) * hg(dot(rd, S.ext.xyz), 0.5) * 1.6 + exp(-l.y * E * 0.3) * S.edge2.z);
         src += blackbody(clamp(290.0 * pow(r, -0.5), 10.0, 1500.0)) * 14700.0 * 0.6;                                // its own heat, seen only close to the Sun
         for (var i = 0; i < 2; i++) { let pl = S.planets[i]; if (pl.glow > 0.0) { let q = p - pl.pos; let d2 = dot(q, q); src += vec3f(1.0, 0.42, 0.16) * pl.glow / (d2 + 1e-4) * exp(-d2 / (0.005 * pl.r * pl.r)) * 0.08; } }
         src *= even(R * R); let tr = exp(-d * E * dt); let add = T * src * (1.0 - tr);
