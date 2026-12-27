@@ -13,6 +13,7 @@
   ],
   "scripts": {
     "data": "node tools/data/cli.ts",
+    "fields": "node tools/fields/cli.ts",
     "near": "vite --config apps/near/vite.config.ts",
     "bench": "vite --config apps/bench/vite.config.ts",
     "check": "npm run lint && npm run types && npm run test",

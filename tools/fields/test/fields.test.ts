@@ -263,11 +263,13 @@ describe('going on later', () => {
     lab.add('globe', made);
     await lab.build();
     const before = lab.files();
-    // the finer map knows a hill that the first one has never seen, and lies 40 m higher everywhere
-    const hill = (up: Vec3): number =>
-      madeUp(up) +
-      40 +
-      500 * Math.exp(-(((up[0] - Math.SQRT1_2) ** 2 + (up[1] - Math.SQRT1_2) ** 2 + up[2] ** 2) / 0.0004));
+    // the finer map knows two hills that the first one has never seen, and lies 40 m higher everywhere
+    const bump = (up: Vec3, lon: number): number => {
+      const a = (lon * Math.PI) / 180;
+      return 500 * Math.exp(-((up[0] - Math.cos(a)) ** 2 + (up[1] - Math.sin(a)) ** 2 + up[2] ** 2) / 0.0004);
+    };
+    const hill = (up: Vec3): number => madeUp(up) + 40 + bump(up, 45) + bump(up, 40.3);
+    // one stands in the middle, and one on the edge of the finer map, which would cut it in two
     const part: MadeUp = { width: 700, height: 700, lon: [40, 50], lat: [5, -5], of: hill };
     lab.add('hill', part, { over: 'globe', blend: '20 km' });
     const [, over] = await lab.build();
@@ -292,7 +294,7 @@ describe('going on later', () => {
     }
     const steps = along.slice(1).map((v, i) => Math.abs(v - along[i]!));
     // one step here is 160 m on the ground, and the 40 m are spread over 20 km
-    expect(Math.max(...steps)).toBeLessThan(25);
+    expect(Math.max(...steps)).toBeLessThan(12);
   }, 90_000);
 
   it('goes on reading when a newer build takes the place of an old one', async () => {

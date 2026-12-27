@@ -31,7 +31,10 @@ export const fromLight = (v: number): number => (v <= 0.0031308 ? v * 12.92 : 1.
 /** Pieces of a file are kept in squares of this many numbers a side. */
 export const SIDE = 256;
 
-/** One level of a source: the file itself, or a smaller copy in which each number is the mean of four. */
+/**
+ * One level of a source: the file itself, or a smaller copy in which each number is the mean of four. A copy has one band
+ * more, which says how much of each mean was measured. At the edge of a source, or of a hole in it, that is not all.
+ */
 export class Sheet {
   readonly width: number;
   readonly height: number;
@@ -151,10 +154,11 @@ export class Sheets {
     for (let last = sheets[0]!, w = width; ; ) {
       // half a number cannot be shared out round the globe, so there it ends
       if (Math.min(w, last.height) < 64 || (this.round && w % 2)) break;
-      const next = join(cache, `${last.level + 1}.f32`);
+      const next = join(cache, `${last.level + 1}.means`);
       const size = { width: Math.ceil(w / 2), height: Math.ceil(last.height / 2) };
       if (!existsSync(next)) halve(last, w, size, next);
-      const small: Net = { ...net, ...size, numbers: 'f32', order: 'little', skip: 0 };
+      const bands = (net.bands ?? 1) + 1;
+      const small: Net = { ...net, ...size, bands, numbers: 'f32', order: 'little', skip: 0 };
       last = new Sheet(openSync(next, 'r'), last.level + 1, small, (v) => v, room / 8);
       sheets.push(last);
       w = size.width;
@@ -224,7 +228,7 @@ export class Sheets {
       const inRow = (row % SIDE) * SIDE;
       let [square, across] = [undefined as Float32Array | undefined, -1];
       for (let c = x0; c <= x1; c++) {
-        const w = wy * (1 - Math.abs(c - x) / hx);
+        let w = wy * (1 - Math.abs(c - x) / hx);
         if (w <= 0) continue;
         all += w;
         let col = c;
@@ -233,9 +237,10 @@ export class Sheets {
         if (off) continue;
         const here = col - (col % SIDE);
         if (!square || here !== across) [square, across] = [sheet.square(col, row), here];
-        const i = (inRow + (col % SIDE)) * bands;
+        const i = (inRow + (col % SIDE)) * sheet.bands;
         const first = square[i]!;
         if (Number.isNaN(first)) continue;
+        if (level) w *= square[i + bands]!;
         known += w;
         out[0]! += w * first;
         for (let b = 1; b < bands; b++) out[b]! += w * square[i + b]!;
@@ -252,28 +257,32 @@ export class Sheets {
 
 /** Writes a copy with half as many numbers along each side, two rows at a time. */
 function halve(from: Sheet, width: number, to: { width: number; height: number }, file: string): void {
-  const { bands } = from;
+  // a copy says of each number how much of it was measured, and the source does not have to
+  const bands = from.level ? from.bands - 1 : from.bands;
   // it gets its name when it is whole, so that half a file is never taken for one
   const part = `${file}.${process.pid}.part`;
   const out = openSync(part, 'w');
-  const rows = [0, 1].map(() => new Float32Array(width * bands));
-  const row = new Float32Array(to.width * bands);
+  const rows = [0, 1].map(() => new Float32Array(width * from.bands));
+  const row = new Float32Array(to.width * (bands + 1));
+  const sums = new Float64Array(bands);
   for (let y = 0; y < to.height; y++) {
     const some = rows.slice(0, Math.min(2, from.height - y * 2));
     some.forEach((r, i) => void from.row(y * 2 + i, 0, width, r, 0));
     for (let x = 0; x < to.width; x++) {
-      for (let b = 0; b < bands; b++) {
-        let [sum, count] = [0, 0];
-        for (const r of some) {
-          for (let k = 0; k < 2 && x * 2 + k < width; k++) {
-            const v = r[(x * 2 + k) * bands + b]!;
-            if (Number.isNaN(v)) continue;
-            sum += v;
-            count++;
-          }
+      let known = 0;
+      sums.fill(0);
+      for (const r of some) {
+        for (let k = 0; k < 2 && x * 2 + k < width; k++) {
+          const at = (x * 2 + k) * from.bands;
+          if (Number.isNaN(r[at]!)) continue;
+          const w = from.level ? r[at + bands]! : 1;
+          known += w;
+          for (let b = 0; b < bands; b++) sums[b]! += w * r[at + b]!;
         }
-        row[x * bands + b] = count ? sum / count : Number.NaN;
       }
+      const at = x * (bands + 1);
+      for (let b = 0; b < bands; b++) row[at + b] = known ? sums[b]! / known : Number.NaN;
+      row[at + bands] = known / 4;
     }
     writeSync(out, new Uint8Array(row.buffer));
   }
