@@ -1,9 +1,22 @@
-import { type Cell, cellAt, cellName, parentOf, type Vec3, type Wanted } from '@hkp/contract';
+import {
+  type Angle,
+  type Cell,
+  cellAt,
+  cellName,
+  childrenOf,
+  type Moment,
+  order,
+  parentOf,
+  type Square,
+  type Vec3,
+  type Wanted,
+} from '@hkp/contract';
 import { Outdated } from './block.ts';
 import { type Columns, readColumns } from './columns.ts';
 import type { Source } from './files.ts';
 import { above, type Grid, grainOf, HOLE, holds, levelFor, readGrid, spotIn, valueIn, WIDE } from './grid.ts';
-import type { Written } from './times.ts';
+import { unwritten, type Written } from './times.ts';
+import { Patch, type Reach } from './under.ts';
 import { type Get, Gone, getFrom, open, type Part, Recent } from './wire.ts';
 
 /**
@@ -93,6 +106,33 @@ export interface FieldPage {
   readonly pages: readonly { readonly cell: Cell; readonly part: Part }[];
 }
 
+/** How a square of the page is laid out, and what else is asked of it. */
+export interface Asked {
+  /** How many dots it has along a side, and how many more there are round it. */
+  readonly dots?: number;
+  readonly edge?: number;
+  /** The heights of the ground, for a map of something else, such as its colours. */
+  readonly heights?: Field;
+  readonly stop?: AbortSignal;
+}
+/** What a square of the page is made from. */
+export interface Under {
+  /**
+   * The tiles that have ground in it. They are as fine as a dot of the square, or as fine as there is. Where one lies inside
+   * another, the finer one is the one to read.
+   */
+  readonly lines: readonly FieldLine[];
+  /** From when to when that is so. */
+  readonly from: Moment;
+  readonly to: Moment;
+}
+
+/** Looks up the tile of a cell, among those that are known. */
+type Find = (cell: Cell) => FieldLine | undefined;
+interface Index extends FieldPage {
+  readonly find: Find;
+}
+
 /**
  * Cells in the order in which a line runs through them: each one comes before all that it holds, and those come before
  * whatever lies beside it.
@@ -128,11 +168,43 @@ export function readFieldPage(bytes: Uint8Array): FieldPage {
   };
 }
 
+/** The finest tile that holds a cell. */
+function bestFor(cell: Cell, find: Find): FieldLine | undefined {
+  for (let c = cell; ; c = parentOf(c)) {
+    const line = find(c);
+    if (line || !c.level) return line;
+  }
+}
+/** How high the ground of a cell is, as far as it is known. Ground that nobody measured is drawn as if it were flat. */
+const reach = (cell: Cell, ground: Find): Reach => bestFor(cell, ground) ?? { least: 0, most: 0 };
+
+/** The tiles that a square shows, down to a level. Each part of the ground is followed only as far as it can be seen. */
+function seenIn(patch: Patch, level: number, find: Find, ground: Find): readonly FieldLine[] {
+  const out: FieldLine[] = [];
+  const down = (line: FieldLine): void => {
+    let whole = line.cell.level < level;
+    if (whole) {
+      for (const cell of childrenOf(line.cell)) {
+        if (!patch.shows(cell, reach(cell, ground))) continue;
+        const next = find(cell);
+        if (next) down(next);
+        else whole = false;
+      }
+    }
+    if (!whole) out.push(line);
+  };
+  for (let face = 0; face < 6; face++) {
+    const line = find({ face, level: 0, x: 0, y: 0 });
+    if (line) down(line);
+  }
+  return out;
+}
+
 /** One measured map of a globe, read a little at a time. */
 export class Field {
   readonly id: string;
   readonly #fields: Fields;
-  readonly #pages = new Recent<FieldPage>(256);
+  readonly #pages = new Recent<Index>(256);
   /** Only for whoever asks for single numbers, which mostly lie near each other. */
   readonly #grids = new Recent<Grid>(32);
   constructor(id: string, fields: Fields) {
@@ -151,8 +223,12 @@ export class Field {
     return levelFor(grain, this.about.radius);
   }
 
-  #page(part: Part, stop?: AbortSignal): Promise<FieldPage> {
-    return this.#pages.get(part.join(' '), async () => readFieldPage(await this.#fields.open(part, stop)));
+  #page(part: Part, stop?: AbortSignal): Promise<Index> {
+    return this.#pages.get(part.join(' '), async () => {
+      const page = readFieldPage(await this.#fields.open(part, stop));
+      const all = new Map(page.lines.map((l) => [cellName(l.cell), l]));
+      return { ...page, find: (cell) => all.get(cellName(cell)) };
+    });
   }
   /**
    * The best tile for a cell: its own, or the finest one that holds it. When there is none of its own, a finer one would say
@@ -164,11 +240,57 @@ export class Field {
     const root = await this.#page(this.about.root, stop);
     // a page has all that lies in its cell, and all that its cell lies in
     const page = cell.level > TOP && root.pages.find((p) => holds(p.cell, cell) || holds(cell, p.cell));
-    const { lines } = page ? await this.#page(page.part, stop) : root;
-    return lines.reduce<FieldLine | undefined>(
-      (best, l) => (holds(l.cell, cell) && l.cell.level >= (best?.cell.level ?? 0) ? l : best),
-      undefined,
+    return bestFor(cell, (page ? await this.#page(page.part, stop) : root).find);
+  }
+
+  /**
+   * What to fetch for a square of the page. Its dots are ground from under it, and high ground from this side of it that
+   * leans into it, so mountains are not cut off where two squares meet.
+   *
+   * It takes no more trips than a single tile, because all pages of the directory that can have to do with the square are
+   * fetched at once. If the heights are another field, those of the heights come first.
+   */
+  under(
+    square: Square,
+    angle: Angle,
+    { dots = 512, edge = 2, heights = this, stop }: Asked = {},
+  ): Promise<Under | undefined> {
+    return this.#fields.fresh(async () => {
+      if (!this.about || !heights.about) return undefined;
+      if (heights.about.of !== 'height')
+        throw new Error(`"${heights.id}" does not say how high the ground is. Name the field that does.`);
+      const patch = new Patch(square, angle, this.about.radius, dots, edge);
+      const level = this.levelFor(patch.dot);
+      const ground = await heights.#near(patch, level, undefined, stop);
+      const own = heights === this ? ground : await this.#near(patch, level, ground, stop);
+      const [a, b] = [this.about, heights.about];
+      const [from, until] = [unwritten(a.from, -1), unwritten(b.from, -1)];
+      const [to, end] = [unwritten(a.to, 1), unwritten(b.to, 1)];
+      return {
+        lines: seenIn(patch, level, own, ground),
+        ...{ from: order(from, until) > 0 ? from : until, to: order(to, end) < 0 ? to : end },
+      };
+    });
+  }
+  /** All that the directory knows of the tiles that can be seen in a square, down to a level. */
+  async #near(patch: Patch, level: number, ground: Find | undefined, stop?: AbortSignal): Promise<Find> {
+    const root = await this.#page(this.about.root, stop);
+    if (level <= TOP || !root.pages.length) return root.find;
+    const high = ground ?? root.find;
+    const tops = seenIn(patch, TOP, root.find, high);
+    const pages = root.pages.filter((p) =>
+      tops.some(
+        (t) => holds(p.cell, t.cell) || (holds(t.cell, p.cell) && patch.shows(p.cell, reach(p.cell, high))),
+      ),
     );
+    const all = [root, ...(await Promise.all(pages.map((p) => this.#page(p.part, stop))))];
+    return (cell) => {
+      for (const page of all) {
+        const line = page.find(cell);
+        if (line) return line;
+      }
+      return undefined;
+    };
   }
   /**
    * What it costs to have the tile of a line. Until it comes, the tile of the cell that holds it is shown, and `until` is
