@@ -12,7 +12,7 @@ fn topmost(d: vec3f) -> u32 { let m = abs(d); var f = 0u; var uv = vec2f(0.0);  
   let toward = W.eye.xyz - c; let facing = dot(normalize(toward), c); if (facing < -0.3) { return none; } let px = R / (W.up.w * length(toward)) * W.size.y * 0.5 / unit(); let seen = smoothstep(2.2, 5.0, px); if (seen <= 0.0) { return none; }
   let t = normalize(cross(select(vec3f(0.0, 0.0, 1.0), vec3f(1.0, 0.0, 0.0), abs(c.z) > 0.9), c)); let s = cross(c, t); let k = f32(i >> 1u) / f32(ROUND); let e = select(-1.0, 1.0, (i & 1u) == 1u); let a = k * TAU; let da = TAU / f32(ROUND) * 0.5; let much = select(0.035, 0.05, D > 250.0);
   let r = tan(R) * edge(a, seed, much); let out_ = t * cos(a) + s * sin(a); let d = normalize(c + out_ * r); let r2 = tan(R) * edge(a + da, seed, much); let d2 = normalize(c + (t * cos(a + da) + s * sin(a + da)) * r2);
-  let whole = topmost(normalize(c + out_ * r * 0.985)); let mine = select(0.0, 1.0, whole <= n + 1u);
+  let whole = topmost(normalize(c + out_ * r * 0.985)); let mine = select(0.0, 1.0, whole <= n + 1u) * (1.0 - high(normalize(c + out_ * r)).y);
   let lift = 1.0 + high(d).x * W.show.x / MOON; let p = W.viewProj * vec4f(d * lift, 1.0); let q = W.viewProj * vec4f(d2 * lift, 1.0); let front = smoothstep(0.0, 0.10, dot(normalize(W.eye.xyz - d), d)); if (p.w <= 1e-5 || q.w <= 1e-5) { return none; }
   // the wall that faces the Sun is the far one: there the pen presses hardest
   let half = W.size.xy * 0.5; let at = p.xy / p.w; let way = (q.xy / q.w - at) * half; let dir = way / max(length(way), 1e-6); let low = dot(d, W.sun.xyz); let day = smoothstep(-0.02, 0.10, low); let sunny = max(dot(out_, normalize(W.sun.xyz - d * low)) * -1.0, 0.0); let grazing = 1.0 - 0.6 * smoothstep(0.2, 0.9, low);

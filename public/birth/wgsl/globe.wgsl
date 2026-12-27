@@ -18,6 +18,7 @@ const TAU = 6.28318530718;
 fn unit() -> f32 { return W.size.y / 900.0; }
 fn hash1(n: u32) -> f32 { var v = n * 747796405u + 2891336453u; v = ((v >> ((v >> 28u) + 4u)) ^ v) * 277803737u; return f32(((v >> 22u) ^ v) >> 8u) / 16777216.0; }
 fn room(uv: vec2f) -> f32 { var k = 1.0; for (var i = 0; i < 2; i++) { let q = W.quiet[i]; if (q.z <= 0.0) { continue; } let d = max(abs(uv - q.xy) - q.zw, vec2f(0.0)) * vec2f(W.size.x * W.size.w, 1.0); k = min(k, smoothstep(0.0, 0.11, length(d))); } return k; }
-fn high(p: vec3f) -> vec2f { return textureSampleLevel(ground, lin, p, 0.0).xy; }
+// How high the ground is, in kilometres, and how much of it is lava.
+fn high(p: vec3f) -> vec2f { let g = textureSampleLevel(ground, lin, p, 0.0).xy; let top = mix(-6.0, 0.60, g.y); let over = top - g.x; return vec2f(g.x + max(over, 0.0), smoothstep(0.0, 0.10, over) * smoothstep(0.0, 0.05, g.y)); }
 fn look(uv: vec2f) -> vec3f { let q = uv * 2.0 - 1.0; return normalize(W.fwd.xyz + W.right.xyz * W.right.w * q.x - W.up.xyz * W.up.w * q.y); }
 fn meet(v: vec3f) -> f32 { let e = W.eye.xyz; let b = dot(e, v); let c = dot(e, e) - 1.0; let d = b * b - c; if (d < 0.0) { return -1.0; } return -b - sqrt(d); }
