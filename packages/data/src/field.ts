@@ -80,6 +80,8 @@ export interface FieldLine {
 export interface FieldTile extends FieldLine {
   /** One list for each band, `WIDE` numbers along each side, and not a number where nothing was measured. */
   readonly bands: readonly Float32Array[];
+  /** The smallest difference that is kept. All numbers are whole ones times this. */
+  readonly step: number;
   /** `of` of the layer that it was made from. Tiles of a source that was corrected later have another one. */
   readonly of: string;
 }
@@ -201,7 +203,7 @@ export class Field {
       const { step, bands } = await this.grid(line, stop);
       return {
         ...line,
-        of: this.about.layers[line.layer]!.of,
+        ...{ of: this.about.layers[line.layer]!.of, step },
         bands: bands.map((list) => Float32Array.from(list, (v) => (v === HOLE ? Number.NaN : v * step))),
       };
     });

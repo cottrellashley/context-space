@@ -18,7 +18,7 @@ On the Moon, the numbers of the first level are 11 km apart, and those of the ei
 
 **The grain follows the scale.** A view that is 2,000 km wide has no use for numbers that are 100 m apart. The engine takes the level on which one step is about as wide as one dot on the screen.
 
-**So does the step.** Heights are kept in whole steps. On each level a step is no more than a 128th of the grain, so no slope is off by more than anybody can see. But it is not much finer than the source is sure of. Digits that nobody measured are not kept.
+**So does the step.** Heights are kept in whole steps. On each level a step is no more than a 128th of the grain, so no slope is off by more than anybody can see. But it is not much finer than the source is sure of. Digits that nobody measured are not kept. On the graphics chip the steps stay whole numbers of 16 bits, so nothing is lost there either, and tiles beside each other meet exactly.
 
 **Where nothing more is known, there is no finer tile.** If a coarse tile is as good as the finest one, to within the error of the source, the finer ones are left out. A calm sea or a flat plain costs almost nothing. Whoever asks for a finer tile there is given the coarse one.
 

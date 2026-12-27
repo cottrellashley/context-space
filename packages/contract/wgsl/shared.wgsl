@@ -72,6 +72,8 @@ struct Vertex {
 /// A spot on a solid, that a pixel sees.
 struct Point {
   at: vec3f,
+  /// Where it was before `place` moved it. The grain of a stone starts here, so that it falls with the stone.
+  rest: vec3f,
   normal: vec3f,
   uv: vec2f,
   colour: vec4f,
@@ -112,6 +114,9 @@ struct Surface {
   rule: vec2f,
   /// With which hand it is drawn: `STONE`, `LEAVES`, `WATER`, `GAS` or `BARE`.
   hand: u32,
+  /// Which part of the thing it is, for things that are made of parts, such as the stones of a wall. The pen draws a fine
+  /// line where two parts meet, for as long as they are large enough on the screen. Any number will do.
+  part: u32,
 }
 
 /// The lines run level, at one height above the ground each, or round a thing in space.
@@ -259,9 +264,12 @@ fn pixel_at(p: vec3f) -> f32 {
 /// A plain surface to start from.
 fn plain(colour: vec3f, normal: vec3f) -> Surface {
   return Surface(
-    colour, normal, 0.8, 0.0, vec3f(0.0), vec3f(0.0), 1.0, 1.0, 0.0, 1.0, BY_HEIGHT, STONE,
+    colour, normal, 0.8, 0.0, vec3f(0.0), vec3f(0.0), 1.0, 1.0, 0.0, 1.0, BY_HEIGHT, STONE, 0u,
   );
 }
+
+/// What `place` gives for a corner of something that is not there. A shape is left out where all its corners are gone.
+const GONE = vec3f(1e30);
 
 /// Nothing there: light goes through as if it were not there.
 fn nothing() -> Medium {

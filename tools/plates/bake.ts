@@ -21,7 +21,8 @@ import { sun, turned, type V3 } from '../../apps/look/src/view.ts';
 import { make as temple } from '../../content/assets/temple-of-poseidon/make.ts';
 import marbleCode from '../../content/assets/temple-of-poseidon/marble.wgsl?raw';
 import builtCode from '../../content/forms/built/built.wgsl?raw';
-import earthCode from '../../content/forms/earth/earth.wgsl?raw';
+import earthOwn from '../../content/forms/earth/earth.wgsl?raw';
+import grainCode from '../../content/forms/earth/grain.wgsl?raw';
 import squaresCode from '../../content/forms/earth/squares.wgsl?raw';
 import seaCode from '../../content/forms/sea/sea.wgsl?raw';
 import { leaves, shrub } from '../../content/forms/shrub/shrub.ts';
@@ -36,6 +37,8 @@ import pressCode from './wgsl/press.wgsl?raw';
 import reachCode from './wgsl/reach.wgsl?raw';
 import shrubsCode from './wgsl/shrubs.wgsl?raw';
 import throwCode from './wgsl/throw.wgsl?raw';
+
+const earthCode = `${grainCode}\n${earthOwn}`;
 
 /** What to make: some squares of one level, and the years to show them in. */
 export interface Job {

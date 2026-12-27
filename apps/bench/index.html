@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>The bench</title>
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <canvas aria-label="The temple at Sounion. Drag to move, and scroll to come closer."></canvas>
+    <form>
+      <p class="when"></p>
+      <label>Year <input type="range" name="year" min="-444" max="2024" step="0.08333" value="-437.5" /></label>
+      <label>Hour <input type="range" name="hour" min="0" max="24" step="0.05" value="9" /></label>
+      <fieldset>
+        <label><input type="radio" name="near" value="whole" /> whole model</label>
+        <label><input type="radio" name="near" value="sides" checked /> visible sides</label>
+        <label><input type="radio" name="near" value="pictures" /> pictures</label>
+      </fieldset>
+      <p class="say">Making ready.</p>
+    </form>
+  </body>
+</html>

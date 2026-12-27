@@ -5,7 +5,8 @@ import builtCode from '../../../content/forms/built/built.wgsl?raw';
 import type { Built } from '../../../content/forms/built/yard.ts';
 import cloudCode from '../../../content/forms/clouds/clouds.wgsl?raw';
 import rollCode from '../../../content/forms/clouds/roll.wgsl?raw';
-import earthCode from '../../../content/forms/earth/earth.wgsl?raw';
+import earthOwn from '../../../content/forms/earth/earth.wgsl?raw';
+import grainCode from '../../../content/forms/earth/grain.wgsl?raw';
 import squaresCode from '../../../content/forms/earth/squares.wgsl?raw';
 import grassCode from '../../../content/forms/grass/grass.wgsl?raw';
 import seaCode from '../../../content/forms/sea/sea.wgsl?raw';
@@ -67,6 +68,8 @@ import {
 } from './view.ts';
 import { asked, VIEWS } from './views.ts';
 import { sea } from './waves.ts';
+
+const earthCode = `${grainCode}\n${earthOwn}`;
 
 const SHADE = 2048;
 const REACH = [24, 110, 520] as const;

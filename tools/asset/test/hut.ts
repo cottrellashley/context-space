@@ -101,7 +101,7 @@ export const HUT: Box[] = [
 ];
 
 export const RECORD = {
-  id: 'hut',
+  id: 'assets/hut',
   kind: 'house',
   name: 'A hut',
   about: 'A hut for trying things out.',

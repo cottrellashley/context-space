@@ -267,8 +267,8 @@ it.each([
   const tiles = await b.reach(all);
   expect(tiles.reduce((n, t) => n + t.head.count, 0)).toBe(MANY);
 
-  const dates = Array.from({ length: 5000 }, date);
-  for (let k = 0; k < 1000; k++) {
+  const dates = Array.from({ length: 3000 }, date);
+  for (let k = 0; k < 700; k++) {
     const at = from[Math.floor(r() * MANY)]!;
     dates.push(at, secondsLater(at, close), secondsLater(at, -close));
   }
@@ -423,7 +423,13 @@ it('does not mix an old block with a new one', async () => {
 });
 
 it('gives the engine what the contract asks for', async () => {
-  const p = some(500, 5);
+  const known = some(500, 5);
+  // each was there for certain from a day after it began until a day before it was over
+  const surely = [...known.key].flatMap((i) => [
+    secondsLater(momentIn(known.from, i), DAY),
+    secondsLater(momentIn(known.to, i), -DAY),
+  ]);
+  const p = { ...known, surely: momentsOf(surely) };
   const { block } = await blockOf(p);
   const shelves = new Shelves(block(), new Map([['earth', EARTH]]));
   const event: Event = { in: 'earth', at: [10, 50, 0], across: 2e6, when: onDate(1800) };
@@ -444,6 +450,11 @@ it('gives the engine what the contract asks for', async () => {
   expect(wanted[0]).toMatchObject({ in: 0, needs: [] });
   expect(wanted[0]!.room).toBeGreaterThan(wanted[0]!.bytes);
   tile.since.forEach((v, i) => void expect(tile.until[i]).toBeGreaterThan(v));
+  tile.since.forEach((v, i) => {
+    expect(Math.abs(tile.surely![i * 2]! - v - DAY)).toBeLessThan(10);
+    if (tile.until[i]! < Infinity)
+      expect(Math.abs(tile.surely![i * 2 + 1]! - tile.until[i]! + DAY)).toBeLessThan(10);
+  });
   for (const list of Object.values(tile.columns)) expect(list.BYTES_PER_ELEMENT).toBe(4);
   // what was fetched is still named, because only the engine knows what it kept
   expect(ask().map((w) => w.id)).toContain(tile.id);

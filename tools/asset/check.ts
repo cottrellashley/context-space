@@ -51,8 +51,8 @@ export async function check(folder: string): Promise<Wrong[]> {
   const body = (a.body ?? {}) as Body;
 
   // 1. it says what it is
-  if (a.id !== basename(folder))
-    no(1, `Its id is "${a.id}", but its folder is called "${basename(folder)}".`);
+  if (a.id !== `assets/${basename(folder)}`)
+    no(1, `Its id is "${a.id}". It should be "assets/${basename(folder)}", after its folder.`);
   for (const k of ['kind', 'name', 'about', 'sure'] as const) if (!a[k]) no(1, `asset.json has no "${k}".`);
 
   // 2. where and when
