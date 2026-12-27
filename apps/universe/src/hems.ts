@@ -220,7 +220,9 @@ export function bordersOf(line: Flat, uses: readonly Use[], water: Water): Borde
       : [],
   );
 }
-/** The same line, but where it comes to a shore it goes on out to sea. */
+/** So far a line goes on over water once it is there, because the coarse map does not have the shore quite where it is. */
+const [WET, STRIDE] = [0.06, 0.01];
+/** The same line, but where it comes to a shore it goes on out to sea. It does not come to land again behind a strait. */
 export function outToSea(line: Flat, water: Water, open: (lon: number, lat: number) => boolean): Flat {
   const out = [...line];
   const n = line.length;
@@ -230,9 +232,62 @@ export function outToSea(line: Flat, water: Water, open: (lon: number, lat: numb
   ] as const) {
     const way = open(x, y) ? water.way(x, y) : undefined;
     if (!way) continue;
-    const [u, v] = [x + (way[0] * REACH) / Math.max(0.05, Math.cos(y * D)), y + way[1] * REACH];
+    const flat = Math.max(0.05, Math.cos(y * D));
+    const on = (far: number): readonly [number, number] => [x + (way[0] * far) / flat, y + way[1] * far];
+    let far = 0;
+    while (far < ROUND && !water.at(...on(far))) far += STRIDE;
+    if (far >= ROUND) continue;
+    const shore = far;
+    while (far < shore + WET && water.at(...on(far + STRIDE))) far += STRIDE;
+    const [u, v] = on(far);
     if (at) out.push(u, v);
     else out.unshift(u, v);
+  }
+  return out;
+}
+
+/** From how near its corners a line is made round, in degrees, for a map that ends in that year. */
+export const roundOf = (to: number): number => (to <= 1500 ? 0.25 : to <= 1800 ? 0.12 : 0);
+/** A turn is made round if it is sharper than this, and by so many points. */
+const [TURN, ARC] = [Math.cos(0.35), 4];
+/**
+ * A border of long ago with its corners made round. Nobody knows such a border by the kilometre, so the maps have it in a few
+ * straight pieces, and a small state would look like a box. Its ends stay where they are, for other lines begin there, and so does
+ * what lies in the sea.
+ */
+export function rounded(line: Flat, water: Water, by: number): Flat {
+  const n = line.length / 2;
+  if (!by || n < 3) return line;
+  const at = (i: number): readonly [number, number] => [line[i * 2]!, line[i * 2 + 1]!];
+  // a line that comes back to its beginning has a corner there like any other
+  const shut = line[0] === line[n * 2 - 2] && line[1] === line[n * 2 - 1];
+  const out: Flat = [];
+  for (let i = 0; i < n; i++) {
+    const [x, y] = at(i);
+    const end = !i || i === n - 1;
+    if ((end && !shut) || water.at(x, y)) {
+      out.push(x, y);
+      continue;
+    }
+    const [a, b] = [at(i ? i - 1 : n - 2), at(i < n - 1 ? i + 1 : 1)];
+    const flat = Math.max(0.05, Math.cos(y * D));
+    const [ax, ay, bx, by_] = [(a[0] - x) * flat, a[1] - y, (b[0] - x) * flat, b[1] - y];
+    const [la, lb] = [Math.hypot(ax, ay) || 1, Math.hypot(bx, by_) || 1];
+    if (-(ax * bx + ay * by_) / (la * lb) > TURN) {
+      out.push(x, y);
+      continue;
+    }
+    const [ka, kb] = [Math.min(0.5, by / la), Math.min(0.5, by / lb)];
+    // the first point of a closed line has only the second half of its bend, and the last one has the first
+    const [from, to] = [i ? 0 : ARC / 2, i < n - 1 ? ARC : ARC / 2];
+    for (let k = from; k <= to; k++) {
+      const u = k / ARC;
+      const [p, q] = [(1 - u) ** 2 * ka, u ** 2 * kb];
+      const [e, f] = [x + (a[0] - x) * p + (b[0] - x) * q, y + ay * p + by_ * q];
+      // on a short piece one bend begins where the last one ended
+      if (Math.abs(e - out.at(-2)!) + Math.abs(f - out.at(-1)!) < 1e-9) continue;
+      out.push(e, f);
+    }
   }
   return out;
 }

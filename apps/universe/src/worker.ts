@@ -10,6 +10,8 @@ import {
   outToSea,
   REACH,
   reachOf,
+  rounded,
+  roundOf,
   shared,
   type Use,
   Water,
@@ -310,7 +312,7 @@ async function answer(q: Ask): Promise<Answer> {
       lines: { ends: new Float32Array(edges) },
     };
   }
-  const lines = (data.lines as number[][]).map((l) => plainer(steps(l, data.step), 0.025));
+  let lines = (data.lines as number[][]).map((l) => plainer(steps(l, data.step), 0.025));
   const ring = (r: readonly number[]): number[] => {
     const out: number[] = [];
     for (const l of r) {
@@ -349,6 +351,8 @@ async function answer(q: Ask): Promise<Answer> {
   }
   if (q.want !== 'borders') throw new Error(q.want);
   const wet = await water(q.today);
+  const by = roundOf(Math.max(...data.spans.map((s: Span) => s.to)));
+  lines = lines.map((l) => rounded(l, wet, by));
   const number = new Map(q.ids.map((id, i) => [id, i]));
   // what is still there today has no end
   const spans = (data.spans as Span[])

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ashore, bordersOf, hems, outToSea, Water } from '../src/hems.ts';
+import { ashore, bordersOf, hems, outToSea, rounded, roundOf, Water } from '../src/hems.ts';
+import { area, inside } from '../src/shapes.ts';
 
 const box = (w: number, s: number, e: number, n: number): number[] => [w, s, e, s, e, n, w, n];
 /** A land of 20 degrees by 10 with a lake in it, near the equator. */
@@ -74,5 +75,53 @@ describe('the borders of nations', () => {
     expect(out.length).toBe(north.length + 2);
     expect(out.at(-2)).toBeLessThan(0);
     expect(outToSea(north, water, () => false)).toEqual(north);
+  });
+  it('do not come to land again on the far side of a strait', () => {
+    // two lands with so little water between them that the coarse map only just has it
+    const strait = new Water([box(0, 0, 10, 10), box(10.1, 0, 20, 10)]);
+    const [x, y] = spots(outToSea([5, 5, 9.95, 5], strait, () => true)).at(-1)!;
+    expect(strait.at(x, y)).toBe(true);
+    expect(x).toBeGreaterThan(9.95);
+    expect(x).toBeLessThan(10.11);
+  });
+});
+
+describe('a border of long ago', () => {
+  const small = [...box(3, 3, 3.4, 3.5), 3, 3];
+  it('has no sharp corners on land', () => {
+    const out = rounded(small, water, roundOf(300));
+    const ring = out.slice(0, -2);
+    expect(out.slice(-2)).toEqual(out.slice(0, 2));
+    // the corners are outside now, and it is a little smaller
+    for (const [x, y] of spots(small))
+      expect(inside(ring, x - (x - 3.2) * 0.02, y - (y - 3.25) * 0.02)).toBe(false);
+    expect(area(ring)).toBeGreaterThan(0.75 * area(small.slice(0, -2)));
+    // no turn is sharp
+    const at = spots(ring);
+    at.forEach(([x, y], i) => {
+      const [[a, b], [c, d]] = [at.at(i - 1)!, at[(i + 1) % at.length]!];
+      const turn = Math.atan2(d - y, c - x) - Math.atan2(y - b, x - a);
+      expect(Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn)))).toBeLessThan(0.7);
+    });
+  });
+  it('keeps its ends, and what lies in the sea', () => {
+    const line = [5, 5, 5, 3, 2, 3, 2, -1, -3, -1, -3, 4];
+    const out = spots(rounded(line, water, 0.25));
+    for (const end of [
+      [5, 5],
+      [2, -1],
+      [-3, -1],
+      [-3, 4],
+    ])
+      expect(out).toContainEqual(end);
+    for (const corner of [
+      [5, 3],
+      [2, 3],
+    ])
+      expect(out).not.toContainEqual(corner);
+  });
+  it('is left as it is once borders were measured', () => {
+    expect(roundOf(1900)).toBe(0);
+    expect(rounded(small, water, 0)).toBe(small);
   });
 });

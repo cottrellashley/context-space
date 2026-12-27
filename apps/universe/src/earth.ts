@@ -382,7 +382,10 @@ export class Earth {
       readonly lens: readonly [number, number, number, number];
       readonly page: readonly [number, number];
     };
-    if (fine) this.#closer.step({ frame, c0: c, eye, lens, focal: (lens[1] * page[1]) / 2 }, o.dt);
+    const focal = (lens[1] * page[1]) / 2;
+    /** Pixels for each radius of the Earth, on the ground below the eye. */
+    const close = scaleOf({ eye, focal });
+    if (fine) this.#closer.step({ frame, c0: c, eye, lens, focal }, o.dt);
     const closer = fine ? [...this.#closer.each()] : [];
     const masked = { masked: closer.length ? 1 : 0, left: this.#closer.left };
     chip.nearest(() => {
@@ -438,12 +441,15 @@ export class Earth {
           ? 0
           : clamp((year - WAYS_AT[i - 1]!) / (WAYS_AT[i]! - WAYS_AT[i - 1]!)),
       ];
-      const big = 2 ** Math.round(Math.log2(clamp((size * D) / 7, 0.35, 3)) * 2) / 1;
-      const seen = people * smooth(60, 160, size);
-      chip.over(
-        () => lay(this.#have.get(waysUrl)?.mesh, 3, 0, seen, { row, big: Math.sqrt(big) * 0.9 }),
-        false,
-      );
+      const many = clamp(Math.sqrt((size * D) / 7), 0.55, 2.4);
+      // from close by they would be as large as fields that nobody had, and then the ground itself shows how people live
+      const mark = (0.6 / many) * D * close;
+      const seen = people * smooth(60, 160, size) * (1 - smooth(13, 26, mark));
+      if (seen > 0.01)
+        chip.over(
+          () => lay(this.#have.get(waysUrl)?.mesh, 3, 0, seen, { row, big: Math.log2(many) * 2 }),
+          false,
+        );
     }
     if (o.states && ago < 5600) {
       for (const url of this.#periods(ago, clamp(o.soft * 14, 4, 260))) {
@@ -477,7 +483,6 @@ export class Earth {
     }
     // over the colours of the nations, for a river has none
     if (fine && ago < STREAMS) {
-      const close = scaleOf({ eye, focal: (lens[1] * page[1]) / 2 });
       this.#streams[gradeFor(close, COURSES)]?.forEach((h, i) => {
         const seen = smooth(FROM[i]!, FROM[i]! * 2, size);
         if (seen < 0.01) return;

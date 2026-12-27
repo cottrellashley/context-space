@@ -186,10 +186,16 @@ export const LAND = [
       vec3 t; float white, b = peaks(u, v, t, white); c = mix(c, ice, white * .9); c = toned(c, t, (hi_ - .5) * mix(.55, .05, dark * risen) * relief * (1. - white * .7) + b, chalk(.82), even(v));
     } else if (kind == 2) { c = toned(own.x < 1.5 ? sea : ice, v, 0., .7); a = own.x < 1.5 ? left_(normalize(home)) : .94; if (a < .004) discard; }
     else if (kind == 3) {
-      // small strokes, closer together where more of the land was used
-      float s = asin(clamp(u.y, -1., 1.)) * 57.29578, lo = atan(-u.z, u.x) * 57.29578 * cos(floor(s * big) / big / 57.29578); vec2 g = vec2(lo, s) * big, id = floor(g), f = fract(g) - .5; float h = hash(vec3(id, 3.)), h2 = hash(vec3(id, 8.));
-      float w = fwidth(g.y); float farm = way.r, herd = way.g * .8; f += (vec2(h, h2) - .5) * .35; bool plough = h2 * (farm + herd) < farm; float d = plough ? max(abs(f.y) - .10, abs(f.x) - .30) : length(f) - .15;
-      float k = smoothstep(w, -w, d) * step(h, max(farm, herd) * .95); a = k * .8 * smoothstep(.5, .25, w); c = plough ? (dark > .5 ? mix(ochre, hot, .6) : mix(ochre, deep, .75)) : mix(ink, life, .3);
+      // small strokes, closer together where more of the land was used. How many of them there are in a degree goes up by
+      // steps, and between two of these the one goes and the other comes
+      float s = asin(clamp(u.y, -1., 1.)) * 57.29578, east = atan(-u.z, u.x) * 57.29578, at = floor(big), late = smoothstep(.25, .75, big - at), dy = fwidth(s); c = ink; a = 0.;
+      for (int i = 0; i < 2; i++) {
+        float many = exp2((at + float(i)) * .5), part = i == 0 ? 1. - late : late; if (part < .01) continue;
+        vec2 g = vec2(east * cos(floor(s * many) / many / 57.29578), s) * many, id = floor(g), f = fract(g) - .5; float h = hash(vec3(id, 3. + at + float(i))), h2 = hash(vec3(id, 8.)), w = dy * many;
+        float farm = way.r, herd = way.g * .8; f += (vec2(h, h2) - .5) * .35; bool plough = h2 * (farm + herd) < farm; float d = plough ? max(abs(f.y) - .10, abs(f.x) - .30) : length(f) - .15;
+        float k = smoothstep(w, -w, d) * step(h, max(farm, herd) * .95) * .8 * smoothstep(.5, .25, w) * part;
+        if (k > a) { a = k; c = plough ? (dark > .5 ? mix(ochre, hot, .6) : mix(ochre, deep, .75)) : mix(ink, life, .3); }
+      }
     } else { c = own.x == chosen ? mix(hi, paper, dark > .5 ? .45 : .1) : mix(wash(own.x), paper, dark > .5 ? .0 : .08); if (dark > .5 && own.x != chosen) c *= 1.25; vec3 t; float white, b = peaks(u, v, t, white); c = mix(c, ice, white * .8); c = toned(c, t, (fbm(u * 26.) - .5) * mix(.4, .05, dark * risen) * relief + b, chalk(.6), even(v)); a = .93 * life_; }
     o = vec4(mix(c * a, ink, shore), max(a, shore)) * fade;
   }`,
