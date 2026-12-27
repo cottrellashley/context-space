@@ -1,5 +1,5 @@
 import './style.css';
-import { type Label, MindView } from './view.ts';
+import { type Label, MindView, type Note } from './view.ts';
 
 /** Whoever draws the names of the universe draws these as well, so that all names look alike. */
 export interface Writer {
@@ -57,8 +57,8 @@ export class MindPanel {
     this.root.append(this.#canvas, names, this.#head);
     this.view = new MindView(this.#canvas);
     this.#names = asks.writer(names);
-    this.#read.addEventListener('click', () => this.view.picked && asks.read(this.view.picked));
-    this.#far.addEventListener('click', () => this.view.choose(undefined, true));
+    this.#read.addEventListener('click', () => this.view.on && asks.read(this.view.on));
+    this.#far.addEventListener('click', () => this.view.onchoose?.(undefined, true));
     this.root.addEventListener('pointerdown', () => asks.touched(), true);
     this.#hands();
   }
@@ -90,14 +90,15 @@ export class MindPanel {
     ink: string;
     paper: string;
     opened: string | undefined;
+    notes: readonly Note[];
   }): void {
     if (this.root.hidden) return;
     const labels = this.view.draw(o);
     const { name, say } = this.view.words;
     if (this.#title.textContent !== name) this.#title.textContent = name;
     if (this.#say.textContent !== say) this.#say.textContent = say;
-    const { picked, look } = this.view;
-    this.#read.hidden = !picked || picked === o.opened;
+    const { on, look } = this.view;
+    this.#read.hidden = !on || on === o.opened;
     this.#far.hidden = look.m < 1.2;
     const here = this.root.getBoundingClientRect();
     const boxes = [...this.#head.children, ...this.#asks.over()].map((e) => {

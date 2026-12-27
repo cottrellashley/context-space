@@ -28,6 +28,8 @@ export class Divide {
   want = 0.42;
   /** The one that the reader is busy with. The eye looks at it. */
   busy: 'universe' | 'mind' = 'universe';
+  /** Told when the reader has shared the page in another way. */
+  onshare: (() => void) | undefined;
   readonly #canvas = document.createElement('canvas');
   readonly #still = matchMedia('(prefers-reduced-motion: reduce)');
   #page: Box = { x: 0, y: 0, w: 1, h: 1 };
@@ -68,6 +70,7 @@ export class Divide {
       else if (this.want === 0 || this.want === 1) this.both();
       else this.give(this.busy === 'mind' ? 1 : 0);
       held = undefined;
+      this.onshare?.();
     };
     root.addEventListener('pointerup', up);
     root.addEventListener('pointercancel', up);
@@ -77,6 +80,7 @@ export class Divide {
       else if (e.key === 'Enter' || e.key === ' ')
         this.want % 1 ? this.give(this.busy === 'mind' ? 1 : 0) : this.both();
       else return;
+      this.onshare?.();
       e.stopPropagation();
       e.preventDefault();
     });
@@ -86,6 +90,15 @@ export class Divide {
     if (this.want > 0 && this.want < 1) this.#before = this.want;
     this.want = share;
     if (this.#still.matches) this.share = share;
+  }
+  /** Which of the two worlds are on the page, once the line has come to rest. */
+  get shown(): 'universe' | 'mind' | 'both' {
+    return this.want === 0 ? 'universe' : this.want === 1 ? 'mind' : 'both';
+  }
+  show(shown: 'universe' | 'mind' | 'both'): void {
+    if (shown === this.shown) return;
+    if (shown === 'both') this.both();
+    else this.give(shown === 'mind' ? 1 : 0);
   }
   /** Shows both, as they were shared before. */
   both(): void {

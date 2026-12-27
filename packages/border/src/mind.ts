@@ -47,48 +47,45 @@ export interface Spot {
   readonly id: string;
   readonly x: number;
   readonly y: number;
+  /** How far it reaches, for a field. */
   readonly r: number;
+  /** The share of the whole width in which it is seen best. */
+  readonly across: number;
 }
-/** The whole world of the mind, laid out for a page that is `ax` and `ay` from its middle to its sides. */
-export interface Laid {
-  readonly fields: ReadonlyMap<string, Spot>;
-  readonly subjects: ReadonlyMap<string, Spot>;
-}
-export function layMind(ax: number, ay: number): Laid {
-  const unit = Math.min(ax, ay);
-  const out = { fields: new Map<string, Spot>(), subjects: new Map<string, Spot>() };
-  for (const f of fields) {
-    const [u, v] = AT[f.id] ?? [0, 0];
-    const [x, y] = [u * ax, v * ay];
-    const gap = unit * 0.05;
-    const n = f.subjects.length;
-    out.fields.set(f.id, { id: f.id, x, y, r: gap * Math.sqrt(n) });
-    f.subjects.forEach((s, i) => {
+/** How far apart the subjects of a field are. */
+const GAP = 0.05;
+/**
+ * The map of the mind. It goes from -1 to 1 across and down whatever the page is like, so a place on it can be told in a
+ * link.
+ */
+export const spots: ReadonlyMap<string, Spot> = new Map(
+  fields.flatMap((f) => {
+    const [x, y] = AT[f.id] ?? [0, 0];
+    const root = Math.sqrt(f.subjects.length);
+    const field: Spot = { id: f.id, x, y, r: GAP * root, across: clamp(0.075 * root, 0.17, 0.4) };
+    const own = f.subjects.map((s, i): Spot => {
       const a = i * 2.39996 + 0.6;
-      const r = gap * Math.sqrt(i + 0.4);
-      out.subjects.set(s.id, {
-        id: s.id,
-        x: x + r * Math.cos(a) * 1.15,
-        y: y + r * Math.sin(a),
-        r: unit * 0.0125,
-      });
+      const r = GAP * Math.sqrt(i + 0.4);
+      return { id: s.id, x: x + r * Math.cos(a) * 1.15, y: y + r * Math.sin(a), r: 0, across: 0.1 };
     });
-  }
-  return out;
-}
+    return [field, ...own].map((spot) => [spot.id, spot] as const);
+  }),
+);
 
-/** What the reader looks at in the mind: a point of it, and how many times closer than the whole. */
+/** What the reader looks at in the mind: a point of the map, and how many times closer than the whole. */
 export interface Look {
-  x: number;
-  y: number;
-  m: number;
+  readonly x: number;
+  readonly y: number;
+  readonly m: number;
 }
 export const CLOSEST = 16;
+/** How far the page reaches past the map, so that names at its edge have room. */
+const MARGIN = 1.16;
 /** Keeps the look inside the world, so that nobody is lost in an empty part of it. */
-export function kept(l: Look, ax: number, ay: number): Look {
+export function kept(l: Look): Look {
   const m = clamp(l.m, 1, CLOSEST);
-  const free = 1 - 1 / m;
-  return { m, x: clamp(l.x, -ax * free, ax * free), y: clamp(l.y, -ay * free, ay * free) };
+  const free = MARGIN * (1 - 1 / m);
+  return { m, x: clamp(l.x, -free, free), y: clamp(l.y, -free, free) };
 }
 /** Part of the way from one look to another. Coming closer and moving over end together, whichever is the longer. */
 export function between(a: Look, b: Look, u: number): Look {

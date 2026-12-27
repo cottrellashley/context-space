@@ -165,7 +165,7 @@ export class World {
   lay(assets: readonly Asset[]): void {
     const marks = assets.flatMap((a): Mark | [] => {
       const spot = this.spot(a.id);
-      if (!spot) return [];
+      if (!spot || spot.wide === 0) return [];
       return {
         of: a.id,
         name: a.name,

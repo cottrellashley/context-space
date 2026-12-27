@@ -1,4 +1,13 @@
+import { fields, type Note, spots, subjects } from '@hkp/border';
+import type { Asset, Shelf, Spot, Universe } from '@hkp/core';
 import type { PlaceId } from './places.ts';
+
+/** The fields and subjects of the mind have names of their own, because there is an Earth in both worlds. */
+const PREFIX = 'mind:';
+export const inMind = (id: string): string => PREFIX + id;
+/** The field or subject that a name is for, if it is for one. */
+export const ofMind = (id: string | undefined): string | undefined =>
+  id?.startsWith(PREFIX) ? id.slice(PREFIX.length) : undefined;
 
 /** Which subject of the mind studies a thing in the universe, by what is known of it. The first that fits is taken. */
 const BY_TAG: readonly (readonly [tag: string, subject: string])[] = [
@@ -66,3 +75,71 @@ export function subjectOf(id: string, tags: readonly string[] = []): string | un
   return BY_PLACE[id as PlaceId] ?? BY_TAG.find(([tag]) => tags.includes(tag))?.[1];
 }
 export const placeFor = (subject: string): string | undefined => PLACES[subject];
+
+/**
+ * The fields and subjects of the mind as assets, so that they can be chosen, linked to and come back to like everything
+ * else. They have been there for as long as anybody looks: when each one began is not written down here.
+ */
+export function mindShelf(universe: Universe): Shelf {
+  const known = new Map<string, Asset>();
+  const put = (id: string, name: string, type: string, say: string): void => {
+    const place = placeFor(id);
+    const there = place && !universe.objects[place] ? universe.asset(place) : undefined;
+    known.set(inMind(id), {
+      ...{ id: inMind(id), name, type, kind: type, tags: ['subject'], say },
+      ...{
+        from: Number.NEGATIVE_INFINITY,
+        to: Number.POSITIVE_INFINITY,
+        across: 1,
+        over: Number.POSITIVE_INFINITY,
+      },
+      arrive: there ? { ...there.arrive, at: there.arrive.at ?? there.id } : { year: 2026, across: 1 },
+      links: there ? [{ as: 'seen in', to: there.id, name: there.name }] : [],
+      source: { title: 'Written for this project', url: '' },
+    });
+  };
+  for (const f of fields) {
+    put(f.id, f.name, 'field', `${f.subjects.length} subjects.`);
+    for (const s of f.subjects) put(s.id, s.name, 'subject', f.name);
+  }
+  const nowhere = (): undefined => undefined;
+  return {
+    loose: [...known.values()].map((asset) => ({ asset, where: nowhere })),
+    asset: (id) => known.get(id),
+    where: nowhere,
+  };
+}
+
+/** Where a thing is on the map of the mind: at the subject that studies it, and an idea a little below that. */
+export function spotIn(universe: Universe): (id: string) => Spot | undefined {
+  /** How many ideas each subject has beside it already. */
+  const beside = new Map<string, string[]>();
+  return (id) => {
+    const own = ofMind(id);
+    const asset = own === undefined ? universe.asset(id) : undefined;
+    const on = own ?? subjectOf(id, asset?.tags);
+    const spot = on === undefined ? undefined : spots.get(on);
+    if (on === undefined || !spot) return undefined;
+    const { x, y, across } = spot;
+    if (own !== undefined) return { object: id, at: [x, y], across };
+    // a thing of the universe only leads to the subject, and is not in the mind itself
+    if (asset?.type !== 'idea') return { object: inMind(on), at: [x, y], across, wide: 0 };
+    const ideas = beside.get(on) ?? [];
+    if (!ideas.includes(id)) beside.set(on, [...ideas, id]);
+    const n = Math.max(0, ideas.indexOf(id) < 0 ? ideas.length : ideas.indexOf(id));
+    // the first is right below it, and the others go to its left and right by turns
+    const aside = Math.ceil(n / 2) * (n % 2 ? -1 : 1) * 0.05;
+    return { object: inMind(on), at: [x + aside, y + 0.045], across, wide: across * 3 };
+  };
+}
+/** The ideas from the records that can be seen in the mind now. */
+export const notesIn = (universe: Universe): Note[] =>
+  universe.mind.seen.flatMap(({ asset, id, at, strength }) => {
+    const by = asset.type === 'idea' && at ? subjectOf(id, asset.tags) : undefined;
+    return by ? { id, name: asset.name, at: at!, by, strength, chosen: universe.state.picked === id } : [];
+  });
+/** What to go to in the universe for a subject, where that is something that the view can be held on. */
+export function bodyFor(universe: Universe, id: string): string | undefined {
+  const place = subjects.has(id) ? placeFor(id) : undefined;
+  return place && universe.objects[place] ? place : undefined;
+}
