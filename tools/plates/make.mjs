@@ -17,9 +17,10 @@ const raw = process.env.RAW ?? join(root, 'tools/plates/raw');
 const out = process.env.PLATES ?? join(root, 'public/cape/plates');
 const place = { lon: 24.02459, lat: 37.650212 };
 const DAY = '2026-09-24';
-/** How many squares are baked at once, and how many there are of each level, along each side. */
+/** How many squares are baked at once, along each side. */
 const BLOCK = 3;
-const SIDE = 6;
+/** How many there are of each level, along each side. Close by only the temple and what is around it is wanted. */
+const sideOf = (level) => (level > 19 ? 4 : 6);
 
 /**
  * The years for which there are whole pictures of the temple. Between two of them each dot changes once, in a year of its
@@ -36,13 +37,14 @@ const RISES_AND_FALLS = [
 ];
 
 const levels = [14, 15, 16, 17, 18, 19, 20, 21].map((level) => {
-  const [x, y] = squareOf(place, level, 0, 78);
+  const side = sideOf(level);
+  const [x, y] = squareOf(place, level, 0, level > 19 ? 73 : 78);
   return {
     level,
-    x: Math.round(x - SIDE / 2),
-    y: Math.round(y - SIDE / 2),
-    wide: SIDE,
-    tall: SIDE,
+    x: Math.round(x - side / 2),
+    y: Math.round(y - side / 2),
+    wide: side,
+    tall: side,
     years: level > 20 ? LONG : level < 17 ? FAR : YEARS,
     ...(level > 20 && { not: RISES_AND_FALLS }),
   };
@@ -98,8 +100,9 @@ async function bake(l, b) {
       ...j,
       level: l.level,
       years: l.years,
-      steps: l.level > 18 ? 64 : 48,
-      ways: 16,
+      // columns throw finer shadows than hills do
+      steps: !j.parts ? 40 : l.level > 18 ? 64 : 48,
+      ways: j.parts ? 16 : 12,
       day: DAY,
       to: `/keep?in=${encodeURIComponent(to)}`,
     });

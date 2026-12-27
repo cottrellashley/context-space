@@ -13,6 +13,11 @@
     "by": "William B. Dinsmoor",
     "url": "https://ascsa.edu.gr/publications/hesperia/article/9/1/1-52"
   },
+  "gaitanis-2015": {
+    "title": "Monitoring 60 Years of Land Cover Change in the Marathon Area, Greece, Land 4",
+    "by": "A. Gaitanis, K. Kalogeropoulos, V. Detsis and C. Chalkias",
+    "url": "https://doi.org/10.3390/land4020337"
+  },
   "gough-1981": {
     "title": "Solar interior structure and luminosity variations",
     "by": "D. O. Gough",
@@ -22,6 +27,11 @@
     "title": "A geometric distance measurement to the Galactic center black hole with 0.3% uncertainty",
     "by": "GRAVITY Collaboration",
     "url": "https://arxiv.org/abs/1904.05721"
+  },
+  "kouli-2012": {
+    "title": "Vegetation development and human activities in Attiki (SE Greece) during the last 5,000 years, Vegetation History and Archaeobotany 21",
+    "by": "Katerina Kouli",
+    "url": "https://doi.org/10.1007/s00334-011-0336-9"
   },
   "meeus-1998": {
     "title": "Astronomical Algorithms, second edition",
@@ -41,6 +51,11 @@
     "title": "Approximate Positions of the Planets",
     "by": "E. M. Standish, Jet Propulsion Laboratory",
     "url": "https://ssd.jpl.nasa.gov/planets/approx_pos.html"
+  },
+  "vignola-2022": {
+    "title": "Pollen from the marsh of Lerna, compared with Attica and the rest of southern Greece, PLOS ONE",
+    "by": "Cristiano Vignola and others",
+    "url": "https://doi.org/10.1371/journal.pone.0271548"
   },
   "wgs84": {
     "title": "Department of Defense World Geodetic System 1984, TR8350.2",
