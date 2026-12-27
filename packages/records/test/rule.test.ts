@@ -180,4 +180,9 @@ describe('one rule for everything', () => {
     expect(from('star')).toBeLessThan(-1.3e10);
     expect(readWhen(world.tags.ship!.when!).to).toBeGreaterThan(2026);
   });
+  it('has something to read about every planet', () => {
+    const planets = 'mercury venus earth mars jupiter saturn uranus neptune'.split(' ');
+    for (const id of planets) expect(world.get(id)?.history, id).toBe(id);
+    for (const id of planets.filter((p) => p !== 'earth')) expect(world.plain(id)?.say, id).toBeTruthy();
+  });
 });
