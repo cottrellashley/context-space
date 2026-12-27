@@ -22,6 +22,8 @@ import type { Outline } from './outline.ts';
 import { outward } from './round.ts';
 import { endOf } from './wire.ts';
 
+export { makeFieldDirectory } from './make-field.ts';
+
 /**
  * Any number of pieces of one kind in one frame, as columns. A piece is one thing, or one part of its way, for one stretch
  * of time.
