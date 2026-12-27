@@ -21,6 +21,8 @@ export interface Word {
   /** How tall the page is, in units, when it is first there and when it has gone. */
   readonly from: number;
   readonly to: number;
+  /** It says how large something is, and is no name. */
+  readonly measure?: true;
 }
 /** How well it is known. What is `drawn` is made up to be like what is known, and nothing is known of the rest. */
 export type Sure = 'measured' | 'drawn' | 'unknown';

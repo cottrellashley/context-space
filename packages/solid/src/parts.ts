@@ -23,8 +23,25 @@ export type Tint = Wash | Real | readonly [from: Wash | Real, to: Wash | Real, s
  * - `glass`: how far it is open at the front, so that what is inside is seen, from 0 to 2. If the second is 1, the opening
  *   always faces the reader, however the thing is turned, and if it is 2 it is on the side of its own z. The third is how thick its wall is where it is cut, against its size.
  *   Without that the edge is a line.
+ * - `field`: a sheet of empty space, whose x and y are counted in page heights and whose z is up. Its fine lines flow apart as
+ *   the reader comes closer, and there is a ring round the middle at every power of ten. The first number is how tall the
+ *   page is, as a power of ten of metres. The next two are how far it is drawn along x and along y. The last is how tall the
+ *   page is in the length by which the field trembles, or 0 if it lies still.
  */
-export type Skin = 'plain' | 'earth' | 'star' | 'moon' | 'bands' | 'folds' | 'glass' | 'void';
+export type Skin = 'plain' | 'earth' | 'star' | 'moon' | 'bands' | 'folds' | 'glass' | 'void' | 'field';
+
+/** Something that passes through a field as a wave. */
+export interface Wave {
+  /** From one crest to the next, in page heights. */
+  readonly long: number;
+  /** Which way it goes, as an angle from x. */
+  readonly way: number;
+  /** How high its crests are, against its length. */
+  readonly high: number;
+  readonly wash: Tint;
+  /** How much of it there is, from 0 to 1. */
+  readonly much: number;
+}
 
 /** A surface somewhere in the thing it belongs to. */
 export interface Solid {
@@ -36,6 +53,8 @@ export interface Solid {
   readonly line?: Line;
   readonly skin?: Skin;
   readonly how?: readonly [number, number, number, number];
+  /** What passes through it, for a field. */
+  readonly waves?: readonly Wave[];
   /** The light comes from here and not from the upper left. */
   readonly lamp?: Vec;
   /** How heavy its outline is. 1 is the usual. */

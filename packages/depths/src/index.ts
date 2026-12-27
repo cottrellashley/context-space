@@ -32,6 +32,7 @@ export interface Said {
   readonly x: number;
   readonly y: number;
   readonly ink: number;
+  readonly measure?: true;
 }
 
 /** From 0 to 1 while `x` goes from `a` to `b`, by its powers of ten, whichever of them is larger. */
@@ -133,7 +134,8 @@ export class Depths {
         const k = focal / (focal - v[2] * px);
         if (ink < 0.02 || k < 0 || k > 2.2) continue;
         const [x, y] = [middle[0] + v[0] * px * k, middle[1] - v[1] * px * k];
-        if (x > 0 && y > 0 && x < page[0] && y < page[1]) this.said.push({ name: w.name, x, y, ink });
+        if (x > 0 && y > 0 && x < page[0] && y < page[1])
+          this.said.push({ name: w.name, x, y, ink, ...(w.measure && { measure: true }) });
       }
     }
     // what is only partly there comes last, so that the rest is seen through it

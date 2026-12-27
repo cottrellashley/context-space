@@ -1353,7 +1353,11 @@ function draw(dt: number): void {
     engraver!.surface = surfaceOf(dark);
     depths.show(below);
     for (const w of depths.said)
-      if (w.ink > 0.4) list.push({ key: `in:${w.name}`, text: w.name, x: w.x, y: w.y, size: 17, rank: 3 });
+      if (w.ink > 0.4)
+        list.push({
+          ...{ key: `in:${w.name}`, text: w.name, x: w.x, y: w.y },
+          ...(w.measure ? { face: 'italic', size: 15, rank: 2 } : { size: 17, rank: 3 }),
+        });
   }
   shown = list;
   const boxes = taken();

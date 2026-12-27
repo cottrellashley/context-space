@@ -1,6 +1,7 @@
+import { DOUBLINGS, SEEN } from './field.ts';
 import { type Grade, gradesOf, orderOf, type Room, roomOf } from './grades.ts';
 import { BENDS, type Bend, type Lay, MAPPING } from './mapping.ts';
-import type { Grains, Line, Many, Piece, Real, Skin, Solid, Tint, Wash } from './parts.ts';
+import type { Grains, Line, Many, Piece, Real, Skin, Solid, Tint, Wash, Wave } from './parts.ts';
 import { COPY, GRAIN } from './parts.ts';
 import { type Shape, STRIDE } from './shapes.ts';
 import { type Run, type Sight, Sorter } from './sight.ts';
@@ -44,7 +45,10 @@ const SKINS: Readonly<Record<Skin, number>> = {
   folds: 5,
   glass: 6,
   void: 7,
+  field: 8,
 };
+/** So many waves can go through a field at once. */
+const WAVES = 3;
 /** From how many heights away a thing is looked at. */
 const FAR = 5;
 const LIGHT: Vec = [-0.52, 0.6, 0.61];
@@ -58,14 +62,38 @@ const STAND = `
   vec4 stood(vec3 v) { close_ = 0.; if (far > 0.) { v = turn * v * px; close_ = v.z / far; float f = far / max(.04 * far, far - v.z); return vec4(at.x + v.x * f, at.y - v.y * f, at.z + 2900. * (v.z < 0. ? v.z / (far - v.z) : min(close_, 1.)), f); }
     v = turn * v * px; float f = ${FAR}. * px / max(.6 * px, ${FAR}. * px - v.z); return vec4(at.x + v.x * f, at.y - v.y * f, at.z + v.z, f); }`;
 
+/** A number as a shader wants it. */
+const real = (n: number): string => n.toFixed(4);
+/**
+ * How a field trembles, as height and as slope along x and along y. `x` is in page heights and `tall` is the page in the
+ * lengths that it trembles by. It does so by about one of them over every distance, so from far off it is smooth. `heave` in
+ * `field.ts` gives the same height, to a tenth of a pixel, so that things can be put on it. Change both or neither.
+ */
+const HEAVE = `
+  float rolled(int a, int b, int c) { uint h = ((uint(a) ^ 0x9e3779b9u) * 0x85ebca6bu) ^ uint(b); h = ((h ^ (h >> 15)) * 0xc2b2ae35u) ^ uint(c); h = (h ^ (h >> 13)) * 0x27d4eb2fu; h = (h ^ (h >> 15)) * 0x85ebca6bu; return float((h ^ (h >> 16)) >> 8) / 16777216.; }
+  vec4 corners(ivec2 i, int salt) { return vec4(rolled(i.x, i.y, salt), rolled(i.x + 1, i.y, salt), rolled(i.x, i.y + 1, salt), rolled(i.x + 1, i.y + 1, salt)); }
+  vec3 heave(vec2 x, float tall) {
+    vec3 sum = vec3(0.);
+    for (int j = 0; j < ${DOUBLINGS}; j++) {
+      float wide = exp2(float(j)), on = wide / tall, seen = smoothstep(${real(SEEN[0])}, ${real(SEEN[1])}, on) * (1. - smoothstep(${real(SEEN[2])}, ${real(SEEN[3])}, on)); if (seen <= 0.) continue;
+      float a = float(j) * .7 + .3, ca = cos(a), sa = sin(a), t = sec * 1.1 / sqrt(sqrt(wide)), k = floor(t), s = t - k; s = s * s * (3. - 2. * s);
+      vec2 y = vec2(ca * x.x + sa * x.y, ca * x.y - sa * x.x) / on, i = floor(y), f = y - i, u = f * f * (3. - 2. * f), du = 6. * f * (1. - f); ivec2 I = ivec2(i);
+      vec4 c = mix(corners(I, int(k) * 7919 + j * 31), corners(I, (int(k) + 1) * 7919 + j * 31), s) * 2. - 1.;
+      float low = mix(c.x, c.y, u.x), top = mix(c.z, c.w, u.x); vec2 d = vec2(du.x * mix(c.y - c.x, c.w - c.z, u.y), du.y * (top - low));
+      sum += seen * min(.62, .2 + .2 * float(j)) / tall * vec3(mix(low, top, u.y), vec2(ca * d.x - sa * d.y, sa * d.x + ca * d.y) / on);
+    }
+    return sum;
+  }`;
+
 const SOLID_V = `${HEAD}${STAND}
   layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec3 o; layout(location=3) in vec2 c; layout(location=4) in vec3 e; layout(location=5) in vec4 copy; layout(location=6) in vec4 spin;
-  uniform vec3 where, size; uniform mat3 own; uniform float hull; uniform vec4 lamp;
+  uniform vec3 where, size; uniform mat3 own; uniform float hull, sec; uniform vec4 lamp, how; uniform int skin;${HEAVE}
   out vec3 N, Q, L, E; out vec2 C;
   vec3 spun(vec3 v) { return v + 2. * cross(spin.xyz, cross(spin.xyz, v) + spin.w * v); }
   void main() {
-    vec3 v = where + own * (copy.xyz + copy.w * spun(p * size)); vec4 s = stood(v);
-    N = turn * normalize(own * spun(n / max(size, vec3(1e-5)))); Q = p; C = c * copy.w * max(size.x, max(size.y, size.z)); E = e;
+    vec3 P = p, M = n; if (skin == 8 && how.w > 0.) { vec3 f = heave(p.xy, how.w); P.z += f.x; M = normalize(vec3(-f.yz, 1.)); }
+    vec3 v = where + own * (copy.xyz + copy.w * spun(P * size)); vec4 s = stood(v);
+    N = turn * normalize(own * spun(M / max(size, vec3(1e-5)))); Q = p; C = c * copy.w * max(size.x, max(size.y, size.z)); E = e;
     L = lamp.w > .5 ? turn * normalize(lamp.xyz - v) : vec3(${LIGHT.join(', ')});
     // what comes too near loses its outline first, or the reader would look into it from behind
     if (hull > 0. && far > 0.) close_ = max(close_, ((turn * (where + own * copy.xyz)).z + copy.w * max(size.x, max(size.y, size.z))) * px / far);
@@ -75,26 +103,27 @@ const SOLID_V = `${HEAD}${STAND}
 
 const SOLID_F = `#version 300 es
   precision highp float; in vec3 N, Q, L, E; in vec2 C; out vec4 o_;
-  uniform vec3 wash, ink, paper, hot, warm, sea, life, ice, ochre; uniform vec4 how; uniform int skin; uniform float hull, bare, dpr, gap, sec, solid, dark, kick; uniform sampler2D map; uniform float px, big;
+  uniform vec3 wash, ink, paper, hot, warm, sea, life, ice, ochre; uniform vec4 how; uniform highp int skin; uniform float hull, bare, dpr, gap, sec, solid, dark, kick; uniform sampler2D map; uniform float px, big; uniform vec4 waves[${WAVES}], tints[${WAVES}];
+  float loose = 1.;
   float h(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
   float n3(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(mix(mix(h(i), h(i + vec3(1,0,0)), f.x), mix(h(i + vec3(0,1,0)), h(i + vec3(1,1,0)), f.x), f.y), mix(mix(h(i + vec3(0,0,1)), h(i + vec3(1,0,1)), f.x), mix(h(i + vec3(0,1,1)), h(i + vec3(1,1,1)), f.x), f.y), f.z); }
   float fbm(vec3 x) { return .55 * n3(x) + .28 * n3(x * 2.03 + 3.1) + .17 * n3(x * 4.1 + 7.7); }
   float crack(vec3 x) { vec3 i = floor(x), f = fract(x); float a = 9., b = 9.; for (int X = -1; X < 2; X++) for (int Y = -1; Y < 2; Y++) for (int Z = -1; Z < 2; Z++) { vec3 g = vec3(X, Y, Z), q = g + .5 + .42 * sin(sec * .1 + 6.28 * vec3(h(i + g), h(i + g + 5.2), h(i + g + 9.7))) - f; float d = dot(q, q); if (d < a) { b = a; a = d; } else b = min(b, d); } return sqrt(b) - sqrt(a); }
   // lines at an even distance on the page, whatever the size and the turning. Where a thing grows, new lines come in between the old
   float cut(float c, float t) {
-    float w = max(fwidth(c), 1e-6), s = log2(w * gap * dpr), k = exp2(ceil(s)), more = ceil(s) - s, v = c / k, f = w / k * .75;
+    float w = max(fwidth(c), 1e-24), s = log2(w * gap * loose * dpr), k = exp2(ceil(s)), more = ceil(s) - s, v = c / k, f = w / k * .75;
     float a = abs(fract(v) - .5) * 2., b = abs(fract(v + .5) - .5) * 2.; a = 1. - a; b = 1. - b; f *= 2.;
     float u = t * mix(1., .5, more), w2 = t * .5 * more, one = smoothstep(u + f, u - f, a), two = smoothstep(w2 + f, w2 - f, b) * smoothstep(0., .25, more);
     return max(one, two) * smoothstep(1.4, .7, f) * smoothstep(.0, .07, t);
   }
   uniform mat3 turn, own; in float close_;
   void main() {
-    if (close_ > .6) { float k = smoothstep(.6, .84, close_); vec2 g = floor(gl_FragCoord.xy / max(1., dpr)); if (k > .98 || h(vec3(g, 3.)) < k) discard; }
+    if (close_ > .6 && skin != 8) { float k = smoothstep(.6, .84, close_); vec2 g = floor(gl_FragCoord.xy / max(1., dpr)); if (k > .98 || h(vec3(g, 3.)) < k) discard; }
     float rim = 0., pixel = 1., opened = skin == 6 ? dot(normalize(Q), how.y > 1.5 ? vec3(0., 0., 1.) : how.y > .5 ? normalize((transpose(turn) * vec3(0., 0., 1.)) * own) : normalize(vec3(.28, .22, 1.))) : -1.; if (skin == 6) { rim = acos(clamp(opened, -1., 1.)) - acos(clamp(1. - how.x, -1., 1.)); pixel = max(fwidth(rim), 1e-6); if (rim < 0.) discard; }
     if (hull > 0.) { if (how.y > .5 && skin == 6 && close_ > .3) discard; o_ = vec4(ink, 1.) * solid; return; }
     if (bare > 0.) { o_ = vec4(0.); return; }
     if (skin == 7) { o_ = vec4(vec3(.035, .04, .045), 1.) * solid; return; }
-    vec3 n = normalize(N); float face = gl_FrontFacing ? 1. : -1.; n *= face; vec3 l = normalize(L), c = wash, q = Q; float lum = dot(n, l), ring = 0., glow = 0., bump = 0.; vec2 d = C;
+    vec3 n = normalize(N); float face = gl_FrontFacing ? 1. : -1.; n *= face; vec3 l = normalize(L), c = wash, q = Q; float lum = dot(n, l), ring = 0., glow = 0., bump = 0., thin = 1., least = 0.; vec2 d = C;
     if (skin == 1) {
       vec3 u = normalize(q); float lat = asin(clamp(u.y, -1., 1.)), lon = atan(-u.z, u.x), m = fbm(u * 2.3 + vec3(sec * .03, 0., 0.)), flow = fbm(u * 2.6 + m * 1.5 + vec3(0., sec * .03, 0.)), k = crack(u * 2.7 + .3 * m), skinned = smoothstep(.02, .12, k - mix(.62, -.1, how.y)) * smoothstep(0., .12, how.y);
       vec2 uv = vec2(lon / 6.2831853 + .5, .5 - lat / 3.14159265); vec4 t = textureLod(map, uv, 0.); float e = .0035 * 220. / max(px, 60.);
@@ -109,8 +138,24 @@ const SOLID_F = `#version 300 es
       vec3 u = q * 3.7; vec3 w = vec3(n3(u + 9.), n3(u + 21.), n3(u + 33.)) - .5; float f = n3(u * 1.15 + w * 2.4) , g = abs(sin(f * 15.)); float groove = smoothstep(.42, .0, g) * how.x; ring = smoothstep(.20, .02, g / (1. + .2 * fwidth(g))) * how.x; bump = groove * .45; d.x += f * .5 * how.x;
       float wave = smoothstep(.16, .0, abs(distance(q, vec3(.7, .3, .2)) - how.y)); c = mix(c, mix(wash, ink, .4), wave * .8);
     } else if (skin == 6) { ring = how.z > 0. ? 1. - smoothstep(how.z * .6, how.z, rim) : 1. - smoothstep(dpr, 1.7 * dpr, rim / pixel); if (face < 0.) { lum = lum * .4 + .25; c = mix(wash, paper, .55); } }
+    else if (skin == 8) {
+      // which way the reader is, and how the sheet lies, as the sheet itself has it
+      vec3 V = vec3(0., 0., 1.) * (turn * own), m = n * (turn * own); V *= V.z < 0. ? -1. : 1.; m *= m.z < 0. ? -1. : 1.;
+      vec2 x = q.xy, slope = -m.xy / max(m.z, .12); float r = max(length(x), 1e-5), one = max(length(dFdx(x)), length(dFdy(x))), lift = 0., veil = 1. - smoothstep(.4, 1., length(x / how.yz));
+      // a ring at every power of ten, and the lines go over it
+      float w = fract(log(2. * r) / 2.302585 + how.x + .5) - .5, e = w / .016, crest = exp(-e * e), there = smoothstep(10., 50., r / one); lift += .006 * r * crest * there; slope -= x / r * e * crest * .33 * there;
+      ring = (1. - smoothstep(.35 * dpr, 1.1 * dpr, abs(w) * 2.302585 * r / max(length(vec2(dFdx(r), dFdy(r))), 1e-9))) * .55 * there * veil;
+      for (int i = 0; i < ${WAVES}; i++) {
+        vec4 W = waves[i]; float much = tints[i].a; if (much <= 0.) continue;
+        float a = dot(x, W.yz), b = dot(x, vec2(-W.z, W.y)), side = b / max(2.6 * W.x, .8 * one), on = exp(-side * side) * much, seen = smoothstep(2.5, 7., W.x / one), turns = 6.28318 * a / W.x - sec * 1.5;
+        // from far off it is a thread, and close by the lines of the field go up and down with it. The middle stays where it is
+        lift += seen * W.w * W.x * (on * sin(turns) - much * sin(-sec * 1.5)); slope += W.yz * on * seen * 6.28318 * W.w * cos(turns); c = mix(c, tints[i].rgb, on * mix(.45, .32 + .2 * sin(turns), seen));
+      }
+      m = normalize(vec3(-slope, 1.)); lum = mix(.38, dot(m, vec3(-.86, .34, .38)), veil); c = mix(paper, c, veil);
+      d = (x + lift * V.xy / max(V.z, .3)).yx * exp2(fract(how.x * 3.3219281)); n = vec3(0., 0., 1.); loose = 1.7 * pow(max(1. - close_, .2), -.6); thin = mix(.6, .5, dark) * veil; least = .05 * veil;
+    }
     // ink where the light does not reach, and on the blackboard chalk where it does
-    float shade = clamp(.40 - .62 * lum + bump + .12 * smoothstep(.45, .1, n.z), 0., 1.), lit = clamp(.10 + .52 * lum - bump * .8, 0., 1.), t = mix(shade, lit, dark); t *= 1. - .85 * glow; t = clamp(t * mix(.72, 1.05, smoothstep(20., 160., big)), 0., .93);
+    float shade = clamp(.40 - .62 * lum + bump + .12 * smoothstep(.45, .1, n.z), 0., 1.), lit = clamp(.10 + .52 * lum - bump * .8, 0., 1.), t = mix(shade, lit, dark); t *= (1. - .85 * glow) * thin; t = clamp(t * mix(.72, 1.05, smoothstep(20., 160., big)), least, .93);
     float k = cut(d.x, t); k = max(k, cut(d.y, clamp((t - .56) * 1.5, 0., .8)));
     c = mix(c, mix(c, dark > .5 ? paper : ink, mix(.22, .55, dark)), smoothstep(.15, -.7, lum) * (1. - glow)); c = mix(c, paper, .30 * smoothstep(.55, 1., lum) * (1. - glow) * (1. - dark));
     vec3 ew = E / max(fwidth(E), vec3(1e-6)); float eg = 1. - smoothstep(.5 * dpr, 1.0 * dpr, min(ew.x, min(ew.y, ew.z))); if (E.x + E.y + E.z > 26.) eg = 0.;
@@ -315,6 +360,9 @@ export class Engraver {
       gl.attachShader(p, shader);
     }
     gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) {
+      throw new Error(gl.getProgramInfoLog(p) ?? 'Two shaders do not fit together.');
+    }
     const found = new Map<string, WebGLUniformLocation | null>();
     return {
       p,
@@ -656,6 +704,7 @@ export class Engraver {
         big,
       });
       gl.uniform1i(S.u('skin'), SKINS[s.skin ?? 'plain']);
+      if (s.skin === 'field') this.#waves(S, s.waves ?? []);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, s.map ? this.#map(s.map) : this.#none);
       gl.bindVertexArray((crowd ?? net).vao);
@@ -668,13 +717,24 @@ export class Engraver {
         gl.disable(gl.CULL_FACE);
       }
       this.#set(S, { hull: 0 });
-      if (s.skin !== 'glass') {
+      if (s.skin !== 'glass' && s.skin !== 'field') {
         gl.enable(gl.CULL_FACE);
         gl.cullFace(gl.BACK);
       }
       this.#draw(net, crowd, grade);
       gl.disable(gl.CULL_FACE);
     }
+  }
+  #waves(program: Program, waves: readonly Wave[]): void {
+    const gl = this.#gl;
+    const how = new Float32Array(WAVES * 4);
+    const tints = new Float32Array(WAVES * 4);
+    waves.slice(0, WAVES).forEach((w, i) => {
+      how.set([w.long, Math.cos(w.way), Math.sin(w.way), w.high], i * 4);
+      tints.set([...tint(this.#surface, w.wash), w.much], i * 4);
+    });
+    gl.uniform4fv(program.u('waves[0]'), how);
+    gl.uniform4fv(program.u('tints[0]'), tints);
   }
   #draw(net: Net, crowd: Crowd | undefined, grade: number): void {
     const gl = this.#gl;

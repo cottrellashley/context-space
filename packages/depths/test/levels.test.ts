@@ -10,9 +10,12 @@ import { PLANCK } from '../src/levels/space.ts';
 const STILL: Mat = [1, 0, 0, 0, 1, 0, 0, 0, 1];
 const size = (l: (typeof levels)[number], tall: number): number => l.unit * tall;
 
+/** Those of them that are drawn. The others are only names for a size at which something is still there. */
+const drawn = levels.filter((l) => l.from > l.to);
+
 describe('the depths', () => {
   it('go from a leaf down to the Planck length with no empty page on the way', () => {
-    const sorted = [...levels].sort((a, b) => size(b, b.from) - size(a, a.from));
+    const sorted = [...drawn].sort((a, b) => size(b, b.from) - size(a, a.from));
     const first = size(sorted[0]!, sorted[0]!.from);
     expect(first).toBeGreaterThan(1e-3);
     for (let page = first / 2.3; page > PLANCK; page /= 1.05) {
@@ -28,7 +31,7 @@ describe('the depths', () => {
   });
 
   it('draw only what has a place and a size, at every distance and at any second', () => {
-    for (const level of levels) {
+    for (const level of drawn) {
       const at = level.begin(1);
       for (let i = 0; i <= 12; i++) {
         const tall = level.from * (level.to / level.from) ** (i / 12);
@@ -89,11 +92,11 @@ describe('someone who falls into it', () => {
     expect(most).toBe(1);
     expect(new Set(begun).size).toBe(begun.length);
     expect(ready).toBe(begun.length);
-    expect(begun.length).toBe(levels.length);
+    expect(begun.length).toBe(drawn.length);
     // what it lets go of is made again when it is wanted
     depths.forget();
     depths.show(look(1e-9) as never);
-    expect(begun.length).toBeGreaterThan(levels.length);
+    expect(begun.length).toBeGreaterThan(drawn.length);
   });
 });
 

@@ -4,7 +4,7 @@ import { cloudOf, pull } from './levels/atom.ts';
 import type { Kind } from './levels/electrons.ts';
 import { nucleusOf, packed, proton } from './levels/nucleus.ts';
 import { quark } from './levels/quark.ts';
-import { planck, space } from './levels/space.ts';
+import { desert, planck } from './levels/space.ts';
 import { type Drawn, type Held, LOOKS } from './looks.ts';
 import type { Step } from './step.ts';
 
@@ -32,7 +32,7 @@ const KINDS: Readonly<Record<string, Kind>> = {
 const BELOW: Readonly<Record<string, readonly Level[]>> = {
   proton: [proton],
   quark: [quark],
-  'below-the-quark': [space],
+  'below-the-quark': desert,
   'planck-length': [planck],
 };
 const known = (step: Step): Sure =>
@@ -89,7 +89,9 @@ export function wayDown(
     const hand = BELOW[id] ?? byHand?.hand;
     held = byHand?.atom ?? held;
     if (hand) {
-      levels.push(...hand.map((l, k) => (k ? { ...l, named: 0 } : { ...l, name, say, sure })));
+      // what lies below the nucleus is the same in everything, and so are the names that come after the first
+      const same = id in BELOW;
+      levels.push(...hand.map((l, k) => (k ? (same ? l : { ...l, named: 0 }) : { ...l, name, say, sure })));
       return;
     }
     // its name comes when one of them fills a good part of the page
