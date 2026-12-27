@@ -1,4 +1,5 @@
-// The light through the air of a globe. All places are in the globe's own space, where 1 is its radius.
+// The light through the air of a globe. All places are in the globe's own space, where 1 is its radius. Light is told as
+// everywhere: what comes back from white chalk in today's sunlight is 1.
 
 /// How much of the sunlight reaches a point, 0 to 1 for each colour.
 fn air_sun(p: vec3f, toward_sun: vec3f) -> vec3f {
@@ -27,5 +28,5 @@ fn air_between(origin: vec3f, toward: vec3f, far: f32, toward_sun: vec3f) -> Glo
 fn air_look(origin: vec3f, toward: vec3f, far: f32, toward_sun: vec3f, steps: i32, jitter: f32) -> Glow {
   let r = length(origin); let up = origin / r;
   let w = air_way(r * state.radius, dot(up, toward), dot(up, toward_sun), dot(toward, toward_sun), min(far, 1e6) * state.radius, steps, jitter);
-  return Glow(w.light, w.through, w.depth / state.radius);
+  return Glow(w.light * PI_AIR, w.through, w.depth / state.radius);
 }
