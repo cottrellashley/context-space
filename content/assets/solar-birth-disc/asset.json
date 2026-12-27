@@ -1,5 +1,5 @@
 {
-  "id": "solar-system/birth-disc",
+  "id": "assets/solar-birth-disc",
   "kind": "protoplanetary-disc",
   "name": "The disc the planets formed in",
   "regions": [
@@ -30,23 +30,23 @@
   "sure": "disputed",
   "sources": [
     {
-      "source": "Desch and others 2023, Icarus, doi:10.1016/j.icarus.2023.115607",
+      "source": "desch-2023",
       "where": "the age of the first solids"
     },
     {
-      "source": "Connelly and others 2012, Science 338, 651, doi:10.1126/science.1226919",
+      "source": "connelly-2012",
       "where": "the younger age of the first solids"
     },
     {
-      "source": "Kruijer and others 2017, PNAS 114, 6712, doi:10.1073/pnas.1704461114",
+      "source": "kruijer-2017",
       "where": "when Jupiter's core formed, and how long it stayed below 50 Earths"
     },
     {
-      "source": "Srivastava and Izidoro 2025, Science Advances, doi:10.1126/sciadv.ady4823",
+      "source": "srivastava-izidoro-2025",
       "where": "the set-up of the disc, Jupiter's lane, and the rings of dust"
     },
     {
-      "source": "Weiss, Bai and Fu 2021, Science Advances 7, eaba5967, doi:10.1126/sciadv.aba5967",
+      "source": "weiss-2021",
       "where": "when the gas had gone, near the Sun and further out"
     }
   ],
@@ -301,12 +301,12 @@
         "about": "How long ago the first solids formed",
         "shown": {
           "says": "4,568.42 million years ago, give or take 0.24",
-          "source": "Desch and others 2023"
+          "source": "desch-2023"
         },
         "others": [
           {
             "says": "4,567.30 million years ago, give or take 0.16",
-            "source": "Connelly and others 2012"
+            "source": "connelly-2012"
           }
         ]
       },
@@ -314,12 +314,12 @@
         "about": "When Jupiter grew large enough to clear its lane",
         "shown": {
           "says": "about 2 million years after the first solids, early enough for chondrites to form in its rings at 2 to 3 million years",
-          "source": "Srivastava and Izidoro 2025"
+          "source": "srivastava-izidoro-2025"
         },
         "others": [
           {
             "says": "not before 3 to 4 million years, when it passed 50 Earths",
-            "source": "Kruijer and others 2017"
+            "source": "kruijer-2017"
           }
         ]
       }

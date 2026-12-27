@@ -49,5 +49,40 @@
   "wheler-1682": {
     "title": "A Journey into Greece",
     "by": "George Wheler, who was there in 1676"
+  },
+  "connelly-2012": {
+    "title": "The Absolute Chronology and Thermal Processing of Solids in the Solar Protoplanetary Disk, Science 338",
+    "by": "J. N. Connelly and others",
+    "url": "https://doi.org/10.1126/science.1226919"
+  },
+  "desch-2023": {
+    "title": "Statistical chronometry of meteorites. I. A test of 26Al homogeneity and the Pb-Pb age of the solar system's t=0, Icarus 402",
+    "by": "S. J. Desch and others",
+    "url": "https://doi.org/10.1016/j.icarus.2023.115607"
+  },
+  "kegerreis-2022": {
+    "title": "Immediate Origin of the Moon as a Post-impact Satellite, Astrophysical Journal Letters 937",
+    "by": "J. A. Kegerreis and others",
+    "url": "https://arxiv.org/abs/2210.01814"
+  },
+  "kruijer-2017": {
+    "title": "Age of Jupiter inferred from the distinct genetics and formation times of meteorites, PNAS 114",
+    "by": "T. S. Kruijer and others",
+    "url": "https://doi.org/10.1073/pnas.1704461114"
+  },
+  "nimmo-2024": {
+    "title": "Tidally driven remelting around 4.35 billion years ago indicates the Moon is old, Nature 636",
+    "by": "F. Nimmo, T. Kleine and A. Morbidelli",
+    "url": "https://doi.org/10.1038/s41586-024-08231-0"
+  },
+  "srivastava-izidoro-2025": {
+    "title": "The late formation of chondrites as a consequence of Jupiter-induced gaps and rings, Science Advances 11",
+    "by": "B. Srivastava and A. Izidoro",
+    "url": "https://doi.org/10.1126/sciadv.ady4823"
+  },
+  "weiss-2021": {
+    "title": "History of the solar nebula from meteorite paleomagnetism, Science Advances 7",
+    "by": "B. P. Weiss, X.-N. Bai and R. R. Fu",
+    "url": "https://doi.org/10.1126/sciadv.aba5967"
   }
 }

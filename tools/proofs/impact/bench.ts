@@ -1,7 +1,8 @@
 /** Shows the great impact in a browser, and measures what it costs on a real graphics chip. */
+
+import record from '../../../content/assets/great-impact/asset.json';
 import bits from '../../../content/assets/great-impact/bits.bin?url';
 import middles from '../../../content/assets/great-impact/middles.bin?url';
-import record from '../../../content/assets/great-impact/record.json';
 import skin from '../../../content/assets/great-impact/skin.bin?url';
 import form from '../../../content/forms/great-impact/great-impact.ts';
 import { makeRun } from './run.ts';

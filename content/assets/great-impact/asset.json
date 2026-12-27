@@ -1,5 +1,5 @@
 {
-  "id": "solar-system/great-impact",
+  "id": "assets/great-impact",
   "kind": "great-impact",
   "name": "The great impact",
   "regions": [
@@ -30,11 +30,11 @@
   "sure": "disputed",
   "sources": [
     {
-      "source": "Kegerreis and others 2022, Astrophysical Journal Letters 937, L40, arXiv:2210.01814",
+      "source": "kegerreis-2022",
       "where": "the weights, the angle and the speed of the great impact, and how fine a computation must be"
     },
     {
-      "source": "Nimmo, Kleine and Morbidelli 2024, Nature, PMC11655352",
+      "source": "nimmo-2024",
       "where": "when the Moon formed, why many of its rocks are 4.35 billion years old, and how far off it was then"
     }
   ],
@@ -65,7 +65,7 @@
         "about": "When the great impact happened",
         "shown": {
           "says": "4,519 million years ago, where the computed paths put it. It lies inside the likely range of 4,430 to 4,530",
-          "source": "Nimmo, Kleine and Morbidelli 2024"
+          "source": "nimmo-2024"
         },
         "others": [
           {
@@ -78,7 +78,7 @@
         "about": "How the great impact went",
         "shown": {
           "says": "a world a little heavier than Mars met an almost finished Earth at 45 degrees, at the speed they fell together with",
-          "source": "Kegerreis and others 2022"
+          "source": "kegerreis-2022"
         },
         "others": [
           {

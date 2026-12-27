@@ -1,7 +1,7 @@
 import { writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
-import record from '../../../content/assets/great-impact/record.json';
+import record from '../../../content/assets/great-impact/asset.json';
 import { fallen } from '../../../content/forms/great-impact/fall.ts';
 import { chip } from '../../chip/chip.ts';
 import { drawer } from './node.ts';

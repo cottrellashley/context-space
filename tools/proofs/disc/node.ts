@@ -1,6 +1,6 @@
 /** Draws the disc in Node, for the tests and to look at from the command line. */
 import { readFile } from 'node:fs/promises';
-import record from '../../../content/assets/solar-birth-disc/record.json';
+import record from '../../../content/assets/solar-birth-disc/asset.json';
 import form from '../../../content/forms/dust-disc/dust-disc.ts';
 import { chip } from '../../chip/chip.ts';
 import { after, makeRun, starAt } from './run.ts';

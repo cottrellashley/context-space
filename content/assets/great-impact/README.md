@@ -4,7 +4,7 @@ A world a little heavier than Mars runs into the young Earth, and rock is thrown
 
 | What | Where |
 | --- | --- |
-| What it is, where it is known from, what is disputed and what was chosen | [record.json](record.json) |
+| What it is, where it is known from, what is disputed and what was chosen | [asset.json](asset.json) |
 | The computation: two worlds of rock and iron, as 60,000 bits of matter | [bake/impact.cpp](bake/impact.cpp) |
 | Makes from it what the graphics chip draws, and says how | [bake/pack.py](bake/pack.py) |
 | The faces of the worlds at 66 moments | `skin.bin` |

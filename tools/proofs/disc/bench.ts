@@ -1,5 +1,5 @@
 /** Shows the disc in a browser, and measures what it costs on a real graphics chip. */
-import record from '../../../content/assets/solar-birth-disc/record.json';
+import record from '../../../content/assets/solar-birth-disc/asset.json';
 import form from '../../../content/forms/dust-disc/dust-disc.ts';
 import { after, makeRun, starAt } from './run.ts';
 

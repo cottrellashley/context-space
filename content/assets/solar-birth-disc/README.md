@@ -4,7 +4,7 @@ The disc of gas and dust round the young Sun, from 0.3 to 5 million years after 
 
 | What | Where |
 | --- | --- |
-| What it is, where it is known from, what is disputed and what was chosen | [record.json](record.json) |
+| What it is, where it is known from, what is disputed and what was chosen | [asset.json](asset.json) |
 | The flow of gas and pebbles round a growing planet | [bake/disc.cpp](bake/disc.cpp) |
 | Puts the states into files for the graphics chip | [bake/pack.py](bake/pack.py) |
 | The marks of a planet on the gas and on the pebbles, for three masses | `wakes.bin` |

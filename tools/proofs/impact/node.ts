@@ -1,6 +1,6 @@
 /** Draws the impact in Node, for the tests and to look at from the command line. */
 import { readFile } from 'node:fs/promises';
-import record from '../../../content/assets/great-impact/record.json';
+import record from '../../../content/assets/great-impact/asset.json';
 import form from '../../../content/forms/great-impact/great-impact.ts';
 import { chip } from '../../chip/chip.ts';
 import { type Look, makeRun } from './run.ts';
