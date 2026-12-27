@@ -147,7 +147,7 @@ export const leaf: Level = {
           many: stand,
           wash: ['life', 'paper', 0.35],
           skin: 'glass',
-          how: [0.42, 1, 0, 0],
+          how: [0.42, 1, 0.035, 0],
           fine: 0.2,
           outline: 0.8,
         });

@@ -253,7 +253,7 @@ export const cell: Thing = {
       shape: maker.shape('cell', ++turnOver),
       wash: 'life',
       skin: 'glass',
-      how: [0.42, 0, 0, 0],
+      how: [0.42, 0, 0.035, 0],
       turn: STILL,
       outline: 1.2,
     });

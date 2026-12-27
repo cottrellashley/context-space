@@ -45,7 +45,7 @@ import {
 } from './comet.ts';
 import { moments, moonFar, spans } from './data.ts';
 import { Earth, FIRST_STATE, nationsPace, PEOPLE } from './earth.ts';
-import { back, Eye, facing, smooth } from './eye.ts';
+import { back, Eye, facing, smooth, tight } from './eye.ts';
 import { Chip } from './gl.ts';
 import { guests, type View, type World } from './guest.ts';
 import { called, earlier, meet, own, part } from './kin.ts';
@@ -353,7 +353,7 @@ const thereIs = (id: PlaceId, t: number): boolean =>
 const DEEPEST = Math.min(...levels.map((l) => l.unit * 7));
 /** Whether the eye is over the one spot whose ground is known at that date. */
 function overSpot(t: number): boolean {
-  if (!meant(settingAt(t), t)) return false;
+  if (!land.ready || !meant(settingAt(t), t)) return false;
   const [x, z] = fromSpot(t);
   return Math.hypot(x, z) < 6e4;
 }
@@ -1130,6 +1130,7 @@ function draw(dt: number): void {
     land.draw(settingAt(is.ago), {
       ...{ view: M, high: h, focal, lens: L, page: [W, H], sec, inks },
       at: fromSpot(is.ago),
+      ago: is.ago,
       // the leaf makes room for what is inside it
       fade: smooth(3.8e5, 8.2e4, h) * smooth(2.4e-4, 7e-4, (h * H) / focal),
     });
@@ -1714,7 +1715,12 @@ function fall(ago: number, high = 4e-3): void {
   go_('earth', {
     ...{ ago, high, run: false },
     view: facing(places.earth, lon * RAD, lat * RAD),
-    seconds: 3 + 2.4 * Math.abs(Math.log10((eye.high > 2e4 ? Math.max(eye.high, 1e7) : eye.high) / high)),
+    seconds:
+      3 +
+      1.04 *
+        Math.abs(
+          tight(Math.log(eye.high > 2e4 ? Math.max(eye.high, 1e7) : eye.high)) - tight(Math.log(high)),
+        ),
   });
 }
 let runNext = false;
@@ -2117,7 +2123,7 @@ Object.assign(window, {
     go: go_,
     stand: standIn,
     stop: () => {
-      stopped = true;
+      stopped = land.whole = true;
     },
     /** One picture of how it is now. */
     look: () => {
@@ -2130,7 +2136,8 @@ Object.assign(window, {
       when: number,
       o: { along?: number; above?: number; lens?: string; lon?: number; lat?: number; run?: number } = {},
     ) {
-      stopped = true;
+      await land.came;
+      stopped = land.whole = true;
       universe.go({ lens: o.lens ?? 'everything' });
       eye.trip = undefined;
       sweep = undefined;

@@ -11,6 +11,7 @@ const MAY: Record<string, readonly string[]> = {
   'packages/chosen/src': [],
   'packages/finder/src': [],
   'packages/grow/src': [],
+  'packages/nature/src': [],
   'packages/core/src': ['@hkp/finder', '@hkp/records', '@hkp/chosen'],
   'packages/engine/src': [],
   'packages/eye/src': [],
@@ -51,7 +52,9 @@ function files(folder: string): string[] {
 
 const imports = (path: string): string[] =>
   [
-    ...readFileSync(path, 'utf8').matchAll(/(?:from|import)\s*\(?\s*(?:\/\*.*?\*\/\s*)?['"]([^'"]+)['"]/g),
+    ...readFileSync(path, 'utf8').matchAll(
+      /(?<!['"\w])(?:from|import)\s*\(?\s*(?:\/\*.*?\*\/\s*)?['"]([^'"]+)['"]/g,
+    ),
   ].map((m) => m[1]!);
 const code = (path: string): string => readFileSync(path, 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, '');
 

@@ -77,7 +77,7 @@ const SCHUYLKILL: readonly Flat[] = [
 export const settings: readonly Setting[] = [
   {
     id: 'philadelphia-1752',
-    when: [345, 200],
+    when: [326, 246],
     name: 'The edge of Philadelphia',
     say: 'Fields, woods and brick houses, as they might have stood here. Only the rivers and the town are from maps.',
     ground: 'A pasture at the edge of the wood',
@@ -109,9 +109,9 @@ export const settings: readonly Setting[] = [
   },
   {
     id: 'philadelphia-66',
-    when: [7.4e7, 6.605e7],
+    when: [6.8e7, 6.602e7],
     name: 'A warm coast',
-    say: 'Long before people. No one has found what grew on this very spot, so this is what grew nearby.',
+    say: 'Long before people. No one has found what grew on this very spot, so this is what grew nearby. Where the shore lay is a guess.',
     ground: 'A clearing in a warm, wet wood',
     relief: [9, 1900],
     rivers: [

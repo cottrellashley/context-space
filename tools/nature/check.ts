@@ -1,0 +1,178 @@
+/**
+ * Reads the evidence, says what is wrong with it, and with `--write` puts it together for the generator.
+ *
+ *   node tools/nature/check.ts [--write] [file.json ...]
+ */
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import type { Kind, Setting, Step } from '../../packages/nature/src/types.ts';
+
+interface Source {
+  cite: string;
+  url?: string;
+  read: string;
+}
+interface Evidence {
+  settings?: Setting[];
+  kinds?: Kind[];
+  steps?: Step[];
+  sources?: Record<string, Source>;
+}
+const root = new URL('../../', import.meta.url);
+const from = new URL('tools/nature/evidence/', root);
+const to = new URL('packages/nature/src/data/', root);
+const only = process.argv.slice(2).filter((a) => a.endsWith('.json'));
+const wrong: string[] = [];
+let file = '';
+const no = (id: string, what: string) => {
+  if (!only.length || only.some((o) => o.endsWith(file))) wrong.push(`${file} ${id}: ${what}`);
+};
+
+const settings: Setting[] = [];
+const kinds = new Map<string, Kind>();
+const steps = new Map<string, Step>();
+const sources: Record<string, Source> = {};
+const home = new Map<object, string>();
+for (file of readdirSync(from)
+  .filter((f) => f.endsWith('.json'))
+  .sort()) {
+  const e: Evidence = JSON.parse(readFileSync(new URL(file, from), 'utf8'));
+  for (const [id, s] of Object.entries(e.sources ?? {})) {
+    if (sources[id] && sources[id].cite !== s.cite) no(id, 'two different sources have this name');
+    if (!s.cite || !['whole', 'part', 'summary', 'known'].includes(s.read))
+      no(id, 'a source needs cite and read');
+    if (s.read !== 'known' && !s.url?.startsWith('https://') && !s.url?.startsWith('http://'))
+      no(id, 'no address');
+    sources[id] = s;
+  }
+  for (const s of e.settings ?? []) {
+    if (settings.some((o) => o.id === s.id)) no(s.id, 'written twice');
+    settings.push(s);
+    home.set(s, file);
+  }
+  for (const [list, all] of [
+    [e.kinds, kinds],
+    [e.steps, steps],
+  ] as const) {
+    for (const x of list ?? []) {
+      if (all.has(x.id)) no(x.id, 'written twice');
+      (all as Map<string, Kind | Step>).set(x.id, x);
+      home.set(x, file);
+    }
+  }
+}
+
+type Row = { sure?: string; sources?: readonly string[] };
+function known(id: string, what: string, k: Row | undefined) {
+  if (!k || !['measured', 'modelled', 'guess'].includes(k.sure ?? ''))
+    no(id, `${what} does not say how sure it is`);
+  if (!k?.sources?.length && k?.sure !== 'guess') no(id, `${what} has no source`);
+  for (const s of k?.sources ?? []) if (!sources[s]) no(id, `${what} names a source that is not there: ${s}`);
+}
+function range(id: string, what: string, r: readonly number[] | undefined, zero = false) {
+  if (r?.length !== 2 || !(r[0]! <= r[1]!) || (zero ? r[0]! < 0 : r[0]! <= 0))
+    no(id, `${what} is not a range`);
+}
+function words(id: string, say: string | undefined) {
+  if (!say || say.length > 240) no(id, `say has ${say?.length ?? 0} signs`);
+  if (/[·–—→]/.test(say ?? '')) no(id, 'say has a dot, a dash or an arrow');
+}
+const colours = (id: string, c: readonly string[] | undefined) => {
+  if (c?.some((x) => !/^#[0-9a-f]{6}$/.test(x))) no(id, 'a colour is not #rrggbb in small letters');
+};
+const step = (id: string, what: string, s: string) => {
+  if (!steps.has(s)) no(id, `${what} is a step that is not there: ${s}`);
+};
+
+for (const s of settings) {
+  file = home.get(s)!;
+  known(s.id, 'it', s);
+  known(s.id, 'climate', s.climate);
+  known(s.id, 'relief', s.relief);
+  words(s.id, s.say);
+  if (!(s.from <= s.best && s.best <= s.to)) no(s.id, 'best is not between from and to');
+  if (s.climate.heat.length !== 12 || s.climate.rain.length !== 12) no(s.id, 'there are twelve months');
+  const sum = s.patches.reduce((a, p) => a + p.share, 0);
+  if (Math.abs(sum - 1) > 0.001) no(s.id, `the shares add up to ${sum.toFixed(3)}`);
+  if (s.patches.some((p, i) => p.rank !== i + 1))
+    no(s.id, 'the ranks are not 1, 2, 3 in the order of the patches');
+  for (const x of [...(s.lines ?? []), ...(s.areas ?? [])]) known(s.id, x.id, x);
+  for (const p of s.patches) {
+    if (!['any', 'high', 'low', 'water'].includes(p.lies)) no(s.id, `${p.cover} lies ${p.lies}`);
+    known(s.id, p.cover, p);
+    range(s.id, `${p.cover} across`, p.across);
+    step(s.id, `${p.cover} ground`, p.ground);
+    for (const h of p.holds) {
+      range(s.id, `${p.cover} ${h.kind}`, h.many, true);
+      if (!kinds.has(h.kind)) no(s.id, `${p.cover} holds a kind that is not there: ${h.kind}`);
+    }
+  }
+}
+const held = new Set(settings.flatMap((s) => s.patches.flatMap((p) => p.holds.map((h) => h.kind))));
+for (const k of kinds.values()) {
+  file = home.get(k)!;
+  known(k.id, 'it', k);
+  words(k.id, k.say);
+  range(k.id, 'high', k.high);
+  range(k.id, 'wide', k.wide);
+  range(k.id, 'life', k.life);
+  if (!(k.grows >= 0)) no(k.id, 'does not say how long it grows');
+  if (k.moves !== undefined && !(k.moves > 0)) no(k.id, 'moves is not a speed');
+  colours(k.id, k.colours);
+  if (!k.colours?.length || !k.look) no(k.id, 'no colours or no look');
+  if (!k.made?.length) no(k.id, 'nothing says what it is made of');
+  for (const m of k.made ?? []) step(k.id, 'made', m);
+  if (!held.has(k.id)) no(k.id, 'no setting holds it');
+}
+for (const s of steps.values()) {
+  file = home.get(s)!;
+  known(s.id, 'it', s);
+  words(s.id, s.say);
+  range(s.id, 'across', s.across);
+  colours(s.id, s.colours);
+  if (!s.look) no(s.id, 'no look');
+  const ways = s.parts.filter((p) => p.way);
+  if (s.parts.length && ways.length !== 1) no(s.id, `has ${ways.length} ways on`);
+  for (const p of s.parts) {
+    range(s.id, `many ${p.of}`, p.many);
+    step(s.id, 'a part', p.of);
+    const part = steps.get(p.of);
+    if (part && part.across[0] > s.across[1]) no(s.id, `is smaller than its part ${p.of}`);
+    if (part && p.way && s.across[0] / part.across[1] > 3e3 && part.level !== 'unknown' && s.level !== 'atom')
+      no(
+        s.id,
+        `the way to ${p.of} is an empty stretch of ${(s.across[0] / part.across[1]).toExponential(0)} times`,
+      );
+  }
+}
+/** Every way down has to reach the end, and not go round in a ring. */
+for (const s of steps.values()) {
+  file = home.get(s)!;
+  const seen = new Set<string>();
+  let at: Step | undefined = s;
+  while (at?.parts.length) {
+    if (seen.has(at.id)) {
+      no(s.id, 'its way goes round in a ring');
+      break;
+    }
+    seen.add(at.id);
+    at = steps.get(at.parts.find((p) => p.way)?.of ?? '');
+  }
+  if (at && !at.parts.length && at.id !== 'planck-length') no(s.id, `its way ends at ${at.id}`);
+}
+
+for (const w of wrong) console.log(w);
+console.log(`${settings.length} settings, ${kinds.size} kinds, ${steps.size} steps, ${wrong.length} wrong`);
+if (process.argv.includes('--write') && !wrong.length) {
+  const used = new Set<string>();
+  const note = (r: Row | undefined) => r?.sources?.forEach((x) => void used.add(x));
+  for (const s of settings)
+    [s, s.climate, s.relief, s.lay, ...s.patches, ...(s.lines ?? []), ...(s.areas ?? [])].forEach(note);
+  for (const x of [...kinds.values(), ...steps.values()]) note(x);
+  const put = (name: string, x: unknown) =>
+    writeFileSync(new URL(name, to), `${JSON.stringify(x, null, 1)}\n`);
+  put('settings.json', settings);
+  put('kinds.json', [...kinds.values()]);
+  put('steps.json', [...steps.values()]);
+  put('sources.json', Object.fromEntries(Object.entries(sources).filter(([id]) => used.has(id))));
+}
+process.exitCode = wrong.length ? 1 : 0;

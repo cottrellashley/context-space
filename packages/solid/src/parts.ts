@@ -18,8 +18,9 @@ export type Tint = Wash | readonly [from: Wash, to: Wash, share: number];
  * - `bands`: how strong.
  * - `folds`: how deep, and how far a wave of thought has gone over it.
  * - `void`: no light comes from it at all, on paper and on the blackboard alike.
- * - `glass`: how far it is open at the front, so that what is inside is seen. If the second is 1, the opening always faces the
- *   reader, however the thing is turned.
+ * - `glass`: how far it is open at the front, so that what is inside is seen, from 0 to 2. If the second is 1, the opening
+ *   always faces the reader, however the thing is turned. The third is how thick its wall is where it is cut, against its size.
+ *   Without that the edge is a line.
  */
 export type Skin = 'plain' | 'earth' | 'star' | 'moon' | 'bands' | 'folds' | 'glass' | 'void';
 

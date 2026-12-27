@@ -61,6 +61,8 @@ export class Depths {
   show({ high, focal, turn, middle, page, sec, dt, dark }: Look): void {
     this.said.length = 0;
     this.here = undefined;
+    const parts: { level: Level; pieces: ReturnType<ReturnType<Level['begin']>>; px: number; ink: number }[] =
+      [];
     for (const level of this.#levels) {
       const px = (focal / high) * level.unit;
       const tall = page[1] / px;
@@ -72,13 +74,7 @@ export class Depths {
         this.#alive.set(level.id, pieces);
       }
       const ink = grows(level.from, level.from / 2.2, tall) * grows(level.to, level.to * 3, tall);
-      this.#engraver.thing(level.id, pieces({ px, tall, turn, sec, dt, dark }), {
-        at: [middle[0], middle[1], 0],
-        px,
-        turn,
-        ink,
-        far: focal,
-      });
+      parts.push({ level, pieces: pieces({ px, tall, turn, sec, dt, dark }), px, ink });
       for (const w of level.words ?? []) {
         const ink = grows(w.from, w.from / 1.5, tall) * grows(w.to, w.to * 1.5, tall);
         const v = turned(turn, w.at);
@@ -88,5 +84,9 @@ export class Depths {
         if (x > 0 && y > 0 && x < page[0] && y < page[1]) this.said.push({ name: w.name, x, y, ink });
       }
     }
+    // what is only partly there comes last, so that the rest is seen through it
+    parts.sort((a, b) => b.ink - a.ink);
+    for (const { level, pieces, px, ink } of parts)
+      this.#engraver.thing(level.id, pieces, { at: [middle[0], middle[1], 0], px, turn, ink, far: focal });
   }
 }
