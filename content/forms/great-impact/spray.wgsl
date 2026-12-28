@@ -31,7 +31,9 @@ fn path(bit: Bit, after: f32) -> Way {
   let here = t.here * mix(smoothstep(2400.0, 2900.0, t.heat) * (1.0 - beside), 1.0, t.loose);
   // some strokes are bold, and most are fine
   let bold = 0.3 + 0.7 * pow(bit.chance.x, 3.0);
-  return Way(at, here * here * bold, mix(melted, spray, t.loose));
+  // what still flies about after half a day is cold and dark, and thins out
+  let thin = eased(15.1, 9.0, hour);
+  return Way(at, here * here * bold * thin, mix(melted, spray, t.loose));
 }
 
 /// How many years long a stroke is. While time runs so fast that a bit goes farther in one picture, it is as long as that.

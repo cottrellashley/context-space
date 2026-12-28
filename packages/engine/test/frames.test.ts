@@ -93,6 +93,49 @@ describe('the frames', () => {
     }
   });
 
+  it('have the Moon near the Earth at first, and let it go bit by bit', () => {
+    const far = (when: string) => long(frames.pose('moon', 'earth-moon', moment(when)).at) / 6.371e6;
+    // where the great impact leaves the lump that becomes the Moon
+    const { at } = frames.pose('moon', 'earth-moon', moment('4519 Ma + 14 hours'));
+    expect(long(at) / 6.371e6).toBeCloseTo(3.565, 2);
+    expect(Math.atan2(at[1], at[0]) * DEG).toBeCloseTo(107, 0);
+    expect(Math.abs(at[2]) / 6.371e6).toBeLessThan(0.01);
+    // no more than its way round is out of round
+    for (const [when, r] of [
+      ['4350 Ma', 19],
+      ['3200 Ma', 46.45],
+      ['1400 Ma', 53.27],
+      ['0 Ma', 60.18],
+    ] as const)
+      expect(Math.abs(far(when) / r - 1), when).toBeLessThan(0.056);
+  });
+
+  it('have the Moon show one face to the Earth at any age', () => {
+    for (const when of ['2024-12-21 15:00', '-0439-08-01 12:00', '3900 Ma', '4518 Ma']) {
+      const way = unit(frames.pose('earth-moon', 'moon', moment(when)).at);
+      // it rocks by up to 8 degrees each way
+      expect(Math.acos(way[0]) * DEG, when).toBeLessThan(10);
+    }
+    // and today the face is the one on the maps. Where the Earth stood over it, from Meeus, example 53.a. The pull of the Sun is left out here, which
+    // moves it by up to 2 degrees
+    const way = unit(frames.pose('earth-moon', 'moon', moment('1992-04-12 00:00')).at);
+    expect(Math.abs(Math.atan2(way[1], way[0]) * DEG - -1.23)).toBeLessThan(2.5);
+    expect(Math.abs(Math.asin(way[2]) * DEG - 4.2)).toBeLessThan(2);
+  });
+
+  it('move the young Moon by seconds as evenly as today', () => {
+    const a = moment('4518 Ma');
+    const far = [1, 2, 3].map((s) => {
+      const [p, q] = [s, s + 1].map(
+        (k) => frames.pose('moon', 'earth-moon', { ...a, second: a.second + k }).at,
+      );
+      return long(less(p!, q!));
+    });
+    expect(far[0]).toBeGreaterThan(1000);
+    expect(far[1]! / far[0]!).toBeCloseTo(1, 3);
+    expect(far[2]! / far[0]!).toBeCloseTo(1, 3);
+  });
+
   it('know the star that lights them, and when they were', () => {
     expect(frames.lampOf('moon')?.in).toBe('solar-system');
     expect(frames.lampOf('milky-way')).toBeUndefined();

@@ -16,11 +16,11 @@
           "radius": "2.6 au"
         },
         "scale": [
-          "0.02 au",
+          "0.004 au",
           "12 au"
         ],
         "time": [
-          "4563.432858 Ma",
+          "4564.6 Ma",
           "4519 Ma"
         ]
       }
@@ -87,11 +87,13 @@
       "Two that touch become one. In truth a glancing blow may leave two.",
       "Between two of the moments that were kept, the ways are not those of the run. They change evenly from one to the next.",
       "The way of each world is bent a little before it meets another, so that both are in the same place when they do.",
-      "The rubble is not from the run. Its bits leave in every direction, at about the speed that it takes to get away from the new world."
+      "The rubble is not from the run. Its bits leave in every direction, at about the speed that it takes to get away from the new world.",
+      "Before the gas had gone, each world goes round on the first way that the run gives it. They come into view bit by bit, because nobody knows when each was made."
     ],
     "worlds": 24,
     "earth": 7,
     "before": [
+      45600000.0,
       44432858.0,
       44430727.0,
       44430727.0,

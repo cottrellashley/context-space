@@ -1,8 +1,10 @@
 import {
+  between,
   DAY,
   DAYS,
   daysOf,
   type Frame,
+  type LengthText,
   type Moment,
   metres,
   moment,
@@ -11,11 +13,13 @@ import {
   type Reader,
   reader,
   sinceBang,
+  type Track,
   type Vec3,
 } from '@hkp/contract';
 import {
   type Axes,
   axesOf,
+  clamp,
   cross,
   HERE,
   joined,
@@ -102,7 +106,7 @@ const poseOf = (f: Frame): ((when: Moment) => Pose) => {
   return (when) => ({ at: at(when), axes: axes(when), by: by(when) });
 };
 
-const placeOf = ({ move }: Frame): ((when: Moment) => Vec3) => {
+const placeOf = ({ id, move }: Frame): ((when: Moment) => Vec3) => {
   if (!move) return () => [0, 0, 0];
   if (move.kind === 'still') {
     const at: Vec3 = [move.at[0], move.at[1], move.at[2] ?? 0];
@@ -112,7 +116,7 @@ const placeOf = ({ move }: Frame): ((when: Moment) => Vec3) => {
     const each = [0, 1, 2].map((k) => reader({ keys: move.keys.map(([m, p]) => [m, p[k]!] as const) }));
     return (when) => [each[0]!(when), each[1]!(when), each[2]!(when)];
   }
-  return onOrbit(move);
+  return onOrbit(id, move);
 };
 
 const RAD = Math.PI / 180;
@@ -123,15 +127,25 @@ const RAD = Math.PI / 180;
  */
 const left = (when: Moment, round: number): number => ((when.day % round) + when.second / DAY - 0.5) % round;
 
-/** Where something is on its way round, as Kepler has it. */
-const onOrbit = (o: Orbit): ((when: Moment) => Vec3) => {
-  const half = metres(o.half);
-  const e = o.eccentricity;
-  const small = half * Math.sqrt(1 - e * e);
+/** The plane that something goes round in, turned so that x is the way to its nearest point. */
+const planeOf = (o: Orbit): ((when: Moment) => Axes) => {
+  const inclination = reader(o.inclination);
   return (when) => {
-    const days = daysOf(when);
-    const hundreds = days / 36_525;
-    const mean = 2 * Math.PI * (o.start / 360 + left(when, o.days) / o.days);
+    const hundreds = daysOf(when) / 36_525;
+    const node = o.node + (o.drift?.node ?? 0) * hundreds;
+    const nearest = o.nearest + (o.drift?.nearest ?? 0) * hundreds;
+    return within(within(spun(node / 360), tipped(inclination(when) * RAD)), spun(nearest / 360));
+  };
+};
+
+/** Where something is on its way round, as Kepler has it. */
+const onOrbit = (id: string, o: Orbit): ((when: Moment) => Vec3) => {
+  const half = typeof o.half === 'object' ? reader(o.half) : () => metres(o.half as LengthText);
+  const e = o.eccentricity;
+  const plane = planeOf(o);
+  const round = meanOf(id, o);
+  return (when) => {
+    const mean = 2 * Math.PI * round(when);
     const m = Math.atan2(Math.sin(mean), Math.cos(mean));
     let a = m + e * Math.sin(m);
     for (let i = 0; i < 12; i++) {
@@ -139,15 +153,38 @@ const onOrbit = (o: Orbit): ((when: Moment) => Vec3) => {
       a -= step;
       if (Math.abs(step) < 1e-14) break;
     }
-    const flat: Vec3 = [half * (Math.cos(a) - e), small * Math.sin(a), 0];
-    const node = o.node + (o.drift?.node ?? 0) * hundreds;
-    const nearest = o.nearest + (o.drift?.nearest ?? 0) * hundreds;
-    const plane = within(within(spun(node / 360), tipped(o.inclination * RAD)), spun(nearest / 360));
-    return posed({ at: [0, 0, 0], axes: plane, by: 1 }, flat);
+    const long_ = half(when);
+    const flat: Vec3 = [long_ * (Math.cos(a) - e), long_ * Math.sqrt(1 - e * e) * Math.sin(a), 0];
+    return posed({ at: [0, 0, 0], axes: plane(when), by: 1 }, flat);
   };
 };
 
-const turnOf = ({ id, turn }: Frame): ((when: Moment) => Axes) => {
+/** How far round it is, evenly counted from its nearest point, in rounds. */
+const meanOf = (id: string, { start, days }: Orbit): ((when: Moment) => number) => {
+  const rounds = roundsOf(id, days);
+  if (typeof start === 'number') return (when) => start / 360 + rounds(when);
+  const known = start.map(([m, degrees]) => {
+    const at = moment(m);
+    const off = degrees / 360 - rounds(at);
+    return { at, off: off - Math.round(off) };
+  });
+  // what is left over is taken up evenly on the way from one to the next, by the shorter side
+  for (let i = known.length - 2; i >= 0; i--) {
+    const [a, b] = [known[i]!, known[i + 1]!];
+    a.off -= Math.round(a.off - b.off);
+  }
+  return (when) => {
+    const i = Math.max(
+      0,
+      known.findLastIndex((k) => order(k.at, when) <= 0),
+    );
+    const [a, b] = [known[i]!, known[i + 1]];
+    const late = b ? clamp(between(a.at, when) / between(a.at, b.at), 0, 1) : 0;
+    return rounds(when) + a.off + (b ? (b.off - a.off) * late : 0);
+  };
+};
+
+const turnOf = ({ id, turn, move }: Frame): ((when: Moment) => Axes) => {
   if (!turn) return () => STRAIGHT;
   if (turn.kind === 'still') {
     const axes = axesOf(turn.turn);
@@ -163,6 +200,16 @@ const turnOf = ({ id, turn }: Frame): ((when: Moment) => Axes) => {
     };
   }
   const north = unit(turn.north);
+  if (turn.kind === 'locked') {
+    if (move?.kind !== 'orbit')
+      throw new Error(`${id} shows one face to what it goes round, and goes round nothing.`);
+    const [plane, mean] = [planeOf(move), meanOf(id, move)];
+    return (when) => {
+      const out = within(plane(when), spun(mean(when)))[0];
+      const y = unit(cross(out, north));
+      return [cross(y, north), y, north];
+    };
+  }
   const rounds = roundsOf(id, turn.days);
   // where its equator rises through that of the frame round it
   const rising = unit(Math.hypot(north[0], north[1]) < 1e-12 ? [1, 0, 0] : cross([0, 0, 1], north));
@@ -172,8 +219,11 @@ const turnOf = ({ id, turn }: Frame): ((when: Moment) => Axes) => {
   return (when) => within(swayed(when), spun(turn.start / 360 + rounds(when)));
 };
 
-/** How many times something has turned since noon on 1 January 2000. Less than 0 before that. */
-const roundsOf = (id: string, days: Parameters<typeof reader>[0]): ((when: Moment) => number) => {
+/**
+ * How many times something has turned since noon on 1 January 2000, less than 0 before that. Only what is left of it after
+ * whole turns can be trusted.
+ */
+const roundsOf = (id: string, days: Track): ((when: Moment) => number) => {
   if (typeof days === 'number') {
     return (when) => left(when, days) / days;
   }
@@ -190,19 +240,24 @@ const roundsOf = (id: string, days: Parameters<typeof reader>[0]): ((when: Momen
   }
   fine.push(marks.at(-1)!);
   const all = [0];
-  for (let i = 1; i < fine.length; i++) all.push(all[i - 1]! + turns(once, fine[i - 1]!, fine[i]!));
+  // whole rounds are dropped, because so many of them go by that seconds would be lost beside them
+  for (let i = 1; i < fine.length; i++) all.push((all[i - 1]! + turns(once, fine[i - 1]!, fine[i]!)) % 1);
   const zero = all[fine.findIndex((m) => order(m, start) === 0)];
   if (zero === undefined) throw new Error(`The turning of ${id} has no start.`);
   return (when) => {
-    let i = 0;
-    while (i + 1 < fine.length && order(fine[i + 1]!, when) <= 0) i++;
+    let [i, end] = [0, fine.length];
+    while (end - i > 1) {
+      const middle = (i + end) >> 1;
+      if (order(fine[middle]!, when) <= 0) i = middle;
+      else end = middle;
+    }
     return all[i]! - zero + turns(once, fine[i]!, when);
   };
 };
 const STEPS = 256;
 /** The turns between two moments that are close together, by the length of the day in the middle and at both ends. */
 const turns = (once: Reader, a: Moment, b: Moment): number => {
-  const days = daysOf(b) - daysOf(a);
+  const days = b.day - a.day + (b.second - a.second) / DAY;
   const mid: Moment = { day: a.day + Math.round((b.day - a.day) / 2), second: a.second };
   return (days / 6) * (1 / once(a) + 4 / once(mid) + 1 / once(b));
 };

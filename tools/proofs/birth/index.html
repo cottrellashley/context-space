@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>From dust to the Earth and the Moon</title>
+<link rel="stylesheet" href="../../fonts.css">
+<style>
+html, body { margin: 0; height: 100%; background: #080a12; overflow: hidden; color: #ece7dc; font-family: "TS Roman", serif; -webkit-font-smoothing: antialiased; }
+canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: grab; }
+canvas:active { cursor: grabbing; }
+body::after { content: ""; position: fixed; inset: 45vh 0 0; pointer-events: none; background: linear-gradient(to top, #080a12e6 12%, #080a12b8 45%, #080a1200); }
+main, aside, input { z-index: 1; }
+main { position: fixed; left: 48px; bottom: 72px; max-width: 30em; pointer-events: none; text-shadow: 0 0 14px #080a12, 0 0 3px #080a12; }
+h1 { font: 400 34px/1.15 "TS Display", "TS Roman", serif; margin: 0 0 6px; white-space: nowrap; }
+main p { font-size: 18px; line-height: 1.42; margin: 0; min-height: 2.84em; }
+main p + p { font-size: 16px; font-style: italic; margin-top: 4px; min-height: 1.42em; opacity: .85; }
+aside { position: fixed; right: 48px; bottom: 76px; font-size: 16px; font-style: italic; text-align: right; pointer-events: none; text-shadow: 0 0 10px #080a12; }
+aside button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; pointer-events: auto; text-decoration: underline; text-decoration-color: #f7dc4a; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+input { position: fixed; left: 48px; right: 48px; bottom: 28px; width: calc(100vw - 96px); height: 32px; margin: 0; appearance: none; background: linear-gradient(#ece7dca6, #ece7dca6) center / 100% 1px no-repeat; cursor: pointer; }
+input::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #f7dc4a; }
+input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #f7dc4a; }
+</style>
+<canvas aria-label="The birth of the Solar System"></canvas>
+<main><h1></h1><p></p><p></p></main>
+<aside><button type="button">Hold</button><br><output></output></aside>
+<input type="range" min="0" max="1" step="any" aria-label="Date">
+<script type="module" src="./page.ts"></script>
+</html>

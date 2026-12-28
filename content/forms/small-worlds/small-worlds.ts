@@ -23,7 +23,7 @@ import ways from './ways.wgsl?raw';
 
 /** The most that a record may hold. */
 const WORLDS = 24;
-const MOMENTS = 213;
+const MOMENTS = 214;
 const MEETS = 19;
 /** How many of its ellipses a world is drawn as when they turn too quickly, and how many bits of rubble a meeting shows. */
 const SWAYS = 7;
@@ -76,6 +76,8 @@ export default form({
     until: 'f32',
     next: 'f32',
     earth: 'u32',
+    /** From 0 to 1 while the last gas goes and the worlds come into view. */
+    clear: 'f32',
   },
   state: (now: Now, the: The) => {
     const body = the.record.body as Row;
@@ -84,6 +86,7 @@ export default form({
     return {
       ...at,
       ...{ au: the.radius / metres('1 au'), steps, rest: at.part * STEPS - steps, earth: body.earth },
+      clear: at.row > 0 ? 1 : at.part,
     };
   },
   tempo: '0.1 years',

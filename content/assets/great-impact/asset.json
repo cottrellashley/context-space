@@ -17,11 +17,11 @@
         },
         "scale": [
           "1000 km",
-          "2.5e6 km"
+          "8e6 km"
         ],
         "time": [
           "4519 Ma - 40 days",
-          "4519 Ma + 15 hours"
+          "4519 Ma + 14 hours"
         ]
       }
     }
@@ -105,7 +105,8 @@
     ],
     "chosen": [
       "The weights are 0.887 and 0.133 Earths, and they meet at 45 degrees.",
-      "The Sun was a third weaker than today, and stands where its light shows the shapes best."
+      "The Sun was a third weaker than today, and stands where its light shows the shapes best.",
+      "In the last three hours that are shown, both worlds draw themselves round and cool a little sooner than in the run, so that they go over into the young Earth and the young Moon."
     ],
     "limits": [
       "Whether a lump lasts needs about three million bits of matter or more to be settled (Kegerreis and others 2022). This run has 60,000. A run with 24,000 left a lump of 0.016 Earths as well, but it came nearer to the Earth and was torn down to a third of that.",

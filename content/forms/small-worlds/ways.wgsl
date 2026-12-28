@@ -19,7 +19,7 @@ fn path(bit: Bit, after: f32) -> Way {
   let far = length(at);
   let mine = j == state.earth;
   let stone = select(vec3f(0.95, 0.80, 0.60), vec3f(0.55, 1.0, 1.7), mine);
-  let here = (0.40 + 0.75 * sqrt(r.heavy)) * mix(1.0, 0.24 + 0.22 * r.heavy, many) * select(1.0, many, q > 0u);
+  let here = near_by() * (0.40 + 0.75 * sqrt(r.heavy)) * mix(1.0, 0.24 + 0.22 * r.heavy, many) * select(1.0, many, q > 0u);
   return Way(at / state.au, here, stone * lamp.light * mix(1.3, 0.5, many) / max(far, 0.3));
 }
 
@@ -60,9 +60,13 @@ fn rubble(bit: Bit, after: f32) -> Way {
   let e = circle(round_middle(f.start + left_over(m.ago / year) + max(after, -m.ago) / year, f.out));
   let at = f.half * ((e.x - f.out) * f.near + sqrt(max(1.0 - f.out * f.out, 0.0)) * e.y * f.side);
   let glow = molten(m.ago);
-  let here = (0.08 + 0.28 * bit.chance.z) * left * (0.5 + sqrt(m.heavy));
+  let here = near_by() * (0.08 + 0.28 * bit.chance.z) * left * (0.5 + sqrt(m.heavy));
   return Way(at / state.au, here, mix(0.10 * lamp.light * vec3f(1.0, 0.8, 0.6), embers(glow), glow));
 }
+
+/// A way is as wide as the pen makes it. Close to a world that would be far too wide, so there the ways give way to the world.
+/// Before that they come up out of the last gas.
+fn near_by() -> f32 { return eased(0.03, 0.15, now.across * state.au) * eased(0.0, 1.0, state.clear); }
 
 /// How much of the rubble is still there. The worlds sweep it up in some ten thousand years.
 fn lasts(ago: f32) -> f32 { return select(exp(-ago / max(1.5e4, 0.45 * abs(now.pace))), 0.0, ago < 0.0); }

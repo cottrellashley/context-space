@@ -17,16 +17,16 @@
         },
         "scale": [
           "20 km",
-          "5100 km"
+          "400000 km"
         ],
         "time": [
-          "4500 Ma",
+          "4519 Ma + 14 hours",
           "3050 Ma"
         ]
       }
     }
   ],
-  "about": "Stones of all sizes fell on the young Moon, fewer and fewer of them as time went on. The greatest left rings that can still be seen. Later, dark lava filled the low ground.",
+  "about": "At first the Moon was a ball of molten rock. A crust grew over it, and stones of all sizes fell on the young Moon, fewer and fewer of them as time went on. The greatest left rings that can still be seen. Later, dark lava filled the low ground.",
   "sure": "disputed",
   "sources": [
     {
@@ -62,6 +62,10 @@
       "where": "how deep a crater is and how high its rim stands"
     },
     {
+      "source": "elkins-tanton-2011",
+      "where": "how long the molten rock lay bare, and that light rock then swam on it as a crust"
+    },
+    {
       "source": "nimmo-2024",
       "where": "when the crust of the Moon was hard for good"
     }
@@ -73,6 +77,7 @@
     "places": "places.bin"
   },
   "body": {
+    "formed": "4519 Ma",
     "basins": [
       {
         "name": "South Pole-Aitken",
@@ -540,7 +545,7 @@
     "chosen": [
       "Where each of the 16,373 smaller craters lies, by chance. None of them is a real one.",
       "The ages of the basins between those that have been dated, evenly by their order. Eight basins are not in the published order and are taken as older than Nectaris.",
-      "A crust had closed over all of the molten rock 4,400 million years ago.",
+      "A crust had closed over all of the molten rock 4,360 million years ago, just before the oldest crater that is shown. Molten rock lay bare for the first thousand years.",
       "The ground is drawn 2.6 times too high.",
       "The outlines of the lava are rough.",
       "The lava stands up to 2 km above the mean ground in the widest plains, so that the old craters under it are covered.",
