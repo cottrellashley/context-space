@@ -5,6 +5,9 @@ is ready.
 
 ## The new codebase
 
+Work on this engine stopped on 28 December 2026. [Where it stands](docs/where-it-stands.md) says what is there, what was
+measured and what is missing. Omnia is now built in [a repository of its own](https://github.com/cottrellashley/omnia).
+
 The Human Knowledge Project: all of space and all of time as one block that a person moves through, for browsers on a
 computer. Start with [docs/architecture.md](docs/architecture.md), then
 [the contract](packages/contract/README.md).
