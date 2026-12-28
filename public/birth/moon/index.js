@@ -1167,12 +1167,31 @@ fn base_of(l: Look, band: i32) -> f32 {
   return select(l.middle[band] * l.step, 0.0, (l.layer >> 16u) == COLOURS);
 }
 
+/// Of the four numbers round a spot the one that counts most there. Those that are the same count together, so what was measured
+/// on a coarse net does not show its squares from close by.
+fn most_near(tiles: texture_2d_array<i32>, l: Look, band: i32, spot: vec2f) -> i32 {
+  let n = near_in(l, spot);
+  let first = vec2i(l.whole) / TILE * TILE + n.i;
+  let v = textureGather(0, tiles, plain_, vec2f(first + 1) / vec2f(textureDimensions(tiles).xy), (l.layer & 0xffff) + band);
+  let f = clamp(n.f, vec2f(0.0), vec2f(1.0));
+  let each = vec4f((1.0 - f.x) * f.y, f.x * f.y, f.x * (1.0 - f.y), (1.0 - f.x) * (1.0 - f.y));
+  var best = v.x;
+  var most = 0.0;
+  for (var k = 0; k < 4; k++) {
+    let much = dot(each, select(vec4f(0.0), vec4f(1.0), v == vec4i(v[k])));
+    if (much > most) {
+      most = much;
+      best = v[k];
+    }
+  }
+  return best;
+}
+
 /// What one tile says at a spot. \`usual\` stands where nobody measured.
 fn read_tile(tiles: texture_2d_array<i32>, l: Look, band: i32, usual: f32, at: Ground) -> vec3f {
   if (l.layer < 0) { return vec3f(usual, 0.0, 0.0); }
   if ((l.layer >> 16u) == NEAREST_ONE) {
-    let i = clamp(vec2i(round(l.part + at.spot * l.scale)) + vec2i(l.whole) % TILE, vec2i(0), vec2i(TILE - 1));
-    let v = textureLoad(tiles, vec2i(l.whole) / TILE * TILE + i, (l.layer & 0xffff) + band, 0).r;
+    let v = most_near(tiles, l, band, at.spot);
     return vec3f(select((l.middle[band] + f32(v)) * l.step, usual, v == NONE), 0.0, 0.0);
   }
   let n = near_in(l, at.spot);

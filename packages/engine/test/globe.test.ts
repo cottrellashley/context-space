@@ -4,7 +4,7 @@ import { chip } from '../../../tools/chip/chip.ts';
 import { pictureOf } from '../../../tools/chip/picture.ts';
 import { EACH, MIDDLE, type Patch, topsOf } from '../src/globe/patch.ts';
 import { cellsIn, FIRST, grainOf, Lay, sightOf } from '../src/globe/seen.ts';
-import { Brush, heldNow, Painter, type Picture, roomOf, STRAIGHT, seenOn, unit } from '../src/index.ts';
+import { Brush, dot, heldNow, Painter, type Picture, roomOf, STRAIGHT, seenOn, unit } from '../src/index.ts';
 import { clipOf, type Room } from '../src/where/room.ts';
 import { type MadeUpMap, madeUpMaps } from './made-up.ts';
 
@@ -156,7 +156,12 @@ const paint = async (of: Form, all: readonly MadeUpMap[], when: Moment, look: Lo
   // until all tiles are there, and none of them is still taking the place of another
   for (let i = 0; i < 40; i++) {
     const image = await pictureOf(device, SIZE, (view) => void painter.paint(view, ...SIZE, picture));
-    if (!painter.tray.atlas.coming) return image.raw().toBuffer();
+    if (!painter.tray.atlas.coming) {
+      const bytes = await image.raw().toBuffer();
+      // at night all pictures are the same
+      if (new Set(bytes).size < 20) throw new Error('There is nothing to be seen.');
+      return bytes;
+    }
     await new Promise((go) => setTimeout(go, 120));
   }
   throw new Error('The tiles never came.');
@@ -165,7 +170,8 @@ const paint = async (of: Form, all: readonly MadeUpMap[], when: Moment, look: Lo
 const others = (a: Uint8Array, b: Uint8Array, most = 12): number =>
   a.filter((v, i) => Math.abs(v - b[i]!) > most).length / a.length;
 
-describe.skipIf(!draws)('the ground of a globe, drawn', () => {
+// a chip made of software takes its time, and more of it when others want it too
+describe.skipIf(!draws)('the ground of a globe, drawn', { timeout: 60_000 }, () => {
   const rise: MadeUpMap = { of: 'height', dates: [[A, (up) => [high(up)]]], step: 0.5, finest: 2 };
   const read =
     'fn height(at: Ground) -> f32 { return rise(at); }\nfn slope(at: Ground) -> vec2f { return rise_slope(at); }\n';
@@ -174,11 +180,38 @@ describe.skipIf(!draws)('the ground of a globe, drawn', () => {
 
   it.each([
     ['whole', { across: 2.6 }],
-    ['from close by', { across: 0.3, on: [60, 37] }],
+    ['from close by', { across: 0.3, on: [-60, 37] }],
     ['at its edge', { across: 0.5, on: [10, 20], tilt: [70, 0] }],
   ] as const)('is as its map says, %s', async (_, look) => {
     const [a, b] = [await paint(measured, [rise], A, look), await paint(known, [], A, look)];
     expect(others(a, b)).toBeLessThan(0.003);
+  });
+
+  it('shows curves and not squares where a map holds numbers without a mean', async () => {
+    // one kind of ground on either side of a line that runs aslant through the middle of the picture
+    const [lon, lat] = [-60, 37];
+    const line = unit(upAt(lon + 90, 0).map((v, i) => v + 0.7 * upAt(lon, lat + 90)[i]!) as unknown as Vec3);
+    const side = (of: string) =>
+      `fn ground(at: Ground) -> Surface { return plain(vec3f(select(0.2, 0.7, ${of} > 0.5)), at.normal); }`;
+    const kinds: MadeUpMap = {
+      ...{ of: 'kind', mean: 'nearest', step: 1, finest: 0 },
+      dates: [[A, (up) => [dot(up, line) > 0 ? 1 : 0]]],
+    };
+    // the numbers lie ten pixels apart
+    const look = { across: 0.055, on: [lon, lat] } as const;
+    const coarse = ground('coarse', side('kind(at)'), { kind: { of: 'kind', usual: 0 } });
+    const sharp = ground(
+      'sharp',
+      side(`dot(at.up, vec3f(${line.map((v) => v.toFixed(8)).join(', ')})) + 0.5`),
+    );
+    const [a, b] = [await paint(coarse, [kinds], A, look), await paint(sharp, [], A, look)];
+    /** Where the bright kind begins in each row. */
+    const edges = (p: Uint8Array) =>
+      Array.from({ length: SIZE[1] }, (_, y) =>
+        p.subarray(y * SIZE[0] * 3, (y + 1) * SIZE[0] * 3).findIndex((v, i) => i % 3 === 0 && v > 225),
+      );
+    const off = edges(a).map((x, y) => Math.abs(x - edges(b)[y]!) / 3);
+    expect(Math.max(...off)).toBeLessThan(4);
   });
 
   it('is never in its own shade', async () => {
