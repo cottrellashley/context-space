@@ -21,9 +21,15 @@ fn toward_of(body: u32, at: vec2i) -> vec3f {
   return normalize(vec3f(q, z));
 }
 
-fn reach_of(b: Between, i: u32) -> f32 {
+/// How far the rock reaches from the middle of its body, in one direction.
+fn reach_of(b: Between, body: u32, i: u32) -> f32 {
   let two = vec2f(f32(skin_list[b.key * TILES + i] & 4095u), f32(skin_list[(b.key + 1u) * TILES + i] & 4095u));
-  return mix(two.x, two.y, b.part) * 2.0 / 4095.0;
+  let far = mix(two.x, two.y, b.part) * 2.0 / 4095.0;
+  if (state.hour < 11.5 || far < 0.01) { return far; }
+  let d = v_toward(body, i);
+  // the Earth bulges, because it turns once in a few hours. The lump becomes as large as the Moon
+  let round_ = select(0.2727, 1.0 / length(d / vec3f(1.03, 1.03, 0.94)), body == 0u);
+  return mix(far, round_, settled());
 }
 
 struct Corner_ { body: u32, at: vec2i }
@@ -37,7 +43,7 @@ fn place(v: Vertex) -> vec3f {
   let c = corner_of(v.index);
   let b = round_about(state.hour);
   let middle = middle_of(b, c.body);
-  let far = reach_of(b, v.index);
+  let far = reach_of(b, c.body, v.index);
   if (middle.w < 0.5 || far < 0.01) { return GONE; }
   return middle.xyz + v.at * far;
 }
@@ -50,7 +56,7 @@ fn faces(v: Vertex) -> vec3f {
   for (var i = 0; i < 4; i++) {
     let at = c.at + array(vec2i(1, 0), vec2i(-1, 0), vec2i(0, 1), vec2i(0, -1))[i];
     let t = tile(c.body, at);
-    p[i] = v_toward(c.body, t) * reach_of(b, t);
+    p[i] = v_toward(c.body, t) * reach_of(b, c.body, t);
   }
   let n = cross(p[0] - p[1], p[2] - p[3]);
   return normalize(n * select(-1.0, 1.0, dot(n, v.at) > 0.0) + v.at * 1e-9);
@@ -90,7 +96,7 @@ fn surface(at: Point) -> Surface {
   s.rough = 0.95;
   // a glowing haze is thinner to look through at the rim
   let rim = 0.30 + 0.70 * clamp(dot(at.normal, at.toward), 0.0, 1.0);
-  s.glow = blackbody(outside(heat)) * rim;
+  s.glow = blackbody(mix(outside(heat), VAPOUR, settled())) * rim;
   // The lines were level when the worlds were whole. The rock carries them, so they show how it was dragged and stirred, until
   // it has melted
   if (t.z > 0.82 && heat < 3000.0) { s.rule = vec2f(t.y, at.at.z) * eye.unit; } else { s.hand = BARE; }

@@ -8,6 +8,7 @@ const EARTH = 6.371e6;
 const MOON = 1.7374e6;
 const STRUCK = moment('4519 Ma');
 const HOUR = 3600;
+const DAY = 86_400;
 const YEAR = SECONDS;
 const MILLION = 1e6 * YEAR;
 
@@ -17,12 +18,15 @@ export const LASTS = 170;
 /** Goes from one number to another evenly, or by equal shares. */
 const even = (a: number, b: number) => (f: number) => a + (b - a) * f;
 const shares = (a: number, b: number) => (f: number) => a * (b / a) ** f;
+/** The same, but the shares are small at first and grow. */
+const rushing = (a: number, b: number, first: number) => (f: number) =>
+  a * (b / a) ** (first * f + (1 - first) * f * f);
 
 /**
  * What the date is along the line, part by part: seconds since the great impact, for each share of the part. Each part ends
  * where the next one begins.
  */
-const FIRST = -(4568.1 - 4519) * MILLION;
+const FIRST = -(4568.09 - 4519) * MILLION;
 const GAS_GONE = -(4563.432_858 - 4519) * MILLION;
 /** Early on more of the small worlds met, so more room is given to it. */
 const HEAD = 4e4 * YEAR;
@@ -30,13 +34,15 @@ const early = shares(HEAD, -GAS_GONE - 1e5 * YEAR + HEAD);
 export const PARTS: readonly (readonly [until: number, date: (f: number) => number])[] = [
   [0.2, even(FIRST, GAS_GONE)],
   [0.36, (f) => GAS_GONE + early(f) - HEAD],
-  [0.42, (f) => -shares(1e5 * YEAR, 30 * 86_400)(f)],
-  [0.455, (f) => -shares(30 * 86_400, 1.5 * HOUR)(f)],
-  [0.47, even(-1.5 * HOUR, 0)],
-  [0.57, (f) => 15 * HOUR * f ** 1.4],
-  [0.62, even(15 * HOUR, 24 * HOUR)],
-  [0.72, shares(24 * HOUR, (4519 - 4400) * MILLION)],
-  [0.94, (f) => (4519 - 4400 + 600 * f ** 1.2) * MILLION],
+  [0.41, (f) => -shares(1e5 * YEAR, 40 * DAY)(f)],
+  // now the years no longer fly by, so that the eye can go to the Earth
+  [0.435, even(-40 * DAY, -14 * DAY)],
+  [0.465, (f) => -shares(14 * DAY, 1.5 * HOUR)(f)],
+  [0.475, even(-1.5 * HOUR, 0)],
+  [0.57, (f) => 14 * HOUR * f ** 1.4],
+  [0.62, even(14 * HOUR, 22 * HOUR)],
+  [0.735, rushing(22 * HOUR, (4519 - 4450) * MILLION, 0.027)],
+  [0.94, even((4519 - 4450) * MILLION, (4519 - 3800) * MILLION)],
   [1, even((4519 - 3800) * MILLION, (4519 - 3051) * MILLION)],
 ];
 
@@ -61,36 +67,50 @@ export const onLine = (when: Moment): number => {
   return high;
 };
 
-/** Where the eye is at some spots of the line. Between two it goes softly from one to the next. */
+/** What the eye goes by. It passes close to each of these, and never stops at one. */
 const HERE = [0, 0, 0] as const;
 const EYES: readonly (readonly [at: number, eye: Eye])[] = [
-  [0, eyeAt('solar-system', HERE, 70 * AU, 100, 38)],
-  [0.05, eyeAt('solar-system', HERE, 40 * AU, 118, 30)],
-  [0.12, eyeAt('solar-system', HERE, 12.7 * AU, 152, 17)],
-  [0.17, eyeAt('solar-system', HERE, 14 * AU, 175, 24)],
-  [0.22, eyeAt('solar-system', HERE, 7 * AU, 190, 40)],
-  [0.36, eyeAt('solar-system', HERE, 4.2 * AU, 205, 38)],
-  [0.455, eyeAt('earth-moon', HERE, 14 * EARTH, 240, 32)],
-  [0.475, eyeAt('earth-moon', HERE, 5 * EARTH, 252, 32)],
-  [0.57, eyeAt('earth-moon', HERE, 11 * EARTH, 290, 30)],
-  // from here on it goes round with the Moon, whose first axis points to the Earth
-  [0.62, eyeAt('moon', [-0.1 * MOON, 0, 0], 4.2 * MOON, 24, 14)],
-  [0.7, eyeAt('moon', HERE, 3.2 * MOON, 14, 10)],
-  [0.76, eyeAt('moon', HERE, 2.5 * MOON, 4, 12)],
-  [1, eyeAt('moon', HERE, 2.3 * MOON, -24, 8)],
+  [0, eyeAt('solar-system', HERE, 62 * AU, 68, 40)],
+  [0.05, eyeAt('solar-system', HERE, 40 * AU, 80, 30)],
+  [0.11, eyeAt('solar-system', HERE, 12.7 * AU, 96, 15)],
+  [0.17, eyeAt('solar-system', HERE, 12 * AU, 110, 24)],
+  [0.22, eyeAt('solar-system', HERE, 5 * AU, 118, 38)],
+  [0.36, eyeAt('solar-system', HERE, 4 * AU, 130, 36)],
+  // until here the Earth goes round too quickly for the eye to go to it
+  [0.404, eyeAt('solar-system', HERE, 3.4 * AU, 138, 34)],
+  [0.417, eyeAt('solar-system', HERE, 2.6 * AU, 142, 34)],
+  [0.435, eyeAt('earth-moon', HERE, 550 * EARTH, 148, 32)],
+  [0.465, eyeAt('earth-moon', HERE, 14 * EARTH, 162, 34)],
+  [0.482, eyeAt('earth-moon', HERE, 5 * EARTH, 180, 36)],
+  [0.52, eyeAt('earth-moon', HERE, 9 * EARTH, 186, 32)],
+  [0.57, eyeAt('earth-moon', HERE, 11 * EARTH, 190, 28)],
+  [0.59, eyeAt('earth-moon', HERE, 10 * EARTH, 190, 26)],
+  // from here on it goes round with the Moon, whose first axis points to the Earth. The Earth stands behind it. The change is made
+  // while the Moon comes round to where the eye is
+  [0.606, eyeAt('moon', [3 * MOON, 0, 0], 20 * MOON, 32, 22)],
+  [0.644, eyeAt('moon', [1.2 * MOON, 0, 0], 7 * MOON, 24, 14)],
+  [0.7, eyeAt('moon', [0.3 * MOON, 0, 0], 4 * MOON, 17, 10)],
+  [0.77, eyeAt('moon', HERE, 2.6 * MOON, 4, 8)],
+  // the greatest blow of all fell on the far side, and the dark plains lie on the near one
+  [0.84, eyeAt('moon', HERE, 2.4 * MOON, 20, -14)],
+  [0.92, eyeAt('moon', HERE, 2.4 * MOON, 110, 4)],
+  [1, eyeAt('moon', HERE, 2.4 * MOON, 190, 8)],
 ];
 
+/** Where the eye is at a spot of the line. */
 export const eyeOn = (where: Frames, x: number, when: Moment): Eye => {
-  const i = Math.min(
-    EYES.length - 2,
-    Math.max(
-      0,
-      EYES.findLastIndex(([at]) => at <= x),
-    ),
+  const at = (i: number) => EYES[Math.min(EYES.length - 1, Math.max(0, i))]!;
+  // the stretch of each eye ends half way to the next one
+  const half = (i: number) => (at(i)[0] + at(i + 1)[0]) / 2;
+  const i = Math.max(
+    0,
+    EYES.findLastIndex((_, k) => k === 0 || half(k - 1) <= x),
   );
-  const [[a, one], [b, two]] = [EYES[i]!, EYES[i + 1]!];
-  const f = Math.min(1, Math.max(0, (x - a) / (b - a)));
-  return between(where, one, two, when, f * f * (3 - 2 * f));
+  const share = (a: number, b: number) => (b > a ? Math.min(1, Math.max(0, (x - a) / (b - a))) : 1);
+  const [low, high] = [half(i - 1), half(i)];
+  const one = between(where, at(i - 1)[1], at(i)[1], when, share(half(i - 2), high));
+  const two = between(where, at(i)[1], at(i + 1)[1], when, share(low, half(i + 1)));
+  return between(where, one, two, when, share(low, high));
 };
 
 /** What is seen at a spot of the line, while the line goes by at so many shares of it in a second. */

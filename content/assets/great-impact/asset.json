@@ -17,11 +17,11 @@
         },
         "scale": [
           "1000 km",
-          "2.5e6 km"
+          "8e6 km"
         ],
         "time": [
           "4519 Ma - 40 days",
-          "4519 Ma + 15 hours"
+          "4519 Ma + 14 hours"
         ]
       }
     }

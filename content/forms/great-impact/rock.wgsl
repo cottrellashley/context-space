@@ -62,6 +62,8 @@ fn round_about(hour: f32) -> Between {
 fn middle_of(b: Between, body: u32) -> vec4f {
   var p = vec3f(0.0);
   for (var i = 0u; i < 4u; i++) { p += b.much[i] * middles_list[b.four[i] * ROWS + body].xyz; }
+  // before they touch, two of the bodies lie inside the Earth. They have not come up yet, and do not fly in with the others
+  if (body > 0u && dot(state.off, state.off) > 0.0 && dot(p, p) < 4.0) { return vec4f(0.0); }
   let there = body == 0u || min(middles_list[b.key * ROWS + body].w, middles_list[(b.key + 1u) * ROWS + body].w) > 0.5;
   return vec4f(p + select(vec3f(0.0), state.off, body > 0u), select(0.0, 1.0, there));
 }
@@ -75,6 +77,12 @@ fn outside(heat: f32) -> f32 {
   let melted = 1150.0 + 1250.0 * (1.0 - exp(-max(heat - 2300.0, 0.0) / 3000.0)) + 300.0 * clamp((heat - 6000.0) / 10000.0, 0.0, 1.0);
   return mix(700.0, melted, smoothstep(2300.0, 2700.0, heat));
 }
+
+/// In the last hours that are shown both worlds draw themselves round and their faces cool to one heat, 0 to 1. What tells of
+/// the young Earth and of the young Moon goes on from there.
+fn settled() -> f32 { return eased(11.5, 15.1, state.hour); }
+/// How hot rock vapour looks from outside.
+const VAPOUR = 2150.0;
 
 /// The light that the melted Earth sends out, on average over its face.
 fn shine() -> vec3f {

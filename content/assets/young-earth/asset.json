@@ -9,7 +9,7 @@
         "in": "earth",
         "place": { "at": [0, 0, 0], "radius": "6371 km" },
         "scale": ["300 km", "3e6 km"],
-        "time": ["4519 Ma + 15 hours", "3050 Ma"]
+        "time": ["4519 Ma + 14 hours", "3050 Ma"]
       }
     }
   ],

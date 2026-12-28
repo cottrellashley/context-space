@@ -80,6 +80,8 @@ export interface Look {
 type Shines = (when: Moment) => number;
 
 interface Kept {
+  /** Where it stands in the list. What comes first there is drawn first. */
+  readonly n: number;
   readonly in: string;
   readonly radius: number;
   readonly from: Moment;
@@ -90,44 +92,50 @@ interface Kept {
   readonly shines: Shines;
 }
 
+const spanOf = (record: Known) => record.regions[0]!.region.time.map((t) => moment(t!)) as [Moment, Moment];
+
 export const makeScene = async (
   device: GPUDevice,
   format: GPUTextureFormat,
   all: readonly Asset[],
   frames: readonly Frame[],
-  fields: Fields,
+  fields: Promise<Fields>,
   shines: { readonly [kind: string]: (asset: Asset) => Promise<Shines> },
 ) => {
   const painter = await Painter.make(device, format);
   const where = new Frames(frames);
-  const kept: readonly Kept[] = await Promise.all(
-    all.map(async (asset): Promise<Kept> => {
-      const { record, form, file } = asset;
-      const { region } = record.regions[0]!;
-      const globe = where.get(region.in).radii;
-      // the ground of a globe is a ball of its own until the engine draws it
-      const own = form.parts.some((p) => p.draw === 'ground')
-        ? onBall(form, await mapsOf(fields, region.in), 360)
-        : form;
-      const usual = Object.fromEntries(Object.entries(form.asks ?? {}).map(([n, a]) => [n, a.usual ?? 0]));
-      const told = Object.entries(record.numbers ?? {}).map(
-        ([n, t]) => [n, reader(t as Track | Keys)] as const,
-      );
-      const radius = globe?.[0] ?? metres((region.place as { radius: string }).radius);
-      const [from, to] = region.time.map((t) => moment(t!)) as [Moment, Moment];
-      const brush = await Brush.make(painter.tray, own, file, record.files);
-      return {
-        ...{ in: region.in, radius, from, to, brush },
-        scale: region.scale!.map((s) => metres(s as string)) as unknown as readonly [number, number],
-        state: (now) =>
-          brush.state(now, record, radius, {
-            ...usual,
-            ...Object.fromEntries(told.map(([n, r]) => [n, r(now.when)])),
-          }),
-        shines: (await shines[record.kind]?.(asset)) ?? (() => 0),
-      };
-    }),
-  );
+  const make = async (asset: Asset, n: number): Promise<Kept> => {
+    const { record, form, file } = asset;
+    const { region } = record.regions[0]!;
+    const globe = where.get(region.in).radii;
+    // the ground of a globe is a ball of its own until the engine draws it
+    const own = form.parts.some((p) => p.draw === 'ground')
+      ? onBall(form, await mapsOf(await fields, region.in), 360)
+      : form;
+    const usual = Object.fromEntries(Object.entries(form.asks ?? {}).map(([n, a]) => [n, a.usual ?? 0]));
+    const told = Object.entries(record.numbers ?? {}).map(
+      ([n, t]) => [n, reader(t as Track | Keys)] as const,
+    );
+    const radius = globe?.[0] ?? metres((region.place as { radius: string }).radius);
+    const [from, to] = spanOf(record);
+    const brush = await Brush.make(painter.tray, own, file, record.files);
+    return {
+      ...{ n, in: region.in, radius, from, to, brush },
+      scale: region.scale!.map((s) => metres(s as string)) as unknown as readonly [number, number],
+      state: (now) =>
+        brush.state(now, record, radius, {
+          ...usual,
+          ...Object.fromEntries(told.map(([n, r]) => [n, r(now.when)])),
+        }),
+      shines: (await shines[record.kind]?.(asset)) ?? (() => 0),
+    };
+  };
+  // each is drawn as soon as it has come
+  const kept: Kept[] = [];
+  const coming = all.map(async (asset, n) => {
+    kept.push(await make(asset, n));
+    kept.sort((a, b) => a.n - b.n);
+  });
   const star = await Brush.make(painter.tray, STAR);
 
   /**
@@ -226,7 +234,13 @@ export const makeScene = async (
     };
   };
   return {
-    ...{ painter, where, picture },
+    ...{ painter, where, picture, coming },
+    /** What is there at a date but has not come yet. */
+    missing: (when: Moment) =>
+      all.filter(({ record }, n) => {
+        const [from, to] = spanOf(record);
+        return order(when, from) >= 0 && order(to, when) > 0 && !kept.some((k) => k.n === n);
+      }),
     bytes: () => kept.reduce((sum, k) => sum + k.brush.bytes, painter.bytes),
     draw(target: GPUTextureView, w: number, h: number, look: Look): void {
       painter.paint(target, w, h, picture(look, w, h));
@@ -235,7 +249,7 @@ export const makeScene = async (
 };
 
 const GAS_GONE = [moment('4564.6 Ma'), moment('4563.5 Ma')] as const;
-const STRUCK = [moment('4519 Ma + 15 hours'), moment('4519 Ma + 100 years')] as const;
+const STRUCK = [moment('4519 Ma + 14 hours'), moment('4519 Ma + 100 years')] as const;
 const passed = ([a, b]: readonly [Moment, Moment], when: Moment): number =>
   eased(0, 1, order(when, a) <= 0 ? 0 : order(when, b) >= 0 ? 1 : (when.day - a.day) / (b.day - a.day));
 
@@ -254,6 +268,20 @@ export const eyeAt = (frame: string, at: Vec3, across: number, turn: number, lif
   const back: Vec3 = [-Math.cos(b) * Math.cos(a), -Math.cos(b) * Math.sin(a), Math.sin(b)];
   const right: Vec3 = [Math.sin(a), -Math.cos(a), 0];
   return { in: frame, at, across, axes: [right, cross(back, right), back] };
+};
+
+/** The same eye, gone round what it looks at by so many degrees, and up. */
+export const goneRound = (eye: Eye, turn: number, lift: number): Eye => {
+  const [right, , back] = eye.axes;
+  const [c, s] = [Math.cos((turn * Math.PI) / 180), Math.sin((turn * Math.PI) / 180)];
+  const round = ([x, y, z]: Vec3): Vec3 => [c * x - s * y, s * x + c * y, z];
+  const [side, out] = [round(right), round(back)];
+  // it never goes over the top
+  const high = Math.asin(Math.min(1, Math.max(-1, out[2])));
+  const b = Math.min(1.5, Math.max(-1.5, high + (lift * Math.PI) / 180)) - high;
+  const up = cross(out, side);
+  const to = unit(mix3(times(out, Math.cos(b)), times(up, Math.sin(b)), 0.5));
+  return { ...eye, axes: [side, cross(to, side), to] };
 };
 
 /** Part of the way from one eye to another. Going closer, it keeps what it goes to in the same place of the picture. */

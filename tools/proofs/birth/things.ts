@@ -1,5 +1,6 @@
 /** The things of the birth of the Solar System, and how bright those are that glow. */
 import { type Frame, type Moment, moment, type Record, SECONDS, secondsBetween } from '@hkp/contract';
+import { eased, mix } from '@hkp/engine';
 import impact from '../../../content/assets/great-impact/asset.json';
 import blows from '../../../content/assets/moon-blows/asset.json';
 import worlds from '../../../content/assets/small-worlds/asset.json';
@@ -46,6 +47,13 @@ export const assets = (file: (folder: string, name: string) => Promise<ArrayBuff
 /** How bright a face so hot is, against white paper in the Sun. */
 const bright = (kelvin: number) => (46_239 * Math.expm1(26_560 / 5772)) / Math.expm1(26_560 / kelvin);
 
+/** What a form tells of a date while time stands still. */
+const plain = (form: Asset['form'], record: Record, radius: number) => {
+  const usual = Object.fromEntries(Object.entries(form.asks!).map(([n, a]) => [n, a.usual ?? 0]));
+  const the = { record, radius, numbers: { ...usual, ...record.numbers } };
+  return (when: Moment) => form.state!({ when, shutter: 0 } as never, the as never);
+};
+
 export const SHINES = {
   'great-impact': async ({ file, record }: Asset) => {
     // how much of the Earth has melted at each kept moment, and how hot that is
@@ -63,17 +71,23 @@ export const SHINES = {
         (i) => middles[k * 40 + i]! * (1 - f) + middles[(k + 1) * 40 + i]! * f,
       );
       const heat = 250 * 2 ** (6 * warm!);
-      return much! * bright(1150 + 1250 * (1 - Math.exp(-Math.max(heat - 2300, 0) / 3000)));
+      // as in the form, it cools to the heat of rock vapour in the last hours
+      const settled = eased(11.5, 15.1, hour);
+      const melted = 1150 + 1250 * (1 - Math.exp(-Math.max(heat - 2300, 0) / 3000));
+      return much! * bright(mix(melted, 2150, settled));
+    };
+  },
+  'moon-blows': async ({ form, record }: Asset) => {
+    const state = plain(form, record, 1.7374e6);
+    return (when: Moment) => {
+      const { fresh, bare } = state(when) as { fresh: number; bare: number };
+      return fresh * bright(2100) + bare * 0.05;
     };
   },
   'young-earth': async ({ form, record }: Asset) => {
-    const usual = Object.fromEntries(Object.entries(form.asks!).map(([n, a]) => [n, a.usual ?? 0]));
+    const state = plain(form, record, 6.371e6);
     return (when: Moment) => {
-      const the = { record, radius: 6.371e6, numbers: { ...usual, ...record.numbers } };
-      const { vapour, molten } = form.state!({ when, shutter: 0 } as never, the as never) as {
-        vapour: number;
-        molten: number;
-      };
+      const { vapour, molten } = state(when) as { vapour: number; molten: number };
       return vapour * bright(2150) + (1 - vapour) * molten * 0.05;
     };
   },

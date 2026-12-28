@@ -26,5 +26,8 @@ fn blow(m: u32) -> Spark {
 /// A world is far too small to be seen from here. So its light is that of a star which is as bright as the world is large.
 fn shining(at: vec3f, heavy: f32, light: vec3f) -> Spark {
   let radius = 4.26e-5 * pow(heavy, 1.0 / 3.0);
-  return Spark(at / state.au, radius / state.au, light * 3e6);
+  // from close by it is a ball, and that is drawn by what tells of the blow
+  let wide = now.across * state.au;
+  let far = eased(0.0, 1.0, state.clear) * eased(0.006, 0.02, wide) * pow(min(wide / 2.0, 1.0), 1.5);
+  return Spark(at / state.au, radius / state.au, light * 3e6 * far);
 }

@@ -37,7 +37,7 @@ fn surface(at: Point) -> Surface {
   s.rough = 1.0;
   s.glow = ember * (1.0 - hides) * rim * (1.0 - state.vapour);
   // at first it is wrapped in rock vapour, as hot as the filament of a lamp
-  s.glow += blackbody(2150.0 + 260.0 * (c - 0.5)) * rim * state.vapour;
+  s.glow += blackbody(2120.0 + 900.0 * (c - 0.5)) * rim * state.vapour;
   s.rule = vec2f((asin(clamp(p.z, -1.0, 1.0)) + 0.055 * (c - 0.5)) * eye.unit, 1e30);
   return s;
 }
