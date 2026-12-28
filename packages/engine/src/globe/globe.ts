@@ -12,8 +12,9 @@ import {
 import { Shelf } from '../draw/shelf.ts';
 import type { Structs } from '../draw/struct.ts';
 import { groundOf, type Stream, streamsOf, structsOf, TILES_FROM } from '../draw/words.ts';
+import { clamp } from '../maths.ts';
 import { EACH, MIDDLE, type Patch } from './patch.ts';
-import { cellsIn, type Found, grainOf, Lay, type Range } from './seen.ts';
+import { cellsIn, FIRST, type Found, grainOf, Lay, type Range } from './seen.ts';
 import { type Held, placeOf, type Tiles } from './tiles.ts';
 
 /** How many squares the net of a cell is wide, as in `ground.wgsl`. */
@@ -139,10 +140,11 @@ export const groundOnChip = async (making: Making, part: Ground): Promise<PartOn
       if (!found.length) return undefined;
       const first = cells.add(found.length);
       const dates = streams.map((_, i) => ({ at: at[i], tiles: tiles[i]! }));
-      for (const [i, f] of found.entries()) write(first + i, f, lay, (radii[0] / radii[1]) ** 2, dates);
+      for (const [i, f] of found.entries())
+        write(first + i, f, lay, (radii[0] / radii[1]) ** 2, dates, sight.shape);
       // cells are only ever small on the screen when they are the largest that there are
       const step = Math.min(...found.map((f) => f.step));
-      const small = Math.log2(step / grainOf(0, radii[0]));
+      const small = Math.log2(step / grainOf(FIRST, radii[0]));
       return { first, count: found.length, net: small < 1.5 ? 0 : small < 3.5 ? 1 : 2 };
     },
     send: () => {
@@ -230,8 +232,20 @@ const writer = (structs: Structs, cells: Shelf, looks: Shelf, streams: readonly 
     for (let b = 0; b < 4; b++) reals[o + l.middle + b] = held.middle[b] ?? 0;
   };
 
-  return (n: number, { patch, step }: Found, lay: Lay, round: number, dates: readonly Dated[]): void => {
+  return (
+    ...[n, { patch, step }, lay, round, dates, shape]: [
+      ...[number, Found, Lay, number, readonly Dated[]],
+      boolean | undefined,
+    ]
+  ): void => {
     const first = looks.add(streams.length * LOOKS);
+    const grain = grainOf(patch.cell.level, lay.lies.radius);
+    // the finest grain that is ever read here, by the same rule as `grain_of` in the shader. None finer is asked for
+    const reads = shape ? (Math.max(step, grain) * TILE_STEPS) / NET : step;
+    const finest = clamp(Math.ceil(Math.log2(reads / grain) - 0.5), 0, GRAINS - 1);
+    // the cell, and the three that hold it one inside the other
+    const overs = [patch];
+    for (let g = 1; g < GRAINS; g++) overs.push(overs[g - 1]!.over ?? overs[g - 1]!);
     let missed = false;
     for (const [i, { at, tiles }] of dates.entries())
       for (let date = 0; date < 2; date++) {
@@ -239,10 +253,10 @@ const writer = (structs: Structs, cells: Shelf, looks: Shelf, streams: readonly 
         const map = date && at?.maps[0] && !at.share ? undefined : at?.maps[date];
         const kind = map?.mean ? KINDS[map.mean] : 0;
         const before = tiles.missed;
-        let over = patch;
-        for (let g = 0; g < GRAINS; g++) {
-          look(first + i * LOOKS + date * GRAINS + g, map && tiles.best(map, over), patch, tiles, kind);
-          over = over.over ?? over;
+        let held: Held | undefined;
+        for (let g = GRAINS - 1; g >= 0; g--) {
+          if (map && g >= finest) held = tiles.best(map, overs[g]!);
+          look(first + i * LOOKS + date * GRAINS + g, held, patch, tiles, kind);
         }
         missed ||= tiles.missed > before;
       }
@@ -251,7 +265,6 @@ const writer = (structs: Structs, cells: Shelf, looks: Shelf, streams: readonly 
     const { reals, wholes } = cells;
     // both cubics lie at the very beginning, one after the other
     reals.set(patch.cubic, o);
-    const grain = grainOf(patch.cell.level, lay.lies.radius);
     for (let k = 0; k < 3; k++) {
       const v = patch.spots[MIDDLE * EACH + 3 + k]!;
       reals[o + c.middle + k] = v;

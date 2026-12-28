@@ -11,6 +11,13 @@ export interface Sight {
   /** The way it looks, and 1 over the distance of the eye from the middle of the room, or 0 if there is none. */
   readonly toward: Vec3;
   readonly near: number;
+  /**
+   * Ground that is seen at a slant can be coarser, because more of it lies under a pixel. This is the cosine from which on it
+   * does not get coarser any more.
+   */
+  readonly least: number;
+  /** Only the shape of things counts, as for their shade. What is finer than the net is then never asked for. */
+  readonly shape?: boolean;
 }
 
 /** How a globe lies in a room. */
@@ -29,7 +36,7 @@ export type Range = readonly [low: number, high: number];
 export const sightOf = (r: Room): Sight => ({
   x: [r.right[0] * r.wide, r.right[1] * r.wide, r.right[2] * r.wide, 0],
   y: [r.up[0] * r.high, r.up[1] * r.high, r.up[2] * r.high, 0],
-  ...{ toward: r.toward, near: r.near },
+  ...{ toward: r.toward, near: r.near, least: 0.05 },
 });
 
 type Row = readonly [number, number, number, number];
@@ -85,7 +92,9 @@ export interface Found {
   readonly off: number;
 }
 
-/** No cell is ever finer than this. On the Earth its numbers are 2 mm apart. */
+/** No cell is ever coarser than this, because a larger one cannot be told as a cubic: see `patch.ts`. */
+export const FIRST = 2;
+/** None is ever finer than this. On the Earth its numbers are 2 mm apart. */
 const LAST = 24;
 const [P, Q] = [new Float64Array(3), new Float64Array(3)];
 
@@ -106,7 +115,7 @@ export const cellsIn = (
   between: (patch: Patch) => Range | undefined = () => undefined,
 ): Found[] => {
   const { room, globe, flat, radius } = lay.lies;
-  const { x, y, toward, near } = sight;
+  const { x, y, toward, near, least: slant } = sight;
   const [from, to] = [Math.min(all[0], 0), Math.max(all[1], 0)];
   const metres = room.pose.by;
 
@@ -148,9 +157,10 @@ export const cellsIn = (
     const side = sideOf(level);
     // the closest spot of a cell can lie closer than any of the nine that are looked at
     const closer = near * side * radius * globe.by * 0.35;
-    let [left, right, foot, top, behind] = [Infinity, -Infinity, Infinity, -Infinity, 0];
+    LOW.fill(Infinity);
+    HIGH.fill(-Infinity);
     step = Infinity;
-    off = 0;
+    off = 1e3;
     for (let k = 0; k < 9; k++) {
       const s = k * EACH;
       // where it is at a height of 0, and how far a metre up moves it
@@ -179,42 +189,51 @@ export const cellsIn = (
       const facing = -(dx * vx + dy * vy + dz * vz) / (Math.hypot(dx, dy, dz) * Math.hypot(vx, vy, vz));
       const own = 1 + near * (px * toward[0] + py * toward[1] + pz * toward[2]) - closer;
       if (own < 1e-4) step = 0;
-      else if (facing > 0) step = Math.min(step, pixel * metres * own * Math.max(facing, 0.05) ** -0.75);
+      else if (facing > 0) step = Math.min(step, pixel * metres * own * Math.max(facing, slant) ** -0.75);
       for (let e = 0; e < 2; e++) {
         const h = e ? high : low;
         const [ax, ay, az] = [px + dx * h, py + dy * h, pz + dz * h];
         const w = 1 + near * (ax * toward[0] + ay * toward[1] + az * toward[2]);
-        if (w < 1e-3) {
-          behind++;
-          continue;
+        const cx = ax * x[0] + ay * x[1] + az * x[2] + x[3];
+        const cy = ax * y[0] + ay * y[1] + az * y[2] + y[3];
+        for (let side_ = 0; side_ < 5; side_++) {
+          // how far it lies within the left edge, the right one, the lower, the upper, and before the eye
+          const v =
+            side_ === 0 ? w + cx : side_ === 1 ? w - cx : side_ === 2 ? w + cy : side_ === 3 ? w - cy : w;
+          if (v < LOW[side_]!) LOW[side_] = v;
+          if (v > HIGH[side_]!) HIGH[side_] = v;
         }
-        const cx = (ax * x[0] + ay * x[1] + az * x[2] + x[3]) / w;
-        const cy = (ax * y[0] + ay * y[1] + az * y[2] + y[3]) / w;
-        if (cx < left) left = cx;
-        if (cx > right) right = cx;
-        if (cy < foot) foot = cy;
-        if (cy > top) top = cy;
-        if (k === MIDDLE) off += Math.hypot(cx, cy) / 2;
+        if (k === MIDDLE && w > 1e-3) off = Math.min(off, Math.hypot(cx, cy) / w);
       }
     }
     // all of it is turned away, and only its hills look over the horizon
-    if (step === Infinity) step = pixel * metres * 0.05 ** -0.75;
+    if (step === Infinity) step = pixel * metres * slant ** -0.75;
     if (level < 2) return true;
-    if (behind) return behind < 18;
-    // between two spots the ground bends out a little
-    const [a, b] = [(right - left) * side * 0.15, (top - foot) * side * 0.15];
-    return right + a >= -1 && left - a <= 1 && top + b >= -1 && foot - b <= 1;
+    // all of it lies beyond one of the edges. Between two spots the ground bends out a little
+    for (let k = 0; k < 5; k++) if (HIGH[k]! + (HIGH[k]! - LOW[k]!) * side * 0.15 < 0) return false;
+    return true;
   };
 
   const out: Found[] = [];
-  const down = (patch: Patch, range: Range): void => {
-    const own = between(patch) ?? range;
-    if (!shows(patch, own)) return;
-    const { level } = patch.cell;
-    // `grain_of` in the shader rounds in the same way
-    if (level >= LAST || grainOf(level, radius) <= step * Math.SQRT2) out.push({ patch, step, off });
-    else for (const kid of patch.kids) down(kid, own);
-  };
-  for (const patch of tops) down(patch, all);
+  // level by level, so that if there are too many, all of them are a little too coarse
+  let next: (readonly [Patch, Range])[] = tops.map((patch) => [patch, all]);
+  while (next.length) {
+    const enough = out.length + next.length > MOST;
+    const kids: (readonly [Patch, Range])[] = [];
+    for (const [patch, range] of next) {
+      const own = between(patch) ?? range;
+      if (!shows(patch, own)) continue;
+      const { level } = patch.cell;
+      // `grain_of` in the shader rounds in the same way
+      const fine = level >= FIRST && (enough || grainOf(level, radius) <= step * Math.SQRT2);
+      if (fine || level >= LAST) out.push({ patch, step, off });
+      else for (const kid of patch.kids) kids.push([kid, own]);
+    }
+    next = kids;
+  }
   return out.sort((a, b) => a.off - b.off);
 };
+/** How far a cell lies within each edge of the picture: the least and the most of it. */
+const [LOW, HIGH] = [new Float64Array(5), new Float64Array(5)];
+/** There are never more cells than about so many. A picture as large as a screen with 4K takes some three hundred. */
+const MOST = 1024;

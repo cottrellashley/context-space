@@ -12,6 +12,21 @@ import {
   between as yearsBetween,
 } from '@hkp/contract';
 
+let sets = 0;
+/** The directions of all numbers of a tile. */
+const spots = new Map<string, readonly Vec3[]>();
+const spotsOf = (cell: Cell): readonly Vec3[] => {
+  const name = cellName(cell);
+  let all = spots.get(name);
+  if (!all) {
+    all = Array.from({ length: TILE_WIDE * TILE_WIDE }, (_, m) =>
+      upIn(cell, ((m % TILE_WIDE) - 1) / 256, (Math.floor(m / TILE_WIDE) - 1) / 256),
+    );
+    spots.set(name, all);
+  }
+  return all;
+};
+
 /** What a map says at a spot: a number for each band, or not a number where nobody measured. */
 export type Says = (up: Vec3) => readonly number[];
 export interface MadeUpMap {
@@ -29,10 +44,11 @@ export interface MadeUpMap {
  * from them can be held against the truth. `asked` keeps the names of all tiles that were fetched.
  */
 export const madeUpMaps = (globe: string, all: readonly MadeUpMap[]): Maps & { readonly asked: string[] } => {
+  const set = sets++;
   const asked: string[] = [];
   const sources = new Map<string, MapSource>();
   const sourceOf = ({ of, dates, step, mean, finest }: MadeUpMap, k: number): MapSource => {
-    const id = `${of} ${k}`;
+    const id = `${of} ${k} of ${set}`;
     let source = sources.get(id);
     if (!source) {
       const says = dates[k]![1];
@@ -48,9 +64,7 @@ export const madeUpMaps = (globe: string, all: readonly MadeUpMap[]): Maps & { r
             ...{ cell: own, range: [-20_000, 20_000] },
             load: async () => {
               asked.push(`${id} ${cellName(own)}`);
-              const spots = Array.from({ length: TILE_WIDE * TILE_WIDE }, (_, m) =>
-                says(upIn(own, ((m % TILE_WIDE) - 1) / 256, (Math.floor(m / TILE_WIDE) - 1) / 256)),
-              );
+              const spots = spotsOf(own).map(says);
               const middle = spots[0]!.map((_, b) =>
                 Math.round((spots.find((s) => s[b]! > -1e9)?.[b] ?? 0) / step),
               );
@@ -72,9 +86,14 @@ export const madeUpMaps = (globe: string, all: readonly MadeUpMap[]): Maps & { r
     asked,
     at: (on, of, when) => {
       const map = on === globe ? all.find((m) => m.of === of) : undefined;
-      const k = map ? map.dates.findLastIndex(([w]) => order(w, when) <= 0) : -1;
-      if (!map || k < 0) return undefined;
-      const [from, to] = [map.dates[k]![0], map.dates[k + 1]?.[0]];
+      if (!map) return undefined;
+      const k = map.dates.findLastIndex(([w]) => order(w, when) <= 0);
+      const to = map.dates[k + 1]?.[0];
+      if (k < 0) {
+        const left = yearsBetween(when, to!);
+        return { maps: [undefined, sourceOf(map, 0)], share: 0, passed: 0, left, from: when, to: to! };
+      }
+      const from = map.dates[k]![0];
       const passed = yearsBetween(from, when);
       if (!to || passed === 0)
         return { maps: [sourceOf(map, k)], share: 0, passed, left: 0, from, to: to ?? from };

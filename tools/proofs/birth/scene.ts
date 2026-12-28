@@ -41,8 +41,10 @@ import {
   type Pose,
   type Room,
   roomOf,
+  type Shaded,
   STAR,
   STRAIGHT,
+  seenOn,
   starlight,
   starOf,
   starState,
@@ -220,6 +222,12 @@ export const makeScene = async (
       things.push({ brush: star, state: { red, green, blue } as never, pose: () => pose });
     }
 
+    // ground throws its shade on itself, and that has to be fine. Its highest hills stand out by a hundredth
+    const ground = things.find((t) => t.globe)?.pose(room);
+    const shaded: Shaded = ground
+      ? { spots: seenOn(room, ground.at, ground.by, 0.01 * ground.by), on: ground.at }
+      : { half: [1, 1], low: -1, high: 1 };
+
     return {
       ...{ room, now, things },
       light: {
@@ -230,7 +238,7 @@ export const makeScene = async (
           lamp: { at: sun, radius: its.radius / across, light: starlight(its, across) },
         }),
       },
-      ...{ shaded: { half: [1, 1], low: -1, high: 1 }, hollow: 0 },
+      ...{ shaded, hollow: 0 },
     };
   };
   return {
