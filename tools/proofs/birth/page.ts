@@ -74,7 +74,7 @@ const start = async () => {
     if (!answer.ok) throw new Error(`${name} did not come: ${answer.status}.`);
     return answer.arrayBuffer();
   };
-  const fields = Fields.open(new URL('../moon-maps', location.href).href);
+  const fields = await Fields.open(new URL('../moon-maps', location.href).href);
   const scene = await makeScene(device, format, assets(file), FRAMES, fields, SHINES);
   let fault = '';
   for (const c of scene.coming) c.catch((e: Error) => (fault = e.message));

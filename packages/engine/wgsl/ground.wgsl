@@ -136,7 +136,7 @@ struct OnGround {
   @location(4) @interpolate(flat) cell: u32,
 }
 
-/// A corner of the net, lifted to its height, or to so many metres below it.
+/// A corner of the net, lifted to its height, or put lower by so many of the steps between two corners.
 fn corner_at(i: u32, cell: u32, below: f32) -> OnGround {
   begin();
   cell_ = cell;
@@ -147,7 +147,7 @@ fn corner_at(i: u32, cell: u32, below: f32) -> OnGround {
   let l = lies_at(o.spot);
   by_ = l.by;
   let step = step_at(ground_in_room(l, 0.0), l.up) * 256.0 / f32(NET);
-  var high = height(spot_of(o.spot, l.ball, l.up, step)) - below;
+  var high = height(spot_of(o.spot, l.ball, l.up, step)) - below * step;
   if (any(ij != on)) { high -= patches[cell_].fold; }
   o.ball = l.ball;
   o.at = ground_in_room(l, high);
@@ -162,10 +162,11 @@ fn corner_at(i: u32, cell: u32, below: f32) -> OnGround {
   return o;
 }
 /// The same ground, as the lamp sees it. Its net has other corners there, so between them it can lie a little higher than on
-/// the picture. It is put a pixel lower, so that no ground is ever in the shade of itself.
+/// the picture. It is put a pixel lower, so that no ground is ever in the shade of itself. Where the ground is seen at a slant
+/// its corners lie farther apart on the picture, and there it is put lower still.
+const BELOW = 0.5;
 @vertex fn ground_shade(@builtin(vertex_index) i: u32, @builtin(instance_index) cell: u32) -> @builtin(position) vec4f {
-  let below = 2.0 / (room.high * room.size.y) * room.metres;
-  let at = room.shade[SHADE] * vec4f(corner_at(i, cell, below).at, 1.0);
+  let at = room.shade[SHADE] * vec4f(corner_at(i, cell, BELOW).at, 1.0);
   return vec4f(at.xy, clamp(at.z, 0.0, 1.0), 1.0);
 }
 

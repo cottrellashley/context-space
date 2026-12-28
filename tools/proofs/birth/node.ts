@@ -19,13 +19,18 @@ export const drawer = async (w: number, h: number) => {
     const b = await readFile(new URL(`../../../content/assets/${folder}/${name}`, import.meta.url));
     return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
   };
-  const scene = await makeScene(device, 'rgba8unorm', assets(file), FRAMES, fieldsIn(BLOCK), SHINES);
+  const scene = await makeScene(device, 'rgba8unorm', assets(file), FRAMES, await fieldsIn(BLOCK), SHINES);
   await Promise.all(scene.coming);
   const usage = GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC;
   const page = device.createTexture({ size: [w, h], format: 'rgba8unorm', usage });
   const row = Math.ceil((w * 4) / 256) * 256;
   const draw = async (look: Look) => {
-    scene.draw(page.createView(), w, h, look);
+    // the first time round it asks for the tiles of the maps, and it is drawn again until all of them are there
+    do {
+      scene.draw(page.createView(), w, h, look);
+      await device.queue.onSubmittedWorkDone();
+      await new Promise((go) => setTimeout(go, scene.painter.tray.atlas.coming ? 30 : 0));
+    } while (scene.painter.tray.atlas.coming);
     const back = device.createBuffer({
       size: row * h,
       usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ,

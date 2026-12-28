@@ -18,7 +18,7 @@ import {
   type Track,
   type Vec3,
 } from '@hkp/contract';
-import type { Fields } from '@hkp/data';
+import { type Fields, mapsFrom } from '@hkp/data';
 import {
   type Axes,
   Brush,
@@ -50,7 +50,6 @@ import {
   turnedBack,
   unit,
 } from '@hkp/engine';
-import { mapsOf, onBall } from '../pens/globe.ts';
 
 const AU = metres('1 au');
 
@@ -90,6 +89,8 @@ interface Kept {
   readonly brush: Brush;
   readonly state: (now: Now) => ReturnType<Brush['state']>;
   readonly shines: Shines;
+  /** The globe whose ground it draws, if it does. */
+  readonly globe: { readonly id: string; readonly radii: readonly [number, number] } | undefined;
 }
 
 const spanOf = (record: Known) => record.regions[0]!.region.time.map((t) => moment(t!)) as [Moment, Moment];
@@ -99,26 +100,23 @@ export const makeScene = async (
   format: GPUTextureFormat,
   all: readonly Asset[],
   frames: readonly Frame[],
-  fields: Promise<Fields>,
+  fields: Fields,
   shines: { readonly [kind: string]: (asset: Asset) => Promise<Shines> },
 ) => {
-  const painter = await Painter.make(device, format);
+  const painter = await Painter.make(device, format, { maps: mapsFrom(fields) });
   const where = new Frames(frames);
   const make = async (asset: Asset, n: number): Promise<Kept> => {
     const { record, form, file } = asset;
     const { region } = record.regions[0]!;
-    const globe = where.get(region.in).radii;
-    // the ground of a globe is a ball of its own until the engine draws it
-    const own = form.parts.some((p) => p.draw === 'ground')
-      ? onBall(form, await mapsOf(await fields, region.in), 360)
-      : form;
+    const radii = where.get(region.in).radii;
+    const ground = form.parts.some((p) => p.draw === 'ground');
     const usual = Object.fromEntries(Object.entries(form.asks ?? {}).map(([n, a]) => [n, a.usual ?? 0]));
     const told = Object.entries(record.numbers ?? {}).map(
       ([n, t]) => [n, reader(t as Track | Keys)] as const,
     );
-    const radius = globe?.[0] ?? metres((region.place as { radius: string }).radius);
+    const radius = radii?.[0] ?? metres((region.place as { radius: string }).radius);
     const [from, to] = spanOf(record);
-    const brush = await Brush.make(painter.tray, own, file, record.files);
+    const brush = await Brush.make(painter.tray, form, file, record.files);
     return {
       ...{ n, in: region.in, radius, from, to, brush },
       scale: region.scale!.map((s) => metres(s as string)) as unknown as readonly [number, number],
@@ -128,6 +126,7 @@ export const makeScene = async (
           ...Object.fromEntries(told.map(([n, r]) => [n, r(now.when)])),
         }),
       shines: (await shines[record.kind]?.(asset)) ?? (() => 0),
+      globe: ground && radii ? { id: region.in, radii: [radii[0]!, radii.at(-1)!] } : undefined,
     };
   };
   // each is drawn as soon as it has come
@@ -209,7 +208,8 @@ export const makeScene = async (
       if (across < k.scale[0] || across > k.scale[1]) continue;
       const lying = inRoom(lies(k.in, eye.in, when, quick, k.in === 'earth' ? month(when) : 1));
       const pose = { ...lying, by: lying.by * k.radius };
-      things.push({ brush: k.brush, state: k.state(now), pose: () => pose });
+      const globe = k.globe && { globe: { ...k.globe, when } };
+      things.push({ brush: k.brush, state: k.state(now), pose: () => pose, ...globe });
       // what fills the view makes the eye close, and what is a dot in it does not
       bright += k.shines(when) * Math.min(1, (pose.by * 2.6) ** 2);
     }
@@ -230,7 +230,7 @@ export const makeScene = async (
           lamp: { at: sun, radius: its.radius / across, light: starlight(its, across) },
         }),
       },
-      ...{ shaded: { half: [1, 1], low: -1, high: 1 }, hollow: 0.006 },
+      ...{ shaded: { half: [1, 1], low: -1, high: 1 }, hollow: 0 },
     };
   };
   return {
