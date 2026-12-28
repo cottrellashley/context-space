@@ -137,6 +137,36 @@ def moon():
     }
 
 
+def moon_through_time():
+    """How far off the Moon was, from what has been measured and what has been worked out, and so how long it took for a round."""
+    today = moon()
+    a, days, e = float(today["half"].split()[0]) * 1000, today["days"], today["eccentricity"]
+    earth = 6371e3
+    # where the great impact leaves the lump that becomes the Moon, 14 hours after the two worlds touched: how far off, and
+    # how far round, both from middles.bin of great-impact. Its plane is that of the impact
+    left, round_ = 3.565 * earth, 107.0
+    struck, when = 2000 - 4519000000, "4519 Ma + 14 hours"
+    p = struck - 1
+    day = 365 * p + p // 4 - p // 100 + p // 400 - 730119 - 0.5 + 14 / 24
+    nearest = today["node"] + today["nearest"] + (today["drift"]["node"] + today["drift"]["nearest"]) * day / CENTURY
+    true = math.radians((round_ - nearest) % 360)
+    x = 2 * math.atan2(math.sqrt(1 - e) * math.sin(true / 2), math.sqrt(1 + e) * math.cos(true / 2))
+    first = left / (1 - e * math.cos(x)) / earth
+    today["start"] = [[when, round(math.degrees(x - e * math.sin(x)) % 360, 4)], ["2000-01-01 12:00", today["start"]]]
+
+    # At first the tides moved it out as the 2/13th power of time (Murray and Dermott, Solar System Dynamics, section 4.9), to
+    # 19 radii of the Earth, where its rocks melted once more
+    grew = lambda years: (first**6.5 + 19**6.5 * years / 169e6) ** (2 / 13)
+    far = [[when, first]]
+    far += [[f"4519 Ma + {n} years", grew(n)] for n in (300, 3000, 30000, 300000, 3000000, 20000000, 70000000)]
+    far += [["4350 Ma", 19], ["3200 Ma", 46.45], ["2460 Ma", 50.24], ["1400 Ma", 53.27], ["620 Ma", 58.22], ["270 Ma", 58.95]]
+    keys = [[when, round(r * earth)] for when, r in far] + [["0 Ma", a]]
+    today["half"] = {"keys": keys, "between": "ratio"}
+    today["days"] = {"keys": [[when, float(f"{days * (r / a) ** 1.5:.12g}")] for when, r in keys], "between": "ratio"}
+    today["inclination"] = {"keys": [["4519 Ma", 0], ["4350 Ma", today["inclination"]]]}
+    return today
+
+
 def growth():
     """How large the universe was compared with today, by time since the Bang."""
     h0, matter, vacuum = 67.66, 0.3111, 0.6889
@@ -285,10 +315,15 @@ def frames():
         "kind": "globe",
         "radii": [a * 1000, b * 1000],
         "across": "70000 km",
-        "time": ["4500 Ma", None],
-        "move": moon(),
-        "turn": spin("moon"),
-        "sources": [{"source": "meeus-1998", "where": "chapter 47"}, ARCHINAL],
+        "time": ["4519 Ma + 14 hours", None],
+        "move": moon_through_time(),
+        "turn": {"kind": "locked", "north": spin("moon")["north"]},
+        "sources": [
+            {"source": "meeus-1998", "where": "chapter 47"},
+            ARCHINAL,
+            {"source": "nimmo-2024", "where": "how far off it was 4.35 billion years ago"},
+            {"source": "farhat-2022", "where": "tables 2 and 3, how far off it was at five later dates"},
+        ],
     }
     return {k: {"id": k, **v} for k, v in out.items()}
 
@@ -329,7 +364,7 @@ def check(all_frames):
                 off = math.degrees(math.acos(min(1, true @ ours / np.linalg.norm(true) / np.linalg.norm(ours))))
                 worst[name] = max(worst.get(name, 0), off)
             true = EQUATOR_TO_ECLIPTIC @ (get_body_barycentric("moon", t).xyz.to_value("m") - earth)
-            ours = place(all_frames["moon"]["move"], days)
+            ours = place(moon(), days)
             off = math.degrees(math.acos(min(1, true @ ours / np.linalg.norm(true) / np.linalg.norm(ours))))
             worst["moon"] = max(worst.get("moon", 0), off)
     for name, off in worst.items():

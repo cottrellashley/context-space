@@ -1,0 +1,37 @@
+{
+  "id": "assets/young-earth",
+  "kind": "young-earth",
+  "name": "The young Earth",
+  "regions": [
+    {
+      "role": "at",
+      "region": {
+        "in": "earth",
+        "place": { "at": [0, 0, 0], "radius": "6371 km" },
+        "scale": ["300 km", "3e6 km"],
+        "time": ["4519 Ma + 15 hours", "3050 Ma"]
+      }
+    }
+  ],
+  "about": "After the great impact the Earth was wrapped in rock vapour. Then its face was molten rock under steam. In a few million years it had a sea.",
+  "sure": "guess",
+  "sources": [
+    { "source": "zahnle-2007", "where": "how long the rock vapour, the molten face and the hot sea lasted, in the abstract and figure 5" },
+    { "source": "nimmo-2024", "where": "when the great impact fell" }
+  ],
+  "numbers": { "vapour": 1000, "molten": 2000000, "cooled": 30000000 },
+  "body": {
+    "struck": "4519 Ma",
+    "disputes": [
+      {
+        "about": "How long the sea stayed hot",
+        "shown": { "says": "about 30 million years, between the two that the source gives", "source": "zahnle-2007" },
+        "others": [
+          { "says": "10 to 20 million years, if the seabed sank quickly and took the carbon dioxide with it", "source": "zahnle-2007" },
+          { "says": "about 100 million years, if it sank slowly", "source": "zahnle-2007" }
+        ]
+      }
+    ],
+    "chosen": ["Where the clouds and the islands were, and how much land there was: nobody knows", "How long the day was: about five hours, as the great impact leaves it. It is kept at that, though the Moon made it longer"]
+  }
+}

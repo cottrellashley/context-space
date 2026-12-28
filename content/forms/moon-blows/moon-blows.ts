@@ -36,11 +36,13 @@ export default form({
     relief: 'f32',
     /** How much of the face is still molten, 1 to 0. */
     heat: 'f32',
+    /** When a crust had closed over it, in million years ago. */
+    hard: 'f32',
   },
   state: ({ when }, { numbers }) => {
     const age = secondsBetween(when, TODAY) / SECONDS / 1e6;
     const heat = Math.min(1, Math.max(0, (age - numbers.hard!) / 100));
-    return { age, relief: numbers.relief!, heat: heat * heat * (3 - 2 * heat) };
+    return { age, relief: numbers.relief!, heat: heat * heat * (3 - 2 * heat), hard: numbers.hard! };
   },
   lists: {
     blows: { from: 'blows', of: 'vec4u', count: BLOWS },

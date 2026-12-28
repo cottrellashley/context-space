@@ -2,7 +2,7 @@ import type { LengthText } from './length.ts';
 import type { MomentText } from './moment.ts';
 import type { Point, Quat, Vec3 } from './place.ts';
 import type { SourceRef } from './record.ts';
-import type { Track } from './track.ts';
+import type { Keys, Track } from './track.ts';
 
 /**
  * A place that other places are told in: the universe, the Milky Way, the Solar System, the Earth, a plate of its
@@ -45,17 +45,20 @@ export type Move =
 /** A round about the middle of the frame outside, as Kepler has it. Angles are in degrees. */
 export interface Orbit {
   readonly kind: 'orbit';
-  /** Half the long axis. */
-  readonly half: LengthText;
+  /** Half the long axis. Where it changed through time, keys in metres. */
+  readonly half: LengthText | Keys;
   readonly eccentricity: number;
-  readonly inclination: number;
+  readonly inclination: Track;
   readonly node: number;
   /** From the node to the nearest point. */
   readonly nearest: number;
-  /** How far round it was, evenly counted from the nearest point, at noon on 1 January 2000. */
-  readonly start: number;
+  /**
+   * How far round it was, evenly counted from the nearest point, at noon on 1 January 2000. Where it is known at other moments
+   * too, give each of them, in order. The rounds between two are then whole rounds and what is left over.
+   */
+  readonly start: number | readonly (readonly [MomentText, number])[];
   /** Days for one round. */
-  readonly days: number;
+  readonly days: Track;
   /** How far the node and the nearest point go on in a hundred years, in degrees. */
   readonly drift?: { readonly node: number; readonly nearest: number };
 }
@@ -77,6 +80,11 @@ export type Turn =
        */
       readonly sway?: number;
     }
+  /**
+   * Shows the same face to the middle of the frame round it, as the Moon does. Longitude 0 looks there on average: it turns evenly,
+   * and its way round is not quite even.
+   */
+  | { readonly kind: 'locked'; readonly north: Vec3 }
   | { readonly kind: 'keys'; readonly keys: readonly (readonly [MomentText, Quat])[] };
 
 /** A star, as the light of everything in a frame. */

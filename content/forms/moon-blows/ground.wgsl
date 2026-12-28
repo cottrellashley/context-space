@@ -13,7 +13,9 @@ fn ground(at: Ground) -> Surface {
   let round_ = asin(clamp(at.up.z, -1.0, 1.0));
   s.rule = vec2f(round_ * KM * 1000.0 + 5.0 * at.height, 1e30);
   // molten rock is dark where it has cooled a little, and brighter where it still turns over
-  let glow = max(molten(ago), open_at(at.up)) * (0.80 + 0.30 * noise(at.up * 13.0));
+  // the crust itself is as old as the day on which it closed, and that was no blow
+  let struck = select(0.0, molten(ago), state.age + ago < state.hard - 1.0);
+  let glow = max(struck, open_at(at.up)) * (0.80 + 0.30 * noise(at.up * 13.0));
   if (glow > 0.004) {
     s.colour *= 1.0 - 0.95 * eased(0.0, 0.30, glow);
     s.glow = embers(glow) * 0.6 * glow * sqrt(glow) * (0.35 + 0.65 * clamp(dot(at.up, to_eye(at.up)), 0.0, 1.0));
