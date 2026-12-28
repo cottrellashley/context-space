@@ -27,8 +27,8 @@ const start = async (): Promise<void> => {
   context.configure({ device, format, usage: RENDER_ATTACHMENT | COPY_DST });
   const grain = Number.parseFloat(finest as string) / 100;
   const [live, keeping] = await Promise.all([
-    Painter.make(device, format, grain),
-    Painter.make(device, format, grain),
+    Painter.make(device, format, { finest: grain }),
+    Painter.make(device, format, { finest: grain }),
   ]);
   const open = async (near: 'whole' | 'sides') => {
     let loaded = 0;

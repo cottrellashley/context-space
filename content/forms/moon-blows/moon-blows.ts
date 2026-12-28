@@ -60,6 +60,10 @@ export default form({
       ...{ fresh: left(years, 0.002, 1), bare: left(years, numbers.bare! / 10, numbers.bare! * 5) },
     };
   },
+  maps: {
+    rise: { of: 'height', usual: 0, since: 'since' },
+    lava: { of: 'lava', usual: 0, since: 'since' },
+  },
   lists: {
     blows: { from: 'blows', of: 'vec4u', count: BLOWS },
     rims: { from: 'rims', of: 'vec2u', count: RIMS },

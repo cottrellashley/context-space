@@ -1,14 +1,16 @@
-import type { Moment, Now, Vec3 } from '@hkp/contract';
+import type { Maps, Moment, Now, Vec3 } from '@hkp/contract';
 import { Gas, MOST } from '../gas/gas.ts';
+import { Atlas } from '../globe/atlas.ts';
+import { type Sight, sightOf } from '../globe/seen.ts';
 import { into, less, long, type Pose, unit } from '../maths.ts';
 import { DOTS, SPARE } from '../page/page.ts';
 import { type Keeps, type Left, NOTHING_LEFT, Plates, type Shown } from '../page/plates.ts';
 import { clipOf, type Room } from '../where/room.ts';
 import type { Pace } from './budget.ts';
 import { chanceOnChip, paperAt } from './chance.ts';
-import type { Drawn } from './drawn.ts';
+import type { Drawn, Still } from './drawn.ts';
 import { Glow } from './glow.ts';
-import { compiled, DEPTH, type For, LAYERS, type Ready, SHADES, type Tray } from './part.ts';
+import { compiled, DEPTH, type For, type InView, LAYERS, type Ready, SHADES, type Tray } from './part.ts';
 import { PAGE } from './pens.ts';
 import { Row } from './row.ts';
 import { Timer } from './timer.ts';
@@ -42,14 +44,17 @@ export interface Picture {
   readonly shown?: Shown | undefined;
   /**
    * What the picture of the shade has to hold: half its width and depth on the ground, and how low and how high things
-   * stand there, in the room.
+   * stand there, in the room. Without it nothing throws a shadow, and nothing takes the sky from anything.
    */
-  readonly shaded: { readonly half: readonly [number, number]; readonly low: number; readonly high: number };
-  /** How far away the walls and roofs are that take the sky from a spot, in the room. */
+  readonly shaded?:
+    | { readonly half: readonly [number, number]; readonly low: number; readonly high: number }
+    | undefined;
+  /** How far away the walls and roofs are that take the sky from a spot, in the room. 0 where there is no sky. */
   readonly hollow: number;
 }
 
 const PACE: Pace = { most: 4, next: 1 };
+const NO_MAPS: Maps = { at: () => undefined };
 /** How many dots the pictures of the shade are wide. */
 const SHADE = 2048;
 
@@ -119,7 +124,12 @@ export class Painter {
     });
   }
 
-  static async make(device: GPUDevice, format: GPUTextureFormat, finest = 0): Promise<Painter> {
+  /** `finest` is how many metres the finest dot is wide, and `maps` is where measured maps come from. */
+  static async make(
+    device: GPUDevice,
+    format: GPUTextureFormat,
+    { finest = 0, maps = NO_MAPS }: { readonly finest?: number; readonly maps?: Maps } = {},
+  ): Promise<Painter> {
     const { VERTEX, FRAGMENT, COMPUTE } = GPUShaderStage;
     const all = VERTEX | FRAGMENT | COMPUTE;
     const room = device.createBindGroupLayout({
@@ -139,7 +149,7 @@ export class Painter {
     const solids = device.createBindGroupLayout({
       entries: [{ binding: 0, visibility: FRAGMENT, texture: { sampleType: 'depth' } }],
     });
-    const tray: Tray = { device, finest, room, thing, seen, solids };
+    const tray: Tray = { device, finest, room, thing, atlas: new Atlas(device, maps), seen, solids };
     const layout = device.createBindGroupLayout({
       entries: [
         { binding: 0, visibility: FRAGMENT, texture: { sampleType: 'float' } },
@@ -229,46 +239,59 @@ export class Painter {
     this.#resize(width, height);
     this.#rooms.clear();
     this.#things.clear();
-    const { room, shown } = picture;
+    const { room, shown, light, shaded } = picture;
     // plates hold the ground as a page. While it is still a ball, or if none are kept, all of it is drawn anew
     const plates = room.flat === 1 && shown ? this.#plates : undefined;
     const plan = plates?.plan(room, [width, height], shown!, pace);
     const [still, later = []] = [shown?.ground.things ?? [], shown?.next?.ground.things];
+    const make = (plan?.make ?? []).map((laying) => ({ laying, on: laying.ground.on(laying.place).things }));
+    const brushes = new Set(
+      [picture.things, still, later, ...make.map((m) => m.on)].flat().map((t) => t.brush),
+    );
+    this.tray.atlas.begin();
+    for (const b of brushes) b.begin?.();
 
     const size = [width, height] as const;
-    const view = this.#writeRoom(picture, room, size);
-    const write = (things: readonly Drawn[], from: number) =>
-      things.map((t, i) => [t, this.#writeThing(picture, room, height, t, from + i)] as const);
+    const suns: Shades = {
+      ...(shaded && { lamp: shadeOf(light.sun, shaded) }),
+      ...(shaded && picture.hollow > 0 && { above: shadeOf([0, 0, 1], shaded) }),
+    };
+    const view = this.#writeRoom(picture, room, size, suns);
+    const sees: Sees = {
+      screen: [sightOf(room), pixelOf(room, height)],
+      ...(suns.lamp && { lamp: [suns.lamp.sight, suns.lamp.dot] }),
+      ...(suns.above && { above: [suns.above.sight, suns.above.dot] }),
+    };
+    const write = (things: readonly Drawn[], from: number, by = sees) =>
+      things.map((t, i) => this.#writeThing(picture, room, height, t, from + i, by));
     const lively = write(picture.things, 1);
-    const standing = write(still, FIRST);
-    const layings = (plan?.make ?? []).map((laying) => {
+    // what lies on plates is not drawn on the screen, but it still throws its shadow
+    const standing = write(still, FIRST, plates ? { ...sees, screen: undefined } : sees);
+    // for the shade of the next date
+    const coming = shown?.next ? write(later, FIRST, { ...sees, screen: undefined }) : [];
+    const layings = make.map(({ laying, on }) => {
       const { ground, place, aside } = laying;
-      const { things } = ground.on(place);
-      const high = things.reduce((sum, t) => sum + (t.at[2] ?? 0), 0) / Math.max(things.length, 1);
+      const high = on.reduce((sum, t) => sum + (t.at[2] ?? 0), 0) / Math.max(on.length, 1);
       const at = plates!.page.room(room.in, place, high);
       const dots = [DOTS + 2 * SPARE, plates!.page.rows + 2 * SPARE] as const;
+      const by: Sees = { plate: [sightOf(at), pixelOf(at, dots[1])] };
+      const number = (t: Still) => FIRST + ground.things.indexOf(t);
       return {
         laying,
-        room: this.#writeRoom(picture, at, dots, aside),
-        things: things.map(
-          (t) =>
-            [
-              t,
-              this.#writeThing(picture, at, dots[1], t, FIRST + ground.things.indexOf(t), turnOf(t.name)),
-            ] as const,
-        ),
+        room: this.#writeRoom(picture, at, dots, suns, aside),
+        things: on.map((t) => this.#writeThing(picture, at, dots[1], t, number(t), by, turnOf(t.name))),
       };
     });
-    // for the shade of the next date
-    const coming = shown?.next ? write(later, FIRST) : [];
     const [rooms, all] = [this.#rooms.send(), this.#things.send()];
+    for (const b of brushes) b.send?.();
+    this.tray.atlas.fetch();
 
     const encoder = this.#device.createCommandEncoder();
-    const lay = (pass: GPURenderPassEncoder, at: number, list: Written, to: For) => {
+    const lay = (pass: GPURenderPassEncoder, at: number, list: readonly Written[], to: For) => {
       pass.setBindGroup(0, rooms, [at]);
-      for (const [t, offset] of list) {
+      for (const { thing, at: offset, seen } of list) {
         pass.setBindGroup(1, all, [offset]);
-        t.brush.draw(pass, to);
+        thing.brush.draw(pass, to, seen[to]);
       }
     };
     const ready = (t: Drawn, offset: number): Ready => ({
@@ -278,9 +301,10 @@ export class Painter {
         pass.setBindGroup(1, all, [offset]);
       },
     });
-    for (const [t, offset] of lively) t.brush.work?.(ready(t, offset));
+    for (const { thing: t, at } of lively) t.brush.work?.(ready(t, at));
     for (const [date, there] of (shown?.next ? [standing, coming] : [standing]).entries())
-      for (const [i, to] of (['lamp', 'above'] as const).entries()) {
+      for (const [i, to] of SUNS.entries()) {
+        if (!suns[to]) continue;
         const own = { dimension: '2d', baseArrayLayer: date * 2 + i, arrayLayerCount: 1 } as const;
         const pass = encoder.beginRenderPass({
           ...this.timer.pass(i ? 'the sky from above' : 'shadows'),
@@ -319,15 +343,15 @@ export class Painter {
     lay(laying, view, plates ? lively : [...lively, ...standing], 'screen');
     laying.end();
     // what shines on a dark page throws light on it, and a pen draws over the page before it is shown
-    const over = lively.filter(([t]) => t.brush.over);
+    const over = lively.filter(({ thing }) => thing.brush.over);
     // of more clouds than can be joined, the ones that fill the most of the picture are seen
     const gas = lively
-      .filter(([t]) => t.brush.gas)
-      .map((t) => [t, t[0].pose(room)] as const)
+      .filter(({ thing }) => thing.brush.gas)
+      .map((w) => [w, w.thing.pose(room)] as const)
       .toSorted(([, a], [, b]) => b.by / farOf(room, b.at) - a.by / farOf(room, a.at))
       .slice(0, MOST)
-      .map(([t]) => t);
-    const glows = picture.light.night > 0 && [...lively, ...standing].some(([t]) => t.brush.glows);
+      .map(([w]) => w);
+    const glows = light.night > 0 && [...lively, ...standing].some(({ thing }) => thing.brush.glows);
     const page = over.length || gas.length || glows ? this.#glow.page(width, height) : undefined;
     const last = encoder.beginRenderPass({
       ...this.timer.pass('light and ink'),
@@ -343,13 +367,13 @@ export class Painter {
         ...{ encoder, timer: this.timer },
         room: (pass: GPURenderPassEncoder) => pass.setBindGroup(0, rooms, [view]),
       };
-      const looks = gas.map(([t, offset]) => (pass: GPURenderPassEncoder) => {
-        pass.setBindGroup(1, all, [offset]);
+      const looks = gas.map(({ thing: t, at }) => (pass: GPURenderPassEncoder) => {
+        pass.setBindGroup(1, all, [at]);
         t.brush.draw(pass, 'gas');
       });
       const seen = this.#gas.see(own, size, this.#depth!, looks);
       if (gas.length) this.#gas.wash(own, page, seen);
-      for (const [t, offset] of over) t.brush.ready?.({ ...ready(t, offset), seen });
+      for (const { thing: t, at } of over) t.brush.ready?.({ ...ready(t, at), seen });
       if (over.length) {
         const pass = encoder.beginRenderPass({
           ...this.timer.pass('strokes'),
@@ -370,14 +394,13 @@ export class Painter {
 
   /** Writes down a room, and says where in the row it lies. */
   #writeRoom(
-    { now, light, shaded, hollow, shown }: Picture,
+    { now, light, hollow, shown }: Picture,
     r: Room,
     [width, height]: readonly [number, number],
+    suns: Shades,
     aside: readonly [number, number] = [0, 0],
   ): number {
     const { at, bytes } = this.#rooms.add(this.#structs.get('Room').size);
-    const suns = shadeOf(light.sun, shaded);
-    const above = shadeOf([0, 0, 1], shaded);
     const fine = Math.max(1, height / 900);
     const clip = clipOf(r);
     // only a plate is ever moved aside, and there the lines of sight run side by side
@@ -389,12 +412,12 @@ export class Painter {
       ...{ wide: r.wide, high: r.high, deep: r.deep, size: [width, height] },
       ...{ sun: light.sun, sunlight: light.sunlight, sky: light.sky, exposure: light.exposure },
       ...{ night: light.night, fine, beat: now.beat, metres: r.pose.by, base: r.globe?.at[2] ?? 0 },
-      ...{ dot_: [suns.dot, above.dot], reach: [0, hollow] },
+      ...{ dot_: SUNS.map((s) => suns[s]?.dot ?? 0), reach: [0, hollow] },
       ...this.#paper(r, [width, height], fine),
     });
     const { at: shade } = this.#structs.get('Room').fields.get('shade')!;
-    for (const [i, v] of [...suns.matrix, ...above.matrix].entries())
-      bytes.setFloat32(at + shade + i * 4, v, true);
+    const matrices = SUNS.flatMap((s) => suns[s]?.matrix ?? NOWHERE);
+    for (const [i, v] of matrices.entries()) bytes.setFloat32(at + shade + i * 4, v, true);
     return at;
   }
 
@@ -405,17 +428,13 @@ export class Painter {
     return paperAt(right - half[0], (ahead + half[1]) * this.#plates.page.slant, pixel, 150 * fine);
   }
 
-  /** Writes down what is true of a thing in a room, and says where in the row it lies. */
+  /** Writes down what is true of a thing in a room, and finds out what of it is seen there. */
   #writeThing(
-    ...[{ now, light }, room, height, thing, number, turn = 0]: [
-      Picture,
-      Room,
-      number,
-      Drawn,
-      number,
+    ...[{ now, light }, room, height, thing, number, sees, turn = 0]: [
+      ...[Picture, Room, number, Drawn, number, Sees],
       number?,
     ]
-  ): number {
+  ): Written {
     const { brush, state } = thing;
     const { at, bytes } = this.#things.add(brush.size);
     const pose = thing.pose(room);
@@ -447,8 +466,23 @@ export class Painter {
         bytes.setFloat32(o + (row * 4 + k) * 4, pose.axes[k]![row]! * pose.by, true);
       bytes.setFloat32(o + (row * 4 + 3) * 4, pose.at[row]!, true);
     }
-    return at;
+    const seen: Partial<Record<For, readonly (InView | undefined)[]>> = {};
+    if (brush.see)
+      for (const [to, by] of Object.entries(sees) as [For, readonly [Sight, number] | undefined][]) {
+        const some = by && brush.see({ thing, room, pose, sight: by[0], pixel: by[1] });
+        if (some) seen[to] = some;
+      }
+    return { thing, at, seen };
   }
+}
+
+/** Who looks at something, and how wide a pixel is there, for each kind of picture. */
+type Sees = Readonly<Partial<Record<For, readonly [Sight, number] | undefined>>>;
+/** A thing, where in the row lies what was written down of it, and what of it is seen in each kind of picture. */
+interface Written {
+  readonly thing: Drawn;
+  readonly at: number;
+  readonly seen: Readonly<Partial<Record<For, readonly (InView | undefined)[]>>>;
 }
 
 /** How far a place in the room is from the eye. Where lines of sight run side by side, everything is equally far. */
@@ -470,8 +504,6 @@ const lampIn = ({ at, axes, by }: Pose, { lamp, sunlight }: Daylight, sun: Vec3)
   };
 };
 
-/** Things, and where in the row lies what was written down of each. */
-type Written = readonly (readonly [Drawn, number])[];
 /** What stands on the ground has numbers of its own, so that it keeps them whatever else is there. */
 const FIRST = 1024;
 
@@ -486,14 +518,21 @@ const turnOf = (name: string): number => {
 /** How wide a pixel is at the middle of the room. */
 const pixelOf = (r: Room, height: number): number => 2 / (r.high * height);
 
+/** The two pictures of shade: what the lamp sees, and what is seen from straight above. */
+const SUNS = ['lamp', 'above'] as const;
+type Shades = Readonly<Partial<Record<(typeof SUNS)[number], Shade>>>;
+/** One of them: how it is taken, and how wide a dot of it is. */
+interface Shade {
+  readonly matrix: readonly number[];
+  readonly dot: number;
+  readonly sight: Sight;
+}
+
 /**
  * How the lamp sees the part of the ground that is on the picture. What it shades is flat ground and what stands on it, so
  * the lower the lamp stands, the flatter its picture may be, and no dot is lost on what nobody sees.
  */
-const shadeOf = (
-  sun: Vec3,
-  { half: [w, d], low, high }: Picture['shaded'],
-): { readonly matrix: readonly number[]; readonly dot: number } => {
+const shadeOf = (sun: Vec3, { half: [w, d], low, high }: NonNullable<Picture['shaded']>): Shade => {
   const z = unit(sun);
   const level = Math.hypot(z[0], z[1]);
   const x: Vec3 = level < 1e-6 ? [1, 0, 0] : [-z[1] / level, z[0] / level, 0];
@@ -512,11 +551,15 @@ const shadeOf = (
   const deep = 2 + 2 * long([w, d, high]);
   const last = [z[0] / (2 * deep), z[1] / (2 * deep), z[2] / (2 * deep), 0.5];
   const all = [rows[0]!.row, rows[1]!.row, last, [0, 0, 0, 1]];
+  const [across, up] = rows.map(({ row }) => row as unknown as [...Vec3, number]);
   return {
     matrix: [0, 1, 2, 3].flatMap((c) => all.map((row) => row[c]!)),
     dot: Math.max(rows[0]!.step, rows[1]!.step),
+    sight: { x: across!, y: up!, toward: [-z[0], -z[1], -z[2]], near: 0 },
   };
 };
+/** Puts every spot beside the picture of the shade, where nothing is ever shaded. */
+const NOWHERE = [...new Array<number>(12).fill(0), 2, 2, 0, 1] as const;
 
 /** What moves by the clock stands still in a held picture. */
 export const heldNow = (when: Moment, across: number, at: Vec3, frame: string): Now => ({

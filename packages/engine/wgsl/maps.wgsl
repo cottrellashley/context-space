@@ -120,10 +120,23 @@ fn read_tile(tiles: texture_2d_array<i32>, l: Look, band: i32, usual: f32, at: G
   return mixed_from(rows_of(tiles, l, band, n.i, usual, base), n.f, l.scale, base, at.step);
 }
 
-/// The dates that a map is told for: how far this one lies from the first to the second, 0 to 1, how many years are left to the
-/// second, and how many have gone by since the first.
+/// Whether something is to come after the date: another map that this one goes over into, or the first of all. The numbers of a
+/// date are how far it lies from one map to the next, 0 to 1, how many years are left to the next, how many have gone by since
+/// the one before, and 1 if there is none before, so that all of time has gone by.
+fn goes_on(date: vec4f) -> bool { return date.x > 0.0 || date.w > 0.0; }
+
+/// How far each of four places has gone over to the next map, which was so for `age` years at its date. A place that was made anew
+/// between the two dates goes over at once, on its own day. All others are the same on both maps, or as good as the same, and go
+/// over so slowly that nobody sees it.
 fn gone_over(age: vec4f, date: vec4f) -> vec4f {
-  return select(select(vec4f(0.0), vec4f(1.0), age >= vec4f(date.y)), vec4f(date.x), age < vec4f(0.0));
+  let anew = (age >= vec4f(0.0)) & (age <= vec4f(date.y + date.z));
+  return select(vec4f(date.x), select(vec4f(0.0), vec4f(1.0), age >= vec4f(date.y)), anew);
+}
+
+/// The looks that say for how long each place was as the next map tells, or less than 0 if they are not told for its date.
+fn ages_of(map: u32, ages: u32) -> i32 {
+  let same = patches[cell_].dates[map].y == patches[cell_].dates[ages].y;
+  return select(-16, i32(patches[cell_].looks + ages * 2u * GRAINS + GRAINS), same);
 }
 
 /// The same between two dates. `ages` says for each number how many years before the second date its place was made anew. Each
@@ -134,19 +147,22 @@ fn read_grain(
 ) -> vec3f {
   let a = looks[first];
   let b = looks[first + GRAINS];
-  if (date.x <= 0.0 || b.layer < 0) { return read_tile(tiles, a, band, usual, at); }
-  if (a.layer < 0) { return read_tile(tiles, b, band, usual, at); }
+  let alone = date.w > 0.0;
+  if (!goes_on(date) || b.layer < 0) { return read_tile(tiles, a, band, usual, at); }
+  if (a.layer < 0 && !alone) { return read_tile(tiles, b, band, usual, at); }
   var gone = date.x;
   if (first_age >= 0) {
     let s = looks[first_age];
-    if (s.layer >= 0 && a.scale == b.scale && s.scale == b.scale && (a.layer >> 16u) != NEAREST_ONE) {
-      let n = near_in(a, at.spot);
-      let base = base_of(a, band);
-      var rows = rows_of(tiles, a, band, n.i, usual, base);
+    if (s.layer >= 0 && (alone || a.scale == b.scale) && s.scale == b.scale && (b.layer >> 16u) != NEAREST_ONE) {
+      let n = near_in(b, at.spot);
+      let base = base_of(b, band);
+      let before = vec4f(usual - base);
+      var rows = mat4x4f(before, before, before, before);
+      if (!alone) { rows = rows_of(tiles, a, band, n.i, usual, base); }
       let next = rows_of(tiles, b, band, n.i, usual, base);
       let age = rows_of(ages, s, 0, n.i, -1.0, 0.0);
       for (var r = 0; r < 4; r++) { rows[r] = mix(rows[r], next[r], gone_over(age[r], date)); }
-      return mixed_from(rows, n.f, a.scale, base, at.step);
+      return mixed_from(rows, n.f, b.scale, base, at.step);
     }
     gone = gone_over(vec4f(read_tile(ages, s, 0, -1.0, at).x), date).x;
   }
@@ -158,17 +174,25 @@ fn read_map(
   tiles: texture_2d_array<i32>, ages: texture_2d_array<i32>, first: u32, first_age: i32, band: i32, usual: f32,
   at: Ground, date: vec4f,
 ) -> vec3f {
+  let two = goes_on(date);
   let grain = grain_of(at.step);
-  let k = u32(grain.x);
-  let own = read_grain(tiles, ages, first + k, first_age + i32(k), band, usual, at, date);
-  var fresh = looks[first + k].fresh;
-  if (date.x > 0.0) { fresh = min(fresh, looks[first + GRAINS + k].fresh); }
-  let much = grain.y * fresh;
-  if (much >= 1.0 || k == GRAINS - 1u) { return own; }
+  var k = u32(grain.x);
+  var much = grain.y;
   // where there is nothing finer, two grains are the same tile
-  if (is_next(first + k) && (date.x <= 0.0 || is_next(first + GRAINS + k))) { return own; }
+  while (k + 1u < GRAINS && is_next(first + k) && (!two || is_next(first + GRAINS + k))) {
+    k++;
+    much = 1.0;
+  }
+  // a tile that has only just come takes the place of the coarser one bit by bit
+  var fresh = 1.0;
+  if (date.w <= 0.0) { fresh = looks[first + k].fresh; }
+  if (two) { fresh = min(fresh, looks[first + GRAINS + k].fresh); }
+  much *= fresh;
+  let own = read_grain(tiles, ages, first + k, first_age + i32(k), band, usual, at, date);
+  if (much >= 1.0 || k + 1u >= GRAINS) { return own; }
   return mix(read_grain(tiles, ages, first + k + 1u, first_age + i32(k) + 1, band, usual, at, date), own, much);
 }
+/// Whether a look is into the same tile as the one after it.
 fn is_next(i: u32) -> bool {
   return looks[i].layer == looks[i + 1u].layer && all(looks[i].whole == looks[i + 1u].whole);
 }
@@ -176,7 +200,7 @@ fn is_next(i: u32) -> bool {
 /// How many years ago the ground of a spot was made anew.
 fn read_ago(ages: texture_2d_array<i32>, first: u32, at: Ground, date: vec4f) -> f32 {
   let k = u32(grain_of(at.step).x);
-  if (date.x > 0.0) {
+  if (goes_on(date)) {
     let next = read_tile(ages, looks[first + GRAINS + k], 0, -1.0, at).x;
     if (next >= date.y) { return next - date.y; }
   }

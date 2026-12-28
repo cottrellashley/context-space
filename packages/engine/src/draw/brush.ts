@@ -8,7 +8,8 @@ import {
   type Record as Thing,
 } from '@hkp/contract';
 import { volumeOnChip } from '../gas/volume.ts';
-import type { For, GasSeen, Making, PartOnChip, Ready, Tray } from './part.ts';
+import { groundOnChip } from '../globe/globe.ts';
+import type { For, GasSeen, InView, Looked, Making, PartOnChip, Ready, Tray } from './part.ts';
 import { penOnChip } from './pens.ts';
 import { fileOf, picturesOnChip } from './pictures.ts';
 import type { Files } from './shape.ts';
@@ -23,6 +24,8 @@ const partOnChip = (making: Making, part: Part): Promise<PartOnChip> => {
   switch (part.draw) {
     case 'solid':
       return solidOnChip(making, part);
+    case 'ground':
+      return groundOnChip(making, part);
     case 'lines':
     case 'sparks':
       return penOnChip(making, part);
@@ -114,7 +117,7 @@ export class Brush {
         ],
       });
     const making: Making = {
-      ...{ tray, form, files, own, finer },
+      ...{ tray, form, files, own, finer, lists: buffers },
       layout: device.createPipelineLayout({ bindGroupLayouts: [tray.room, tray.thing, own] }),
     };
     const [steps, parts] = await Promise.all([
@@ -169,6 +172,19 @@ export class Brush {
     return this.#parts.some((p) => p.gas);
   }
 
+  /** Called for each picture, before anything of the form is looked at. */
+  begin(): void {
+    for (const part of this.#parts) part.begin?.();
+  }
+  /** What is seen of a thing in a room, for each part that is too large to be drawn whole. */
+  see(look: Looked): readonly (InView | undefined)[] | undefined {
+    return this.#parts.some((p) => p.see) ? this.#parts.map((p) => p.see?.(look)) : undefined;
+  }
+  /** Called when all things in all rooms have been looked at. */
+  send(): void {
+    for (const part of this.#parts) part.send?.();
+  }
+
   /** Works out its pictures, before anything is drawn. */
   work(ready: Ready): void {
     this.#steps?.run(ready);
@@ -183,10 +199,12 @@ export class Brush {
     for (const part of this.#parts) part.ready?.({ ...ready, bind });
   }
 
-  /** Lays the thing down for a picture of this kind. */
-  draw(pass: GPURenderPassEncoder, to: For): void {
-    pass.setBindGroup(2, this.#own);
-    for (const part of this.#parts) part.draw(pass, to);
+  /** Lays the thing down for a picture of this kind. `seen` is what `see` has said. */
+  draw(pass: GPURenderPassEncoder, to: For, seen?: readonly (InView | undefined)[]): void {
+    for (const [i, part] of this.#parts.entries()) {
+      pass.setBindGroup(2, this.#own);
+      part.draw(pass, to, seen?.[i]);
+    }
   }
 }
 
