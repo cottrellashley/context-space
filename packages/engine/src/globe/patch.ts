@@ -22,8 +22,9 @@ export const MIDDLE = 4;
  * How a cell of a globe lies on the ball and on the plan. It is worked out once for each cell.
  *
  * A chip counts in 32 bits, and that is not enough to say where a stone lies on the Earth. So it is told how far a spot lies
- * from the middle of its cell, by a cubic in both directions. The way from there is never off by a hundredth of a step of
- * the net, and two cells that lie beside each other agree on their edge.
+ * from the middle of its cell, by a cubic in both directions, and two cells that lie beside each other agree on their edge.
+ * A cubic does not bend like a ball. On the second level it is off by a quarter of the way from one number of a tile to the
+ * next, and on each level after that by a sixteenth of what it was before. Coarser cells are never drawn.
  */
 export class Patch {
   readonly cell: Cell;

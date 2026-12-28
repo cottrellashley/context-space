@@ -8,6 +8,7 @@ export { PAGE } from './draw/pens.ts';
 export { type Files, type Made, withMade } from './draw/shape.ts';
 export * from './draw/timer.ts';
 export * from './light/daylight.ts';
+export { type Shaded, seenOn } from './light/shade.ts';
 export * from './light/star.ts';
 export * from './maths.ts';
 export { Dates } from './page/dates.ts';

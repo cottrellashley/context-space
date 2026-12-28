@@ -136,8 +136,9 @@ struct OnGround {
   @location(4) @interpolate(flat) cell: u32,
 }
 
-/// A corner of the net, lifted to its height, or to so many metres below it.
-fn corner_at(i: u32, cell: u32, below: f32) -> OnGround {
+/// A corner of the net, lifted to its height, or to somewhere below it. Hills that are narrower than `least` metres are left
+/// out, and those that nobody can see from here.
+fn corner_at(i: u32, cell: u32, least: f32, below: f32) -> OnGround {
   begin();
   cell_ = cell;
   let ij = vec2i(vec2u(i % ROW, i / ROW)) - 1;
@@ -146,7 +147,7 @@ fn corner_at(i: u32, cell: u32, below: f32) -> OnGround {
   o.spot = vec2f(on) / f32(NET);
   let l = lies_at(o.spot);
   by_ = l.by;
-  let step = step_at(ground_in_room(l, 0.0), l.up) * 256.0 / f32(NET);
+  let step = max(step_at(ground_in_room(l, 0.0), l.up) * 256.0 / f32(NET), least);
   var high = height(spot_of(o.spot, l.ball, l.up, step)) - below;
   if (any(ij != on)) { high -= patches[cell_].fold; }
   o.ball = l.ball;
@@ -157,15 +158,15 @@ fn corner_at(i: u32, cell: u32, below: f32) -> OnGround {
 }
 
 @vertex fn ground_corner(@builtin(vertex_index) i: u32, @builtin(instance_index) cell: u32) -> OnGround {
-  var o = corner_at(i, cell, 0.0);
+  var o = corner_at(i, cell, 0.0, 0.0);
   o.screen = room.clip * vec4f(o.at, 1.0);
   return o;
 }
-/// The same ground, as the lamp sees it. Its net has other corners there, so between them it can lie a little higher than on
-/// the picture. It is put a pixel lower, so that no ground is ever in the shade of itself.
+/// The same ground, as the lamp sees it. Its squares are not those of the picture, so between their corners it can lie a little
+/// higher or lower than what is seen. It is put a little lower, so that no ground is ever in the shade of itself.
 @vertex fn ground_shade(@builtin(vertex_index) i: u32, @builtin(instance_index) cell: u32) -> @builtin(position) vec4f {
-  let below = 2.0 / (room.high * room.size.y) * room.metres;
-  let at = room.shade[SHADE] * vec4f(corner_at(i, cell, below).at, 1.0);
+  let square = patches[cell].grain * 256.0 / f32(NET);
+  let at = room.shade[SHADE] * vec4f(corner_at(i, cell, square, 0.12 * square).at, 1.0);
   return vec4f(at.xy, clamp(at.z, 0.0, 1.0), 1.0);
 }
 

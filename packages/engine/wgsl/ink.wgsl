@@ -42,7 +42,11 @@ fn washes(t: f32, many: f32) -> f32 {
 
 /// How much of the lamp is seen past other things, 0 to 1. `date` is 0 for what stands there now, and 1 for the next date.
 fn past_things(p: vec3f, n: vec3f, date: i32) -> f32 {
-  let s = room.shade[0] * vec4f(p + n * room.dot_.x * 1.5, 1.0);
+  // it asks for spots up to three dots away. The more a face turns away from the lamp, the deeper it falls off from one dot to
+  // the next, so it is asked for a spot that lies so much before it. What lies on the picture is only true to a part of a pixel
+  let turned_ = dot(n, room.sun);
+  let off = room.dot_.x * (0.3 + 2.6 * sqrt(max(1.0 - turned_ * turned_, 0.0))) + 0.2 * width_at(p);
+  let s = room.shade[0] * vec4f(p + n * off, 1.0);
   let uv = s.xy * vec2f(0.5, -0.5) + 0.5;
   if (any(abs(s.xy) > vec2f(1.0))) { return 1.0; }
   let one = 1.0 / f32(textureDimensions(shades).x);

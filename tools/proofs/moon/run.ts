@@ -13,7 +13,7 @@ import {
   type View,
 } from '@hkp/contract';
 import { type Fields, mapsFrom } from '@hkp/data';
-import { Brush, heldNow, Painter, type Picture, roomOf, STRAIGHT, unit } from '@hkp/engine';
+import { Brush, heldNow, Painter, type Picture, roomOf, STRAIGHT, seenOn, unit } from '@hkp/engine';
 
 const MOON = metres('1737.4 km');
 const FRAME = { id: 'moon', kind: 'space' } as unknown as Frame;
@@ -77,8 +77,8 @@ export const makeRun = async (
           globe: { id: 'moon', radii: [MOON, MOON], when },
         },
       ],
-      ...{ shaded: { half: [1.05 / across, 1.05 / across], low: -1.05 / across, high: 1.05 / across } },
-      hollow: 0,
+      // its highest hills stand out by a hundredth of its radius
+      ...{ shaded: { spots: seenOn(room, from, 1 / across, 0.01 / across), on: from }, hollow: 0 },
     };
   };
 

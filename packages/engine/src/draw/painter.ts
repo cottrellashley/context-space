@@ -2,6 +2,7 @@ import type { Maps, Moment, Now, Vec3 } from '@hkp/contract';
 import { Gas, MOST } from '../gas/gas.ts';
 import { Atlas } from '../globe/atlas.ts';
 import { type Sight, sightOf } from '../globe/seen.ts';
+import { NOWHERE, SHADE, type Shade, type Shaded, shadeOf } from '../light/shade.ts';
 import { into, less, long, type Pose, unit } from '../maths.ts';
 import { DOTS, SPARE } from '../page/page.ts';
 import { type Keeps, type Left, NOTHING_LEFT, Plates, type Shown } from '../page/plates.ts';
@@ -43,21 +44,15 @@ export interface Picture {
   /** What stands still on the ground, and perhaps what comes after it. */
   readonly shown?: Shown | undefined;
   /**
-   * What the picture of the shade has to hold: half its width and depth on the ground, and how low and how high things
-   * stand there, in the room. Without it nothing throws a shadow, and nothing takes the sky from anything.
+   * What the pictures of the shade have to hold. Without it nothing throws a shadow, and nothing takes the sky from anything.
    */
-  readonly shaded?:
-    | { readonly half: readonly [number, number]; readonly low: number; readonly high: number }
-    | undefined;
+  readonly shaded?: Shaded | undefined;
   /** How far away the walls and roofs are that take the sky from a spot, in the room. 0 where there is no sky. */
   readonly hollow: number;
 }
 
 const PACE: Pace = { most: 4, next: 1 };
 const NO_MAPS: Maps = { at: () => undefined };
-/** How many dots the pictures of the shade are wide. */
-const SHADE = 2048;
-
 /**
  * Draws pictures. A picture follows from what it is given, and from nothing else. Near the ground it may keep what it has
  * laid down before, but only as long as laying it down again would give the same.
@@ -253,8 +248,8 @@ export class Painter {
 
     const size = [width, height] as const;
     const suns: Shades = {
-      ...(shaded && { lamp: shadeOf(light.sun, shaded) }),
-      ...(shaded && picture.hollow > 0 && { above: shadeOf([0, 0, 1], shaded) }),
+      ...(shaded && { lamp: shadeOf(light.sun, shaded, room.pose.by) }),
+      ...(shaded && picture.hollow > 0 && { above: shadeOf([0, 0, 1], shaded, room.pose.by) }),
     };
     const view = this.#writeRoom(picture, room, size, suns);
     const sees: Sees = {
@@ -518,48 +513,9 @@ const turnOf = (name: string): number => {
 /** How wide a pixel is at the middle of the room. */
 const pixelOf = (r: Room, height: number): number => 2 / (r.high * height);
 
-/** The two pictures of shade: what the lamp sees, and what is seen from straight above. */
+/** The two pictures of the shade. */
 const SUNS = ['lamp', 'above'] as const;
 type Shades = Readonly<Partial<Record<(typeof SUNS)[number], Shade>>>;
-/** One of them: how it is taken, and how wide a dot of it is. */
-interface Shade {
-  readonly matrix: readonly number[];
-  readonly dot: number;
-  readonly sight: Sight;
-}
-
-/**
- * How the lamp sees the part of the ground that is on the picture. What it shades is flat ground and what stands on it, so
- * the lower the lamp stands, the flatter its picture may be, and no dot is lost on what nobody sees.
- */
-const shadeOf = (sun: Vec3, { half: [w, d], low, high }: NonNullable<Picture['shaded']>): Shade => {
-  const z = unit(sun);
-  const level = Math.hypot(z[0], z[1]);
-  const x: Vec3 = level < 1e-6 ? [1, 0, 0] : [-z[1] / level, z[0] / level, 0];
-  const y: Vec3 = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
-  const ends = [low, high].flatMap((h) => [-w, w].flatMap((a) => [-d, d].map((b): Vec3 => [a, b, h])));
-  const rows = [x, y].map((axis) => {
-    const on = ends.map((p) => p[0] * axis[0] + p[1] * axis[1] + p[2] * axis[2]);
-    const [least, most] = [Math.min(...on), Math.max(...on)];
-    // a whole number of dots from the middle of the room, and always as large, so that no edge of a shadow crawls
-    const size = 2 ** (Math.ceil(Math.log2((most - least) * 1.03) * 4) / 4);
-    const step = size / SHADE;
-    const mid = Math.round((least + most) / 2 / step) * step;
-    return { row: [...axis.map((v) => (v * 2) / size), (-mid * 2) / size], step };
-  });
-  // what stands farther towards the lamp than this is put at its near end, so it throws its shadow all the same
-  const deep = 2 + 2 * long([w, d, high]);
-  const last = [z[0] / (2 * deep), z[1] / (2 * deep), z[2] / (2 * deep), 0.5];
-  const all = [rows[0]!.row, rows[1]!.row, last, [0, 0, 0, 1]];
-  const [across, up] = rows.map(({ row }) => row as unknown as [...Vec3, number]);
-  return {
-    matrix: [0, 1, 2, 3].flatMap((c) => all.map((row) => row[c]!)),
-    dot: Math.max(rows[0]!.step, rows[1]!.step),
-    sight: { x: across!, y: up!, toward: [-z[0], -z[1], -z[2]], near: 0 },
-  };
-};
-/** Puts every spot beside the picture of the shade, where nothing is ever shaded. */
-const NOWHERE = [...new Array<number>(12).fill(0), 2, 2, 0, 1] as const;
 
 /** What moves by the clock stands still in a held picture. */
 export const heldNow = (when: Moment, across: number, at: Vec3, frame: string): Now => ({
